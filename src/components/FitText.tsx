@@ -33,9 +33,10 @@ export function FitText({
       element.style.hyphens = 'manual'
       element.style.overflowWrap = 'normal'
       element.style.fontSize = `${size}px`
+      // Die halbe Zeile Spielraum fängt Unterlängen ab, die Chromium anders als Safari mitzählt.
       const tooBig = () =>
         element.scrollWidth > element.clientWidth ||
-        element.scrollHeight > size * LINE_HEIGHT * lines + 4
+        element.scrollHeight > size * LINE_HEIGHT * (lines + 0.5)
       while (size > min && tooBig()) {
         size -= 2
         element.style.fontSize = `${size}px`

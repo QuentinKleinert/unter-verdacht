@@ -102,7 +102,7 @@ function withRound(state: GameState, patch: Partial<ActiveRound>, phase?: Phase)
 function lockPrivate(state: GameState): GameState {
   const { phase } = state
   if (phase.name === 'DEAL_PRIVATE') {
-    return { ...state, phase: { name: 'DEAL_GATE', index: phase.index, seen: phase.seen } }
+    return { ...state, phase: { name: 'DEAL_GATE', index: phase.index, seen: true } }
   }
   if (phase.name === 'VOTE_PRIVATE') {
     return { ...state, phase: { name: 'VOTE_GATE', index: phase.index } }
@@ -202,29 +202,23 @@ export function reducer(state: GameState, action: GameAction): GameState {
       return { ...state, usedWordIds: [], lastWordId: null }
 
     case 'OPEN_GATE': {
+      if (phase.name !== 'VOTE_GATE') return state
       if (activePlayerId(state) !== action.playerId) return state
-      if (phase.name === 'DEAL_GATE') {
-        const { index, seen } = phase
-        return { ...state, phase: { name: 'DEAL_PRIVATE', index, seen, open: false } }
-      }
-      if (phase.name === 'VOTE_GATE') {
-        return { ...state, phase: { name: 'VOTE_PRIVATE', index: phase.index } }
-      }
-      return state
+      return { ...state, phase: { name: 'VOTE_PRIVATE', index: phase.index } }
     }
 
     case 'CARD_OPEN':
-      if (phase.name !== 'DEAL_PRIVATE' || phase.open) return state
+      if (phase.name !== 'DEAL_GATE') return state
       if (activePlayerId(state) !== action.playerId) return state
-      return { ...state, phase: { ...phase, open: true, seen: true } }
+      return { ...state, phase: { ...phase, name: 'DEAL_PRIVATE' } }
 
     case 'CARD_CLOSE':
-      if (phase.name !== 'DEAL_PRIVATE' || !phase.open) return state
+      if (phase.name !== 'DEAL_PRIVATE') return state
       if (activePlayerId(state) !== action.playerId) return state
-      return { ...state, phase: { ...phase, open: false } }
+      return lockPrivate(state)
 
     case 'PASS': {
-      if (phase.name !== 'DEAL_PRIVATE' || phase.open || !phase.seen) return state
+      if (phase.name !== 'DEAL_GATE' || !phase.seen) return state
       if (activePlayerId(state) !== action.playerId) return state
       const next = phase.index + 1
       return {

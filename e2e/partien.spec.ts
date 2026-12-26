@@ -7,6 +7,7 @@ import {
   everythingInPage,
   expect,
   familie,
+  handover,
   heading,
   lastDelta,
   lid,
@@ -19,6 +20,7 @@ import {
   snapshot,
   start,
   talkLaps,
+  tapOpen,
   test,
   viewAllCards,
   viewCard,
@@ -140,7 +142,6 @@ test.describe('Finger hebt ab', () => {
     await openLobby(page)
     await rig(page, { wordId: POPCORN, impostors: ['Cem'], first: 'Cem' })
     await start(page)
-    await button(page, 'Ich bin Anna').click()
   })
 
   const secret = /Popcorn|Crewmate|Impostor · Dein|Rascheln/
@@ -155,11 +156,12 @@ test.describe('Finger hebt ab', () => {
     expect(await everythingInPage(page)).not.toMatch(secret)
     await page.mouse.up()
     // Ein abgebrochener kurzer Wisch zählt nicht als gesehen.
-    await expect(button(page, 'Verdeckt weitergeben')).toBeDisabled()
+    await expect(handover(page, 'Anna')).toBeVisible()
+    await expect(button(page, 'Verdeckt weitergeben')).toHaveCount(0)
 
     const release = await dragOpen(page)
     await expect(page.getByText('Popcorn', { exact: true })).toBeVisible()
-    await expect(button(page, 'Verdeckt weitergeben')).toBeDisabled()
+    await expect(button(page, 'Verdeckt weitergeben')).toHaveCount(0)
     // Zurück unter die Schwelle verdeckt, ohne loszulassen.
     await page.mouse.move(x, y - threshold + 20)
     expect(await everythingInPage(page)).not.toMatch(secret)
@@ -169,7 +171,7 @@ test.describe('Finger hebt ab', () => {
     expect(await everythingInPage(page)).not.toMatch(secret)
 
     await button(page, 'Verdeckt weitergeben').click()
-    await expect(button(page, 'Ich bin Ben')).toBeVisible()
+    await expect(handover(page, 'Ben')).toBeVisible()
     expect(await everythingInPage(page)).not.toMatch(secret)
     expect(await everythingInPage(page)).not.toContain('Anna')
   })
@@ -201,6 +203,9 @@ test.describe('Finger hebt ab', () => {
     browserName,
   }) => {
     test.skip(browserName !== 'chromium', 'Mehrfinger-Eingabe lässt sich nur in Chromium simulieren')
+    // Einmal nachsehen, damit „Verdeckt weitergeben“ schon da ist.
+    await (await dragOpen(page))()
+    await expect(button(page, 'Verdeckt weitergeben')).toBeEnabled()
     const { x, y, threshold } = await lidBox(page)
     const cdp = await page.context().newCDPSession(page)
     const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: { x: number; y: number; id: number }[]) =>
@@ -225,7 +230,7 @@ test.describe('Finger hebt ab', () => {
     await page.touchscreen.tap(second.x, second.y)
     await page.touchscreen.tap(second.x, second.y)
     await page.touchscreen.tap(second.x, second.y)
-    await expect(button(page, 'Ich bin Ben')).toBeVisible()
+    await expect(handover(page, 'Ben')).toBeVisible()
     expect((await snapshot(page)).phase).toMatchObject({ name: 'DEAL_GATE', index: 1 })
   })
 })
@@ -240,8 +245,7 @@ test('Zwei Impostoren: Situation C mit richtigem Versuch von Dana', async ({ pag
 
   const cards: Record<string, string> = {}
   for (const name of people) {
-    await button(page, `Ich bin ${name}`).click()
-    await button(page, 'Mit Tippen aufdecken').click()
+    await tapOpen(page, name)
     await expect(page.getByText(/^(Crewmate|Impostor) ·/)).toBeVisible()
     cards[name] = await page.locator('body').innerText()
     await button(page, 'Verdecken').click()
@@ -282,17 +286,24 @@ test.describe('Ohne Tipps', () => {
     await rig(page, { wordId: POPCORN, impostors: ['Ben'], first: 'Ben' })
     await start(page)
     for (const name of familie) {
-      await expect(button(page, `Ich bin ${name}`)).toBeEnabled()
-      await button(page, `Ich bin ${name}`).press('Enter')
+      await expect(handover(page, name)).toBeFocused()
       await expect(button(page, 'Mit Tippen aufdecken')).toBeEnabled()
       await button(page, 'Mit Tippen aufdecken').press('Enter')
+      // Ab hier wandert der Fokus von selbst mit. Es genügt, Enter zu drücken.
+      await expect(button(page, `Ja, ich bin ${name}`)).toBeEnabled()
+      await expect(button(page, `Ja, ich bin ${name}`)).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(button(page, 'Verdecken')).toBeEnabled()
+      await expect(button(page, 'Verdecken')).toBeFocused()
       const text = await page.locator('body').innerText()
       expect(text).toContain(name === 'Ben' ? 'Kein Tipp' : 'Popcorn')
       expect(text).not.toMatch(/Kategorie|Film & Fernsehen|Boden|Rascheln|Abend/)
       if (name === 'Ben') expect(text).toContain('Hör gut zu und bluffe.')
       await page.keyboard.press('Escape')
       await expect(page.getByText(/^(Crewmate|Impostor) ·/)).toHaveCount(0)
-      await button(page, 'Verdeckt weitergeben').press('Enter')
+      await expect(button(page, 'Verdeckt weitergeben')).toBeEnabled()
+      await expect(button(page, 'Verdeckt weitergeben')).toBeFocused()
+      await page.keyboard.press('Enter')
     }
     await expect(heading(page, /Alle bereit/)).toBeFocused()
     expect(Object.values((await deal(page)).hintByImpostor)).toEqual([null])
@@ -317,25 +328,22 @@ test('Unterbrechung: Tabwechsel, Neuladen und Zurück-Taste verdecken immer', as
   const before = await deal(page)
 
   await viewCard(page)
-  await button(page, 'Ich bin Ben').click()
-  await button(page, 'Mit Tippen aufdecken').click()
+  await tapOpen(page, 'Ben')
   const secret = page.getByText(/^(Crewmate|Impostor) ·/)
   await expect(secret).toBeVisible()
   await switchAway(page)
   await expect(secret).toHaveCount(0)
-  await expect(button(page, 'Ich bin Ben')).toBeVisible()
-
-  await button(page, 'Ich bin Ben').click()
+  // Ben hat schon nachgesehen, darf also weitergeben oder die Karte noch einmal öffnen.
+  await expect(button(page, 'Verdeckt weitergeben')).toBeVisible()
   await button(page, 'Mit Tippen aufdecken').click()
   await expect(secret).toBeVisible()
   await page.reload()
-  await expect(button(page, 'Ich bin Ben')).toBeVisible()
+  await expect(handover(page, 'Ben')).toBeVisible()
   await expect(secret).toHaveCount(0)
   expect(await deal(page)).toEqual(before)
   // Nach dem Neuladen muss Ben noch einmal bewusst aufdecken.
-  await button(page, 'Ich bin Ben').click()
-  await expect(button(page, 'Verdeckt weitergeben')).toBeDisabled()
-  await button(page, 'Mit Tippen aufdecken').click()
+  await expect(button(page, 'Verdeckt weitergeben')).toHaveCount(0)
+  await tapOpen(page, 'Ben')
   await button(page, 'Verdecken').click()
   await button(page, 'Verdeckt weitergeben').click()
   for (let i = 0; i < 3; i += 1) await viewCard(page)

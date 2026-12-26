@@ -28,11 +28,12 @@ Danach <http://localhost:5173> öffnen. Zum Ausprobieren auf dem eigenen Handy i
 ## So läuft eine Runde
 
 1. **Lobby.** Namen in Sitzreihenfolge eintragen, Vorlage wählen oder Regeln einzeln einstellen.
-2. **Karten.** Jede Person bestätigt ihren Namen, zieht die Karte hoch und hält sie fest. Beim
-   Loslassen ist sie sofort wieder zu. Ohne Wischen geht es über „Mit Tippen aufdecken“.
+2. **Karten.** Auf der Karte steht, wer dran ist. Diese Person zieht sie direkt hoch und hält sie fest.
+   Beim Loslassen ist sie sofort wieder zu. Ohne Ziehen geht es über „Mit Tippen aufdecken“, dann fragt
+   die App einmal nach, damit ein versehentlicher Tap beim Weiterreichen nichts verrät.
 3. **Reden.** Reihum ein Wort pro Person, dann Diskussion.
-4. **Stimmzettel.** Alle wählen geheim ihre Verdächtigen. Die Crew tippt dazu eine Assoziation, die
-   Impostoren ihren Lösungsversuch. Beide Zettel sehen gleich aus.
+4. **Stimmzettel.** Alle wählen geheim ihre Verdächtigen und tippen ein Wort: die Impostoren ihre Lösung,
+   die Crew ein Tarnwort. So merkt niemand am Tippen, wer gerade rät. Tarnwörter geben keine Punkte.
 5. **Auflösung.** Erst die Stimmen, dann die Rollen, dann das Wort. Lösungsversuche lassen sich von
    Hand anders werten, bevor das Ergebnis bestätigt wird.
 
@@ -49,9 +50,10 @@ Die Crew gewinnt, wenn alle Impostoren eindeutig enttarnt sind **und** keiner da
 ## Geheimhaltung
 
 - Wort und Rolle stehen nur im Dokument, solange die Karte offen ist, auch für Screenreader.
-- Loslassen, zweiter Finger, Fensterwechsel, Drehen, Escape oder 15 Sekunden Warten schließen die Karte.
-- Nach Tabwechsel, Neuladen oder Zurück-Taste erscheint immer die geschlossene Übergabe der Person,
-  die gerade dran ist. Die Zuteilung bleibt gleich.
+- Loslassen, Fensterwechsel, Drehen oder Escape schließen die Karte sofort. Per Tippen geöffnet schließt
+  sie sich nach 15 Sekunden ohne Berührung von selbst. Weitere Finger werden ignoriert.
+- Nach Tabwechsel, Neuladen oder Zurück-Taste erscheint immer die geschlossene Karte oder der
+  geschlossene Umschlag der Person, die gerade dran ist. Die Zuteilung bleibt gleich.
 - Schaltflächen sind nach jedem Schritt kurz gesperrt, damit ein Doppeltap niemanden überspringt.
 
 ## Daten
@@ -158,9 +160,9 @@ Stand 26. Dezember 2026.
 
 **Automatisch geprüft**
 
-- 153 Vitest-Prüfungen, darunter die mitgelieferten Prüffälle und mindestens 1.000 reproduzierbare
+- 156 Vitest-Prüfungen, darunter die mitgelieferten Prüffälle und mindestens 1.000 reproduzierbare
   Ziehungen über verschiedene Gruppengrößen.
-- 71 Browserprüfungen in Chromium und WebKit mit simulierter Berührung: Standardpartie mit zehn Wertungen
+- 77 Browserprüfungen in Chromium und WebKit mit simulierter Berührung: Standardpartie mit zehn Wertungen
   und Revanche, zwei Impostoren, Spiel ohne Tipps, Unterbrechung und Neuladen, Timer und freie Runde,
   Abbruch, Spiel ohne Netz, gesperrter Speicher, beschädigte Spielstände. Der Test mit zwei Fingern läuft
   nur in Chromium.

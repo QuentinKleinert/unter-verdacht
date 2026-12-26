@@ -1,6 +1,8 @@
-import { Check, EyeOff, Search, X } from 'lucide-react'
+import { Check, EyeOff, Headphones, Search, X } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
-import { PrivateBar, Screen } from '../components/Screen.tsx'
+import { FitText } from '../components/FitText.tsx'
+import { PrivateBar, PublicBar, Screen } from '../components/Screen.tsx'
+import { Envelope } from '../components/SecretCard.tsx'
 import { Button, IconButton } from '../components/ui.tsx'
 import { stepKey, useGame } from '../game-context.ts'
 import { isValidAnswerText, MAX_ANSWER_LENGTH, visibleLength } from '../game/answers.ts'
@@ -8,9 +10,72 @@ import { nameKey } from '../game/names.ts'
 import { joinNames } from '../game/scoring.ts'
 import type { Player, PlayerId } from '../game/types.ts'
 import type { VoteDraft } from './draft.ts'
+import { RoundStatus } from './RoundStatus.tsx'
 import styles from './Vote.module.css'
 
 const SEARCH_FROM = 10
+
+/** Neutrale Übergabe vor dem Stimmzettel, ohne jeden Hinweis auf Rollen. */
+export function BallotGate({
+  player,
+  position,
+  total,
+  onMenu,
+  onBack,
+}: {
+  player: Player
+  position: number
+  total: number
+  onMenu: () => void
+  onBack?: () => void
+}) {
+  const { state, dispatch } = useGame()
+  const { roundId } = state.round!.deal
+  return (
+    <Screen
+      width="card"
+      topbar={
+        <PublicBar onMenu={onMenu}>
+          <RoundStatus />
+        </PublicBar>
+      }
+      before={`Stimmzettel ${position} von ${total}`}
+      heading={
+        <>
+          Gib das Gerät an <span className="visually-hidden">{player.name}</span>
+        </>
+      }
+      headingClass={styles.handover}
+      actions={
+        <>
+          <Button
+            variant="primary"
+            wide
+            onClick={() => dispatch({ type: 'OPEN_GATE', roundId, playerId: player.id })}
+          >
+            Ich bin {player.name}
+          </Button>
+          {onBack ? (
+            <Button variant="quiet" wide onClick={onBack}>
+              Zurück zur Diskussion
+            </Button>
+          ) : (
+            <p className={styles.hint}>
+              <Headphones size={18} aria-hidden="true" /> Bei Sprachausgabe bitte Kopfhörer verwenden
+            </p>
+          )}
+        </>
+      }
+    >
+      <Envelope>
+        <span className={styles.labelSmall}>Geheime Wahl</span>
+        <FitText max={48} min={24} lines={2} as="span">
+          {player.name}
+        </FitText>
+      </Envelope>
+    </Screen>
+  )
+}
 
 export function VotePrivate({
   player,
@@ -112,7 +177,7 @@ export function VotePrivate({
             <dd className="name">{joinNames(names)}</dd>
           </div>
           <div>
-            <dt>{isImpostor ? 'Deine Lösung' : 'Deine Zugabe'}</dt>
+            <dt>{isImpostor ? 'Deine Lösung' : 'Dein Tarnwort'}</dt>
             <dd className="name">{draft.pass ? 'Ich passe' : `„${draft.text.trim()}“`}</dd>
           </div>
         </dl>
@@ -291,11 +356,11 @@ function AnswerField({
   return (
     <section className={styles.answer}>
       <label htmlFor={id}>
-        <strong>{isImpostor ? 'Deine Lösung' : 'Deine Zugabe'}</strong>
+        <strong>{isImpostor ? 'Deine Lösung' : 'Dein Tarnwort'}</strong>
         <span>
           {isImpostor
-            ? 'Welcher Begriff ist gesucht?'
-            : 'Welches Wort hättest du als Nächstes gesagt?'}
+            ? 'Welches Wort ist gesucht? Hier tippen alle, du fällst also nicht auf.'
+            : 'Schreib irgendein Wort, das passt. So merkt niemand, wer gerade rät.'}
         </span>
       </label>
       <input

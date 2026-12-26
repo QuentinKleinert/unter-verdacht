@@ -4,7 +4,9 @@ import {
   button,
   dragOpen,
   expect,
+  handover,
   heading,
+  lid,
   openLobby,
   rig,
   SESSION_KEY,
@@ -12,6 +14,7 @@ import {
   snapshot,
   start,
   talkLaps,
+  tapOpen,
   test,
   viewCard,
   vote,
@@ -71,16 +74,24 @@ async function tour(page: Page, run: string) {
   await look('10-regelseite')
   await button(page, 'Karten austeilen').click()
   await look('11-uebergabe')
-  await button(page, `Ich bin ${LANG}`).click()
-  await look('12-karte-zu')
+  // Unter dem Finger darf nichts verrutschen, weder beim ersten noch beim zweiten Nachsehen.
+  const frame = () => lid(page).locator('..').boundingBox()
+  const closed = await frame()
   const release = await dragOpen(page)
-  await look('13-karte-crew')
+  await look('12-karte-crew')
+  expect(await frame()).toEqual(closed)
   await release()
-  await look('14-karte-gesehen')
+  await look('13-karte-gesehen')
+  const seen = await frame()
+  const releaseAgain = await dragOpen(page)
+  expect(await frame()).toEqual(seen)
+  await releaseAgain()
   await button(page, 'Verdeckt weitergeben').click()
   await viewCard(page)
-  await button(page, 'Ich bin Zoë').click()
+  await expect(handover(page, 'Zoë')).toBeVisible()
   await button(page, 'Mit Tippen aufdecken').click()
+  await look('14-nachfrage')
+  await button(page, 'Ja, ich bin Zoë').click()
   await look('15-karte-impostor')
   await button(page, 'Verdecken').click()
   await button(page, 'Verdeckt weitergeben').click()
@@ -106,6 +117,9 @@ async function tour(page: Page, run: string) {
   await look('21-uebergabe-stimme')
   await button(page, `Ich bin ${LANG}`).click()
   await look('22-stimmzettel')
+  // Beide Rollen sehen ein gleich hohes Feld, damit aus der Ferne nichts auffällt.
+  const question = async () => (await page.locator('form label').boundingBox())!.height
+  const crewHeight = await question()
   await button(page, 'Zoë').click()
   await button(page, 'Dana').click()
   await page.locator('input[name="notiz"]').fill('Überraschungsparty')
@@ -114,6 +128,10 @@ async function tour(page: Page, run: string) {
   await look('24-pruefen')
   await button(page, 'Verbindlich abgeben').click()
   await vote(page, 'Ben', { suspects: ['Zoë', LANG], text: 'Schwerelosigkeit' })
+  await button(page, 'Ich bin Zoë').click()
+  await look('24-stimmzettel-impostor')
+  expect(await question()).toBe(crewHeight)
+  await button(page, 'Verdecken').click()
   await vote(page, 'Zoë', { suspects: [LANG, 'Ben'], text: 'Donaudampfschifffahrtsgesellschaft' })
   await vote(page, 'Dana', { suspects: ['Zoë', LANG] })
   await vote(page, 'Emil', { suspects: ['Zoë', 'Ben'], text: 'Eimer' })
@@ -124,7 +142,7 @@ async function tour(page: Page, run: string) {
   await button(page, 'Rollen aufdecken').click()
   await look('27-rollen')
   await button(page, 'Wort und Versuche zeigen').click()
-  await page.getByText('Was wir noch gesagt hätten').click()
+  await page.getByText('Unsere Tarnwörter').click()
   await page.getByText('Wer hat wen verdächtigt?').click()
   await look('28-wort')
   await button(page, 'Ergebnis bestätigen').click()
@@ -177,8 +195,7 @@ async function sideTour(page: Page, run: string) {
 
   await rig(page, { wordId: 'film-01', impostors: ['Anna'], first: LANG })
   await start(page)
-  await button(page, 'Ich bin Anna').click()
-  await button(page, 'Mit Tippen aufdecken').click()
+  await tapOpen(page, 'Anna')
   await look('40-karte-satz')
   await button(page, 'Verdecken').click()
   await button(page, 'Verdeckt weitergeben').click()
@@ -261,26 +278,33 @@ test('50 Personen: Sitzkreis und Stimmzettel mit Suche', async ({ page, browserN
   await inspect(page, '62-stimmzettel', run)
 })
 
-for (const [wordId, word] of [
-  ['all-16', 'Schwerelosigkeit'],
-  ['feiern-19', 'Überraschungsparty'],
-  ['maerchen-17', 'Fliegender Teppich'],
+// Die längsten Wörter und Tippsätze, jeweils mit eingeblendeter Kategorie.
+for (const [wordId, text, category, role] of [
+  ['all-16', 'Schwerelosigkeit', 'Weltraum & Science-Fiction', 'Crew'],
+  ['all-15', 'Schwarzes Loch', 'Weltraum & Science-Fiction', 'Crew'],
+  ['feiern-19', 'Überraschungsparty', 'Feste & Feiern', 'Crew'],
+  ['maerchen-17', 'Fliegender Teppich', 'Märchen & Fantasie', 'Crew'],
+  ['aktionen-10', 'Schon eine kleine Entfernung macht es schwer verständlich.', 'Was wir tun', 'Impostor'],
+  ['all-13', 'Er zieht manchmal eine leuchtende Spur hinter sich her.', 'Weltraum & Science-Fiction', 'Impostor'],
 ] as const) {
-  test(`„${word}“ bleibt auf dem kleinsten Telefon vollständig lesbar`, async ({ page, browserName }) => {
+  test(`„${text}“ liegt auf dem kleinsten Telefon nie unter dem Finger`, async ({ page, browserName }) => {
     await page.setViewportSize({ width: 320, height: 568 })
     await openLobby(page, ['Anna', 'Ben', 'Cem'])
     await button(page, /^Kategorien/).click()
     await button(page, 'Alle').click()
     await button(page, '600 Begriffe übernehmen').click()
-    await rig(page, { wordId, impostors: ['Cem'], first: 'Ben' })
+    await page.getByText('Weitere Einstellungen').click()
+    await page.getByRole('switch', { name: /Kategorie verraten/ }).click()
+    const first = role === 'Impostor' ? 'Anna' : 'Ben'
+    await rig(page, { wordId, impostors: [role === 'Impostor' ? 'Anna' : 'Cem'], first })
     await start(page)
-    await button(page, 'Ich bin Anna').click()
     const release = await dragOpen(page)
-    const shown = page.getByText(word, { exact: true })
+    const shown = page.getByText(text, { exact: true })
     await expect(shown).toBeVisible()
+    await expect(page.getByText(category)).toBeVisible()
     await inspect(page, `70-${wordId}`, `${browserName}-320x568`)
 
-    // Eine Fingerkuppe von 44 px liegt in der Endposition unter dem Wort, nicht darauf.
+    // Eine Fingerkuppe von 44 px liegt in der Endposition unter dem Text, nicht darauf.
     const box = (await shown.boundingBox())!
     const card = (await page.getByTestId('lid').locator('..').boundingBox())!
     const finger = card.y + card.height - 32 - Math.max(64, card.height * 0.24) - 22

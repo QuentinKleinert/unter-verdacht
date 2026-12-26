@@ -7,7 +7,7 @@ import { GameContext, type Game, type RoundStart } from './game-context.ts'
 import { createId, drawRound } from './game/draw.ts'
 import { createInitialState, reducer } from './game/reducer.ts'
 import type { GameState } from './game/types.ts'
-import { DealPrivate, PrivacyGate } from './screens/Deal.tsx'
+import { DealCard } from './screens/Deal.tsx'
 import { Lobby } from './screens/Lobby.tsx'
 import { MenuDialog } from './screens/MenuDialog.tsx'
 import { BetweenRounds, Final, RoundResultScreen, RoundVoided } from './screens/Results.tsx'
@@ -16,7 +16,7 @@ import { RulesDialog, RulesIntro } from './screens/Rules.tsx'
 import { CategorySheet } from './screens/SettingSheets.tsx'
 import { Discuss, TableReady, Talk } from './screens/Table.tsx'
 import { emptyDraft, type VoteDraft } from './screens/draft.ts'
-import { VotePrivate } from './screens/Vote.tsx'
+import { BallotGate, VotePrivate } from './screens/Vote.tsx'
 import type { SafeStorage } from './storage/browser.ts'
 import { defaultPrefs, DEVICE_KEY, savePrefs, type DevicePrefs } from './storage/device.ts'
 import { SESSION_KEY, serializeSession } from './storage/session.ts'
@@ -158,17 +158,16 @@ export function App({ boot }: { boot: Boot }) {
           />
         )
       case 'DEAL_GATE':
+      case 'DEAL_PRIVATE':
         return (
-          <PrivacyGate
-            kind="card"
+          <DealCard
+            key={`${roundId}:${player!.id}`}
             player={player!}
             position={phase.index + 1}
             total={players.length}
             onMenu={openMenu}
           />
         )
-      case 'DEAL_PRIVATE':
-        return <DealPrivate key={player!.id} player={player!} />
       case 'TABLE_READY':
         return <TableReady onMenu={openMenu} />
       case 'TALK':
@@ -177,8 +176,7 @@ export function App({ boot }: { boot: Boot }) {
         return <Discuss onMenu={openMenu} />
       case 'VOTE_GATE':
         return (
-          <PrivacyGate
-            kind="ballot"
+          <BallotGate
             player={player!}
             position={phase.index + 1}
             total={players.length}

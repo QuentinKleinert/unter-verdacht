@@ -9,7 +9,6 @@ import {
 import { flushSync } from 'react-dom'
 import { revealThreshold, rubberBand } from './gesture.ts'
 import styles from './SecretCard.module.css'
-import { Eyes } from './Wordmark.tsx'
 import { cx } from '../cx.ts'
 
 type Drag = {
@@ -28,11 +27,17 @@ type Drag = {
  */
 export function SecretCard({
   open,
+  label,
+  grip,
   onOpen,
   onClose,
   renderSecret,
 }: {
   open: boolean
+  /** Steht auf dem Deckel. Darf nie etwas Geheimes enthalten. */
+  label: ReactNode
+  /** Kurzes Wort auf der Griffkante. */
+  grip: string
   onOpen: () => void
   onClose: () => void
   renderSecret: () => ReactNode
@@ -147,45 +152,36 @@ export function SecretCard({
         onPointerCancel={onPointerEnd}
         onLostPointerCapture={onPointerEnd}
       >
-        <HullFace />
-        <Grip />
+        <HullFace>{label}</HullFace>
+        <div className={styles.grip} aria-hidden="true">
+          <span className={styles.dots} />
+          <span className={styles.pull}>
+            <ChevronsUp size={28} strokeWidth={3.25} />
+            <span>{grip}</span>
+          </span>
+          <span className={styles.dots} />
+        </div>
       </div>
     </div>
   )
 }
 
-function HullFace({ children }: { children?: ReactNode }) {
+function HullFace({ children }: { children: ReactNode }) {
   return (
     <div className={styles.face}>
       <div className={styles.frame} aria-hidden="true" />
-      {children ?? (
-        <div className={styles.emblem}>
-          <Eyes />
-        </div>
-      )}
+      <div className={cx(styles.label, 'on-paper')}>{children}</div>
     </div>
   )
 }
 
-function Grip() {
+/** Geschlossener Umschlag für den Stimmzettel. Ohne Griff, denn er lässt sich nicht ziehen. */
+export function Envelope({ children }: { children: ReactNode }) {
   return (
-    <div className={styles.grip} aria-hidden="true">
-      <span className={styles.dots} />
-      <ChevronsUp size={34} strokeWidth={3} />
-      <span className={styles.dots} />
-    </div>
-  )
-}
-
-/** Geschlossene Hülle mit dem Namen der nächsten Person. Trägt nie ein Geheimnis. */
-export function ClosedHull({ children, kind }: { children: ReactNode; kind: 'card' | 'ballot' }) {
-  return (
-    <div className={styles.card} data-kind={kind}>
+    <div className={styles.card}>
       <div className={cx(styles.lid, styles.still)}>
-        <HullFace>
-          <div className={cx(styles.label, 'on-paper')}>{children}</div>
-        </HullFace>
-        {kind === 'card' ? <Grip /> : <div className={styles.flap} aria-hidden="true" />}
+        <HullFace>{children}</HullFace>
+        <div className={styles.flap} aria-hidden="true" />
       </div>
     </div>
   )

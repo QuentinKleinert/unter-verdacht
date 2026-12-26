@@ -112,10 +112,14 @@ export async function rig(page: Page, wish: Wish) {
 export async function start(page: Page) {
   await button(page, 'Spiel starten').click()
   const intro = button(page, /^(Verstanden|Karten austeilen|Los geht’s)/)
-  await expect(intro.or(button(page, /^Ich bin /))).toBeVisible()
+  await expect(intro.or(handover(page))).toBeVisible()
   if (await intro.isVisible()) await intro.click()
-  await expect(button(page, /^Ich bin /)).toBeVisible()
+  await expect(handover(page)).toBeVisible()
 }
+
+/** Geschlossene Übergabe, wahlweise für eine bestimmte Person. */
+export const handover = (page: Page, name?: string): Locator =>
+  heading(page, name === undefined ? /^Gib das Gerät an / : new RegExp(`^Gib das Gerät an ${name}$`))
 
 export async function deal(page: Page): Promise<Deal> {
   return (await snapshot(page)).round!.deal
@@ -126,7 +130,7 @@ export async function deal(page: Page): Promise<Deal> {
 export const lid = (page: Page) => page.getByTestId('lid')
 
 export async function lidBox(page: Page) {
-  // Erst messen, wenn der Bildschirmwechsel steht.
+  // Erst messen, wenn der Bildschirmwechsel steht und der Deckel sich nicht mehr von selbst bewegt.
   await expect(button(page, 'Mit Tippen aufdecken')).toBeEnabled()
   await expect
     .poll(() => lid(page).evaluate((element) => element.getAnimations().length), { intervals: [30] })
@@ -145,17 +149,21 @@ export async function dragOpen(page: Page) {
   return () => page.mouse.up()
 }
 
+/** Der Weg ohne Ziehen: antippen und bestätigen. */
+export async function tapOpen(page: Page, name: string) {
+  await button(page, 'Mit Tippen aufdecken').click()
+  await button(page, `Ja, ich bin ${name}`).click()
+}
+
 export type SeenCard = { name: string; text: string }
 
 /** Eine Person schaut nach und gibt verdeckt weiter. */
 export async function viewCard(page: Page, how: 'drag' | 'tap' = 'tap'): Promise<SeenCard> {
-  const gate = button(page, /^Ich bin /)
-  const name = (await gate.innerText()).replace('Ich bin ', '').trim()
-  await gate.click()
+  const name = (await handover(page).textContent())!.replace('Gib das Gerät an ', '').trim()
   let release: () => Promise<void>
   if (how === 'drag') release = await dragOpen(page)
   else {
-    await button(page, 'Mit Tippen aufdecken').click()
+    await tapOpen(page, name)
     release = () => button(page, 'Verdecken').click()
   }
   const secret = page.getByText(/^(Crewmate · Dein Wort|Impostor · Dein Tipp)$/)

@@ -36,7 +36,7 @@ describe('Spielstand', () => {
     const original = state.round!.deal
     for (const [index, player] of family.entries()) {
       const event = { roundId: roundId(state), playerId: player.id }
-      const open = run(state, { type: 'OPEN_GATE', ...event }, { type: 'CARD_OPEN', ...event })
+      const open = run(state, { type: 'CARD_OPEN', ...event })
       const restored = reload(open)
       expect(restored.phase).toEqual({ name: 'DEAL_GATE', index, seen: false })
       expect(restored.round!.deal).toEqual(original)
@@ -86,7 +86,7 @@ describe('Spielstand', () => {
     ['unbekannte Version', (s) => ({ ...s, schemaVersion: 2 })],
     ['fehlende Wort-ID', (s) => ({ ...s, round: { ...s.round!, deal: { ...s.round!.deal, wordId: 'weg-01' } } })],
     ['fremde Rolle', (s) => ({ ...s, round: { ...s.round!, deal: { ...s.round!.deal, impostorIds: ['Z'] } } })],
-    ['offene private Phase', (s) => ({ ...s, phase: { name: 'DEAL_PRIVATE', index: 0, seen: true, open: true } })],
+    ['offene private Phase', (s) => ({ ...s, phase: { name: 'DEAL_PRIVATE', index: 0, seen: true } })],
     ['Phase ohne Stimmzettel', (s) => ({ ...s, phase: { name: 'REVEAL_READY' } })],
     ['Phase ohne Runde', (s) => ({ ...s, round: null })],
     ['unbekannte Kategorie', (s) => ({ ...s, settings: { ...s.settings, categoryIds: ['weg'] } })],

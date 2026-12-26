@@ -92,8 +92,10 @@ export type RevealStage = 1 | 2 | 3
 
 export type Phase =
   | { name: 'LOBBY' }
+  /** Geschlossene Karte. `seen`: Diese Person hat schon nachgesehen und darf weitergeben. */
   | { name: 'DEAL_GATE'; index: number; seen: boolean }
-  | { name: 'DEAL_PRIVATE'; index: number; seen: boolean; open: boolean }
+  /** Offene Karte. `seen` beschreibt den Stand vor dem Öffnen, damit sich dabei nichts verschiebt. */
+  | { name: 'DEAL_PRIVATE'; index: number; seen: boolean }
   | { name: 'TABLE_READY' }
   | { name: 'TALK' }
   | { name: 'DISCUSS' }

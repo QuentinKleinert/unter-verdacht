@@ -322,7 +322,7 @@ function Solution({
 
       <details className={styles.details}>
         <summary>
-          Was wir noch gesagt hätten <ChevronDown size={20} aria-hidden="true" />
+          Unsere Tarnwörter <ChevronDown size={20} aria-hidden="true" />
         </summary>
         <dl>
           {crew.map((player) => (

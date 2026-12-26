@@ -1,80 +1,17 @@
-import { ArrowRight, Hand, Headphones } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { ArrowRight, Headphones } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { FitText } from '../components/FitText.tsx'
-import { PrivateBar, PublicBar, Screen } from '../components/Screen.tsx'
-import { ClosedHull, SecretCard } from '../components/SecretCard.tsx'
+import { PublicBar, Screen } from '../components/Screen.tsx'
+import { SecretCard } from '../components/SecretCard.tsx'
 import { Button } from '../components/ui.tsx'
 import { getCategoryOf, getWord } from '../data/catalog.ts'
-import { stepKey, useGame } from '../game-context.ts'
+import { useGame } from '../game-context.ts'
 import type { ActiveRound, Player } from '../game/types.ts'
+import { useStepLock } from '../hooks.ts'
 import { RoundStatus } from './RoundStatus.tsx'
 import styles from './Deal.module.css'
 
 const IDLE_CLOSE_MS = 15_000
-
-/** Neutrale Übergabe. Für Karten und Stimmzettel gleich, ohne jeden Hinweis auf Rollen. */
-export function PrivacyGate({
-  player,
-  position,
-  total,
-  kind,
-  onMenu,
-  onBack,
-}: {
-  player: Player
-  position: number
-  total: number
-  kind: 'card' | 'ballot'
-  onMenu: () => void
-  onBack?: () => void
-}) {
-  const { state, dispatch } = useGame()
-  const roundId = state.round!.deal.roundId
-  return (
-    <Screen
-      width="card"
-      topbar={
-        <PublicBar onMenu={onMenu}>
-          <RoundStatus />
-        </PublicBar>
-      }
-      before={`${kind === 'card' ? 'Karte' : 'Stimmzettel'} ${position} von ${total}`}
-      heading={
-        <>
-          <span className={styles.handover}>Gib das Gerät an</span>{' '}
-          <span className="visually-hidden">{player.name}</span>
-        </>
-      }
-      actions={
-        <>
-          <Button
-            variant="primary"
-            wide
-            onClick={() => dispatch({ type: 'OPEN_GATE', roundId, playerId: player.id })}
-          >
-            Ich bin {player.name}
-          </Button>
-          {onBack ? (
-            <Button variant="quiet" wide onClick={onBack}>
-              Zurück zur Diskussion
-            </Button>
-          ) : (
-            <p className={styles.hint}>
-              <Headphones size={18} aria-hidden="true" /> Bei Sprachausgabe bitte Kopfhörer verwenden
-            </p>
-          )}
-        </>
-      }
-    >
-      <ClosedHull kind={kind}>
-        <span className={styles.labelSmall}>{kind === 'card' ? 'Geheime Karte' : 'Geheime Wahl'}</span>
-        <FitText max={48} min={24} lines={2} as="span">
-          {player.name}
-        </FitText>
-      </ClosedHull>
-    </Screen>
-  )
-}
 
 /** Inhalt der geöffneten Karte. Beide Rollen nutzen dieselbe Fläche, Farbe und Anordnung. */
 export function SecretContent({ round, playerId }: { round: ActiveRound; playerId: string }) {
@@ -84,12 +21,15 @@ export function SecretContent({ round, playerId }: { round: ActiveRound; playerI
   const main = isImpostor ? (hint ?? 'Kein Tipp') : getWord(deal.wordId).word
   const sentence = main.includes(' ') && main.length > 24
   return (
-    <div className={styles.secret}>
+    <div className={styles.secret} data-sentence={sentence || undefined}>
       <p className={styles.role}>
         {isImpostor ? 'Impostor · Dein Tipp' : 'Crewmate · Dein Wort'}
       </p>
       {deal.settings.revealCategory && (
-        <p className={styles.category}>Kategorie: {getCategoryOf(deal.wordId).label}</p>
+        <p className={styles.category}>
+          <span>Kategorie: </span>
+          {getCategoryOf(deal.wordId).label}
+        </p>
       )}
       <FitText max={sentence ? 34 : 64} min={sentence ? 24 : 32} lines={sentence ? 5 : 2}>
         {main}
@@ -99,15 +39,36 @@ export function SecretContent({ round, playerId }: { round: ActiveRound; playerI
   )
 }
 
-export function DealPrivate({ player }: { player: Player }) {
+/**
+ * Übergabe und Karte in einem: Der Name liegt auf dem Deckel, die Person zieht ihn direkt hoch.
+ * Während der Finger zieht, ändert sich am Aufbau nichts, damit die Karte nicht unter ihm wegrutscht.
+ */
+export function DealCard({
+  player,
+  position,
+  total,
+  onMenu,
+}: {
+  player: Player
+  position: number
+  total: number
+  onMenu: () => void
+}) {
   const { state, dispatch } = useGame()
-  const [byTap, setByTap] = useState(false)
   const { phase } = state
   const round = state.round!
-  const roundId = round.deal.roundId
-  const open = phase.name === 'DEAL_PRIVATE' && phase.open
-  const seen = phase.name === 'DEAL_PRIVATE' && phase.seen
+  const { roundId } = round.deal
   const playerId = player.id
+  const open = phase.name === 'DEAL_PRIVATE'
+  const seen = (phase.name === 'DEAL_GATE' || phase.name === 'DEAL_PRIVATE') && phase.seen
+  const [byTap, setByTap] = useState(false)
+  const openByTap = open && byTap
+  // Ziehen ist Absicht, ein Tap beim Überreichen vielleicht nicht. Tippen fragt deshalb einmal nach.
+  const [asking, setAsking] = useState(false)
+
+  const locked = useStepLock(`${asking}:${openByTap}:${seen}`)
+  const mainButton = useRef<HTMLButtonElement>(null)
+  const refocus = useRef(false)
 
   const onOpen = useCallback(
     () => dispatch({ type: 'CARD_OPEN', roundId, playerId }),
@@ -120,7 +81,7 @@ export function DealPrivate({ player }: { player: Player }) {
 
   // Per Tippen geöffnet bleibt die Karte ohne Berührung höchstens 15 Sekunden offen.
   useEffect(() => {
-    if (!open || !byTap) return
+    if (!openByTap) return
     let timer = setTimeout(onClose, IDLE_CLOSE_MS)
     const restart = () => {
       clearTimeout(timer)
@@ -133,46 +94,155 @@ export function DealPrivate({ player }: { player: Player }) {
       document.removeEventListener('pointerdown', restart)
       document.removeEventListener('keydown', restart)
     }
-  }, [open, byTap, onClose])
+  }, [openByTap, onClose])
+
+  // Nach einer Pause hält vielleicht jemand anderes das Gerät. Dann wird neu gefragt.
+  useEffect(() => {
+    const reset = () => {
+      if (document.visibilityState === 'hidden') setAsking(false)
+    }
+    document.addEventListener('visibilitychange', reset)
+    return () => document.removeEventListener('visibilitychange', reset)
+  }, [])
+
+  // Die kurze Sperre nimmt dem Knopf den Fokus. Danach bekommt ihn der nächste Schritt zurück.
+  useEffect(() => {
+    if (!openByTap) return
+    const request = () => {
+      refocus.current = true
+    }
+    request()
+    return request
+  }, [openByTap])
+  useEffect(() => {
+    if (locked || !refocus.current) return
+    refocus.current = false
+    mainButton.current?.focus({ preventScroll: true })
+  }, [locked])
+
+  const tapToOpen = () => {
+    setByTap(true)
+    onOpen()
+  }
+
+  const mainAction = () => {
+    if (openByTap) {
+      return (
+        <Button
+          ref={mainButton}
+          wide
+          className={styles.main}
+          locked={locked}
+          onClick={onClose}
+        >
+          Verdecken
+        </Button>
+      )
+    }
+    if (seen) {
+      return (
+        <Button
+          ref={mainButton}
+          variant="primary"
+          wide
+          disabled={open}
+          locked={locked}
+          icon={<ArrowRight size={22} aria-hidden="true" />}
+          onClick={() => dispatch({ type: 'PASS', roundId, playerId })}
+        >
+          Verdeckt weitergeben
+        </Button>
+      )
+    }
+    if (asking) {
+      return (
+        <Button
+          ref={mainButton}
+          variant="primary"
+          wide
+          disabled={open}
+          locked={locked}
+          onClick={tapToOpen}
+        >
+          Ja, ich bin {player.name}
+        </Button>
+      )
+    }
+    return <p className={styles.how}>Festhalten zum Lesen, loslassen zum Verdecken</p>
+  }
+
+  const secondAction = () => {
+    if (openByTap) return <p className={styles.hint}>Verdeckt sich nach 15 Sekunden von selbst</p>
+    if (asking && !seen) {
+      return (
+        <p className={styles.hint}>
+          <span>
+            <Headphones size={18} aria-hidden="true" /> Bei Sprachausgabe bitte Kopfhörer verwenden
+          </span>
+        </p>
+      )
+    }
+    return (
+      <Button
+        variant="quiet"
+        wide
+        disabled={open}
+        onClick={() => {
+          if (seen) {
+            tapToOpen()
+          } else {
+            refocus.current = true
+            setAsking(true)
+          }
+        }}
+      >
+        Mit Tippen aufdecken
+      </Button>
+    )
+  }
 
   return (
     <Screen
       width="card"
-      step={`${stepKey(state)}`}
       topbar={
-        <PrivateBar>
-          Karte {state.players.indexOf(player) + 1} von {state.players.length} · {player.name}
-        </PrivateBar>
+        <PublicBar
+          onMenu={() => {
+            onClose()
+            onMenu()
+          }}
+        >
+          <RoundStatus />
+        </PublicBar>
       }
-      heading="Zieh die Karte hoch und halte sie fest"
-      headingClass={styles.instruction}
+      before={`Karte ${position} von ${total}`}
+      heading={
+        seen ? (
+          'Gemerkt? Dann weiter'
+        ) : (
+          <>
+            Gib das Gerät an <span className="visually-hidden">{player.name}</span>
+          </>
+        )
+      }
+      headingClass={styles.handover}
       actions={
         <>
-          <Button
-            wide
-            icon={<Hand size={20} aria-hidden="true" />}
-            onClick={() => {
-              setByTap(!open)
-              if (open) onClose()
-              else onOpen()
-            }}
-          >
-            {open ? 'Verdecken' : 'Mit Tippen aufdecken'}
-          </Button>
-          <Button
-            variant="primary"
-            wide
-            disabled={open || !seen}
-            icon={<ArrowRight size={22} aria-hidden="true" />}
-            onClick={() => dispatch({ type: 'PASS', roundId, playerId })}
-          >
-            Verdeckt weitergeben
-          </Button>
+          {mainAction()}
+          {secondAction()}
         </>
       }
     >
       <SecretCard
         open={open}
+        grip={open ? (byTap ? '' : 'Festhalten') : 'Hochziehen'}
+        label={
+          <>
+            <span className={styles.labelSmall}>Geheime Karte</span>
+            <FitText max={48} min={24} lines={2} as="span">
+              {player.name}
+            </FitText>
+          </>
+        }
         onOpen={() => {
           setByTap(false)
           onOpen()

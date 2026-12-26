@@ -30,6 +30,8 @@ export function stepKey(state: GameState): string {
 }
 
 function describePhase(phase: Phase): string {
+  // Offene und geschlossene Karte sind derselbe Bildschirm.
+  if (phase.name === 'DEAL_GATE' || phase.name === 'DEAL_PRIVATE') return `DEAL:${phase.index}`
   if ('index' in phase) return `${phase.name}:${phase.index}`
   if (phase.name === 'REVEAL') return `${phase.name}:${phase.stage}`
   return phase.name

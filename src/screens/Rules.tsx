@@ -16,7 +16,7 @@ export function RulesContent({ talk, inRound }: { talk: TalkMode; inRound: boole
     ['Hör genau hin.', listenRule(talk)],
     [
       'Stimmt geheim ab.',
-      'Alle wählen Verdächtige. Die Crew tippt noch eine Assoziation, die Impostoren ihren Lösungsversuch.',
+      'Alle wählen Verdächtige und tippen ein Wort: die Impostoren ihre Lösung, die Crew ein Tarnwort. So merkt niemand, wer gerade rät.',
     ],
     [
       'Deckt auf.',

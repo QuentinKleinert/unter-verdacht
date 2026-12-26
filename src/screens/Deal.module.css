@@ -8,8 +8,12 @@
   color: var(--ink-soft);
 }
 
+/* Beide Zeilen sind so hoch wie die Schaltflächen, die später an ihre Stelle treten. */
+.how,
 .hint {
-  color: var(--on-table-soft);
+  display: grid;
+  place-items: center;
+  min-height: var(--tap);
   text-align: center;
   text-wrap: balance;
 
@@ -19,8 +23,18 @@
   }
 }
 
-.instruction {
-  font-size: clamp(1.25rem, 5.4vw, 1.6rem);
+.how {
+  min-height: var(--tap-primary);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--on-table-soft);
+}
+
+button.main {
+  min-height: var(--tap-primary);
 }
 
 .secret {
@@ -56,8 +70,29 @@
 /* Auf kleinen Karten rückt das Wort nach oben, damit der Finger es nie verdeckt. */
 @container karte (max-height: 330px) {
   .secret {
-    --fit-max: 42;
-    gap: 0.25rem;
-    padding: 0.6rem 1rem 1rem;
+    --fit-max: 34;
+    gap: 0.15rem;
+    padding: 0.4rem 1rem 1rem;
+
+    &[data-sentence] {
+      --fit-max: 22;
+    }
+  }
+
+  .role,
+  .category {
+    line-height: 1.2;
+  }
+
+  .category {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+@container karte (max-height: 330px) and (max-width: 340px) {
+  .category span {
+    display: none;
   }
 }

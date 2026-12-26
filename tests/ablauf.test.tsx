@@ -20,6 +20,14 @@ import { renderApp } from '../src/test/render-app.tsx'
 const press = (name: string | RegExp) => screen.getByRole('button', { name })
 const tap = (name: string | RegExp) => fireEvent.click(press(name))
 const unlock = () => act(() => vi.advanceTimersByTime(STEP_LOCK_MS))
+const passTo = (name: string) => screen.getByRole('heading', { name: `Gib das Gerät an ${name}` })
+/** Ohne Ziehen: einmal antippen, einmal bestätigen. */
+const revealByTap = (name: string) => {
+  tap('Mit Tippen aufdecken')
+  unlock()
+  tap(`Ja, ich bin ${name}`)
+  unlock()
+}
 const secretLabel = () => screen.queryByText(/^(Crewmate · Dein Wort|Impostor · Dein Tipp)$/)
 
 /** Laufende Runde, in der Cem Impostor ist und das Wort „Popcorn“ lautet. */
@@ -38,11 +46,9 @@ function started(patch = {}): GameState {
 afterEach(() => vi.useRealTimers())
 
 describe('Geheime Karte', () => {
-  const openGate = () => {
+  const closedCard = () => {
     vi.useFakeTimers()
     renderApp(started())
-    unlock()
-    tap('Ich bin Anna')
     unlock()
     const lid = screen.getByTestId('lid')
     Object.defineProperty(lid.parentElement!, 'clientHeight', { configurable: true, value: 400 })
@@ -56,7 +62,7 @@ describe('Geheime Karte', () => {
   })
 
   it('zeigt das Wort erst ab der Schwelle von 24 % der Kartenhöhe', () => {
-    const lid = openGate()
+    const lid = closedCard()
     fireEvent.pointerDown(lid, at(500))
     fireEvent.pointerMove(lid, at(500 - 95))
     expect(secretLabel()).toBeNull()
@@ -66,19 +72,60 @@ describe('Geheime Karte', () => {
     expect(screen.getByText('Popcorn')).toBeInTheDocument()
     fireEvent.pointerUp(lid, at(500 - 96))
     expect(document.body.innerHTML).not.toContain('Popcorn')
+    unlock()
     expect(press('Verdeckt weitergeben')).toBeEnabled()
   })
 
   it('zählt einen kurzen Wisch nicht als gesehen', () => {
-    const lid = openGate()
+    const lid = closedCard()
     fireEvent.pointerDown(lid, at(500))
     fireEvent.pointerMove(lid, at(440))
     fireEvent.pointerUp(lid, at(440))
-    expect(press('Verdeckt weitergeben')).toBeDisabled()
+    unlock()
+    expect(screen.queryByRole('button', { name: 'Verdeckt weitergeben' })).toBeNull()
+    expect(passTo('Anna')).toBeInTheDocument()
+  })
+
+  it('deckt mit einem einzelnen Tap nie auf, auch nicht mit einem Doppeltap', () => {
+    const lid = closedCard()
+    fireEvent.pointerDown(lid, at(500))
+    fireEvent.pointerUp(lid, at(500))
+    fireEvent.click(lid)
+    expect(secretLabel()).toBeNull()
+    tap('Mit Tippen aufdecken')
+    tap('Ja, ich bin Anna')
+    expect(secretLabel()).toBeNull()
+    unlock()
+    expect(press('Ja, ich bin Anna')).toHaveFocus()
+    tap('Ja, ich bin Anna')
+    expect(secretLabel()).toBeInTheDocument()
+    // Der Knopf darunter ist kurz gesperrt, sonst ginge die Karte gleich wieder zu.
+    tap('Verdecken')
+    expect(secretLabel()).toBeInTheDocument()
+    unlock()
+    expect(press('Verdecken')).toHaveFocus()
+  })
+
+  it('fragt nach einer Pause neu, wer das Gerät hält', () => {
+    closedCard()
+    tap('Mit Tippen aufdecken')
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+    act(() => void document.dispatchEvent(new Event('visibilitychange')))
+    visibility.mockRestore()
+    expect(screen.queryByRole('button', { name: 'Ja, ich bin Anna' })).toBeNull()
+    expect(press('Mit Tippen aufdecken')).toBeInTheDocument()
+  })
+
+  it('schließt die Karte, bevor das Menü aufgeht', () => {
+    closedCard()
+    revealByTap('Anna')
+    tap('Menü')
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(document.body.innerHTML).not.toContain('Popcorn')
   })
 
   it('ignoriert weitere Finger', () => {
-    const lid = openGate()
+    const lid = closedCard()
     fireEvent.pointerDown(lid, at(500))
     fireEvent.pointerMove(lid, at(380, 2, false))
     expect(secretLabel()).toBeNull()
@@ -90,9 +137,10 @@ describe('Geheime Karte', () => {
   })
 
   it('schließt per Tippen geöffnete Karten nach 15 Sekunden ohne Berührung', () => {
-    openGate()
-    tap('Mit Tippen aufdecken')
+    closedCard()
+    revealByTap('Anna')
     expect(screen.getByText('Popcorn')).toBeInTheDocument()
+    fireEvent.pointerDown(document.body)
     act(() => vi.advanceTimersByTime(14_000))
     fireEvent.pointerDown(document.body)
     act(() => vi.advanceTimersByTime(14_900))
@@ -102,15 +150,19 @@ describe('Geheime Karte', () => {
   })
 
   it('sperrt neue Knöpfe kurz, damit ein Doppeltap niemanden überspringt', () => {
-    openGate()
-    tap('Mit Tippen aufdecken')
+    closedCard()
+    revealByTap('Anna')
     tap('Verdecken')
     tap('Verdeckt weitergeben')
-    expect(press('Ich bin Ben')).toBeDisabled()
-    tap('Ich bin Ben')
-    expect(press('Ich bin Ben')).toBeInTheDocument()
+    expect(press('Verdeckt weitergeben')).toBeDisabled()
     unlock()
-    expect(press('Ich bin Ben')).toBeEnabled()
+    expect(press('Verdeckt weitergeben')).toHaveFocus()
+    tap('Verdeckt weitergeben')
+    expect(passTo('Ben')).toBeInTheDocument()
+    expect(press('Mit Tippen aufdecken')).toBeDisabled()
+    tap('Mit Tippen aufdecken')
+    unlock()
+    expect(press('Mit Tippen aufdecken')).toBeEnabled()
   })
 })
 
@@ -142,7 +194,7 @@ describe('Stimmzettel', () => {
 
   it('sieht für Crew und Impostor bis auf zwei Textzeilen gleich aus', () => {
     atVote(1)
-    expect(screen.getByText('Deine Zugabe')).toBeInTheDocument()
+    expect(screen.getByText('Dein Tarnwort')).toBeInTheDocument()
     const crew = structure()
     expect(answer()).toHaveAttribute('autocomplete', 'off')
     expect(answer()).toHaveAttribute('autocorrect', 'off')
@@ -237,7 +289,7 @@ describe('Erschöpfter Wortvorrat', () => {
     ).toBeInTheDocument()
     tap('Auswahl neu mischen')
     tap('Neu mischen und starten')
-    expect(press('Ich bin Anna')).toBeInTheDocument()
+    expect(passTo('Anna')).toBeInTheDocument()
     const { usedWordIds } = (
       JSON.parse(sessionStorage.getItem(SESSION_KEY)!) as { state?: GameState } & GameState
     ).state ?? (JSON.parse(sessionStorage.getItem(SESSION_KEY)!) as GameState)
@@ -255,7 +307,7 @@ describe('Erschöpfter Wortvorrat', () => {
     tap('460 Begriffe übernehmen')
     expect(screen.queryByRole('dialog')).toBeNull()
     tap('Nächste Runde')
-    expect(press('Ich bin Anna')).toBeInTheDocument()
+    expect(passTo('Anna')).toBeInTheDocument()
   })
 })
 
@@ -266,12 +318,11 @@ describe('Große Gruppen', () => {
     renderApp(reducer(table, { type: 'START', deal: deal(table, seededRng(count)) }))
     for (let i = 1; i <= count; i += 1) {
       unlock()
-      tap(`Ich bin Person ${i}`)
-      unlock()
-      tap('Mit Tippen aufdecken')
+      revealByTap(`Person ${i}`)
       expect(secretLabel()).toBeInTheDocument()
       tap('Verdecken')
       expect(secretLabel()).toBeNull()
+      unlock()
       tap('Verdeckt weitergeben')
     }
     expect(screen.getByRole('heading', { name: /Alle bereit/ })).toBeInTheDocument()

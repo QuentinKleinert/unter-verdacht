@@ -63,7 +63,6 @@ export function dealAllCards(start: GameState): GameState {
     const event = { roundId: roundId(state), playerId: activePlayerId(state)! }
     state = run(
       state,
-      { type: 'OPEN_GATE', ...event },
       { type: 'CARD_OPEN', ...event },
       { type: 'CARD_CLOSE', ...event },
       { type: 'PASS', ...event },

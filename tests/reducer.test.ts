@@ -103,26 +103,26 @@ describe('Karten weitergeben', () => {
     const id = roundId(state)
     const anna = { roundId: id, playerId: 'A' }
     const ben = { roundId: id, playerId: 'B' }
-    expect(reducer(state, { type: 'OPEN_GATE', ...ben })).toBe(state)
-    state = run(state, { type: 'OPEN_GATE', ...anna })
-    expect(state.phase).toEqual({ name: 'DEAL_PRIVATE', index: 0, seen: false, open: false })
+    expect(reducer(state, { type: 'CARD_OPEN', ...ben })).toBe(state)
     expect(reducer(state, { type: 'PASS', ...anna })).toBe(state)
     state = run(state, { type: 'CARD_OPEN', ...anna })
+    expect(state.phase).toEqual({ name: 'DEAL_PRIVATE', index: 0, seen: false })
     expect(reducer(state, { type: 'PASS', ...anna })).toBe(state)
     state = run(state, { type: 'CARD_CLOSE', ...anna })
+    expect(state.phase).toEqual({ name: 'DEAL_GATE', index: 0, seen: true })
     expect(reducer(state, { type: 'PASS', ...ben })).toBe(state)
     state = run(state, { type: 'PASS', ...anna })
     expect(state.phase).toEqual({ name: 'DEAL_GATE', index: 1, seen: false })
     // Doppeltap: das veraltete Ereignis von Anna überspringt Ben nicht.
     expect(reducer(state, { type: 'PASS', ...anna })).toBe(state)
-    expect(reducer(state, { type: 'OPEN_GATE', ...anna })).toBe(state)
+    expect(reducer(state, { type: 'CARD_OPEN', ...anna })).toBe(state)
   })
 
   it('sperrt private Ansichten und behält die Zuteilung', () => {
     let state = started()
     const anna = { roundId: roundId(state), playerId: 'A' }
     const before = state.round
-    state = run(state, { type: 'OPEN_GATE', ...anna }, { type: 'CARD_OPEN', ...anna })
+    state = run(state, { type: 'CARD_OPEN', ...anna })
     state = run(state, { type: 'LOCK_PRIVATE' }, { type: 'LOCK_PRIVATE' })
     expect(state.phase).toEqual({ name: 'DEAL_GATE', index: 0, seen: true })
     expect(state.round).toBe(before)
