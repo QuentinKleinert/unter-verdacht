@@ -1,0 +1,48 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.eyes {
+  width: 4.25rem;
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 3px 4px rgb(4 16 18 / 45%));
+}
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 0.95;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.small {
+  font-size: 0.95rem;
+  color: var(--grip);
+  letter-spacing: 0;
+}
+
+.big {
+  font-size: clamp(1.5rem, 6.6vw, 2.1rem);
+  letter-spacing: -0.03em;
+}
+
+.mark[data-compact] {
+  gap: 0.4rem;
+
+  .eyes {
+    width: 2.25rem;
+  }
+
+  .small,
+  .big {
+    font-size: 1rem;
+  }
+
+  .text {
+    display: none;
+  }
+}

@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "01-enttarnt",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "impostorIds": [
+        "C"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": "Chips"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "E",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 0,
+          "B": 2,
+          "C": 3,
+          "D": 0,
+          "E": 0
+        },
+        "accusedIds": [
+          "C"
+        ],
+        "caughtIds": [
+          "C"
+        ],
+        "acceptedIds": [],
+        "winner": "crew",
+        "delta": {
+          "A": 3,
+          "B": 3,
+          "C": 0,
+          "D": 1,
+          "E": 3
+        }
+      }
+    },
+    {
+      "id": "02-gerettet",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "impostorIds": [
+        "C"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": " POP-corn! "
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "E",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 0,
+          "B": 2,
+          "C": 3,
+          "D": 0,
+          "E": 0
+        },
+        "accusedIds": [
+          "C"
+        ],
+        "caughtIds": [
+          "C"
+        ],
+        "acceptedIds": [
+          "C"
+        ],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 3,
+          "D": 0,
+          "E": 2
+        }
+      }
+    },
+    {
+      "id": "03-gleichstand",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "impostorIds": [
+        "C"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": null
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 0
+        },
+        "accusedIds": [],
+        "caughtIds": [],
+        "acceptedIds": [],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 2,
+          "D": 0
+        }
+      }
+    },
+    {
+      "id": "04-doppelter-erfolg",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "impostorIds": [
+        "C"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": "Popcorn"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 0
+        },
+        "accusedIds": [],
+        "caughtIds": [],
+        "acceptedIds": [
+          "C"
+        ],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 5,
+          "D": 0
+        }
+      }
+    },
+    {
+      "id": "05-geteilter-zweiter-platz",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "impostorIds": [
+        "C",
+        "D"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C",
+            "D"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C",
+            "D"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "A",
+            "B"
+          ],
+          "text": "Kuchen"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "C",
+            "A"
+          ],
+          "text": "Chips"
+        },
+        {
+          "voterId": "E",
+          "suspects": [
+            "C",
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "F",
+          "suspects": [
+            "C",
+            "E"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 2,
+          "B": 2,
+          "C": 5,
+          "D": 2,
+          "E": 1,
+          "F": 0
+        },
+        "accusedIds": [
+          "C"
+        ],
+        "caughtIds": [
+          "C"
+        ],
+        "acceptedIds": [],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 0,
+          "D": 2,
+          "E": 1,
+          "F": 1
+        }
+      }
+    },
+    {
+      "id": "06-eigener-erfolg",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "impostorIds": [
+        "C",
+        "D"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C",
+            "D"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C",
+            "D"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "A",
+            "B"
+          ],
+          "text": "Kuchen"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "C",
+            "A"
+          ],
+          "text": "Popcorn"
+        },
+        {
+          "voterId": "E",
+          "suspects": [
+            "C",
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "F",
+          "suspects": [
+            "C",
+            "E"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 2,
+          "B": 2,
+          "C": 5,
+          "D": 2,
+          "E": 1,
+          "F": 0
+        },
+        "accusedIds": [
+          "C"
+        ],
+        "caughtIds": [
+          "C"
+        ],
+        "acceptedIds": [
+          "D"
+        ],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 0,
+          "D": 5,
+          "E": 1,
+          "F": 1
+        }
+      }
+    },
+    {
+      "id": "07-beide-enttarnt",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "impostorIds": [
+        "C",
+        "D"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C",
+            "D"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "D",
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "D",
+            "A"
+          ],
+          "text": "Waffeln"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "C",
+            "A"
+          ],
+          "text": "Kino"
+        },
+        {
+          "voterId": "E",
+          "suspects": [
+            "C",
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "F",
+          "suspects": [
+            "D",
+            "E"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 2,
+          "B": 1,
+          "C": 4,
+          "D": 4,
+          "E": 1,
+          "F": 0
+        },
+        "accusedIds": [
+          "C",
+          "D"
+        ],
+        "caughtIds": [
+          "C",
+          "D"
+        ],
+        "acceptedIds": [],
+        "winner": "crew",
+        "delta": {
+          "A": 3,
+          "B": 3,
+          "C": 0,
+          "D": 0,
+          "E": 2,
+          "F": 2
+        }
+      }
+    },
+    {
+      "id": "08-einer-rettet-beide",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "impostorIds": [
+        "C",
+        "D"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C",
+            "D"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "D",
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "D",
+            "A"
+          ],
+          "text": "Popcorn"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "C",
+            "A"
+          ],
+          "text": "Kino"
+        },
+        {
+          "voterId": "E",
+          "suspects": [
+            "C",
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "F",
+          "suspects": [
+            "D",
+            "E"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 2,
+          "B": 1,
+          "C": 4,
+          "D": 4,
+          "E": 1,
+          "F": 0
+        },
+        "accusedIds": [
+          "C",
+          "D"
+        ],
+        "caughtIds": [
+          "C",
+          "D"
+        ],
+        "acceptedIds": [
+          "C"
+        ],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 3,
+          "D": 0,
+          "E": 1,
+          "F": 1
+        }
+      }
+    },
+    {
+      "id": "09-alias",
+      "playerIds": [
+        "A",
+        "B",
+        "C"
+      ],
+      "impostorIds": [
+        "C"
+      ],
+      "wordId": "wohnen-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": "Couch"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "accusedIds": [
+          "C"
+        ],
+        "caughtIds": [
+          "C"
+        ],
+        "acceptedIds": [
+          "C"
+        ],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 3
+        }
+      }
+    },
+    {
+      "id": "10-gruppenentscheid",
+      "playerIds": [
+        "A",
+        "B",
+        "C"
+      ],
+      "impostorIds": [
+        "C"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": "Popkorn"
+        }
+      ],
+      "reviewOverrides": {
+        "C": true
+      },
+      "expected": {
+        "votes": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "accusedIds": [
+          "C"
+        ],
+        "caughtIds": [
+          "C"
+        ],
+        "acceptedIds": [
+          "C"
+        ],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 3
+        }
+      }
+    },
+    {
+      "id": "11-falsche-person",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "impostorIds": [
+        "A"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "B"
+          ],
+          "text": "Pop"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "A"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 1,
+          "B": 3,
+          "C": 0,
+          "D": 0
+        },
+        "accusedIds": [
+          "B"
+        ],
+        "caughtIds": [],
+        "acceptedIds": [],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 2,
+          "C": 0,
+          "D": 0
+        }
+      }
+    },
+    {
+      "id": "12-umlaut",
+      "playerIds": [
+        "A",
+        "B",
+        "C"
+      ],
+      "impostorIds": [
+        "B"
+      ],
+      "wordId": "essen-05",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Doener"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "accusedIds": [
+          "B"
+        ],
+        "caughtIds": [
+          "B"
+        ],
+        "acceptedIds": [
+          "B"
+        ],
+        "winner": "impostors",
+        "delta": {
+          "A": 2,
+          "B": 3,
+          "C": 2
+        }
+      }
+    },
+    {
+      "id": "13-alle-gleich",
+      "playerIds": [
+        "A",
+        "B",
+        "C"
+      ],
+      "impostorIds": [
+        "C"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "A"
+          ],
+          "text": "Mais"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 1,
+          "B": 1,
+          "C": 1
+        },
+        "accusedIds": [],
+        "caughtIds": [],
+        "acceptedIds": [],
+        "winner": "impostors",
+        "delta": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        }
+      }
+    },
+    {
+      "id": "14-nur-einer-richtig-gewaehlt",
+      "playerIds": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "impostorIds": [
+        "C",
+        "D"
+      ],
+      "wordId": "film-01",
+      "ballots": [
+        {
+          "voterId": "A",
+          "suspects": [
+            "B",
+            "C"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "B",
+          "suspects": [
+            "C",
+            "A"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "C",
+          "suspects": [
+            "B",
+            "A"
+          ],
+          "text": "Eis"
+        },
+        {
+          "voterId": "D",
+          "suspects": [
+            "C",
+            "A"
+          ],
+          "text": "Tüte"
+        },
+        {
+          "voterId": "E",
+          "suspects": [
+            "C",
+            "B"
+          ],
+          "text": "Zugabe"
+        },
+        {
+          "voterId": "F",
+          "suspects": [
+            "C",
+            "B"
+          ],
+          "text": "Zugabe"
+        }
+      ],
+      "reviewOverrides": {},
+      "expected": {
+        "votes": {
+          "A": 3,
+          "B": 4,
+          "C": 5,
+          "D": 0,
+          "E": 0,
+          "F": 0
+        },
+        "accusedIds": [
+          "B",
+          "C"
+        ],
+        "caughtIds": [
+          "C"
+        ],
+        "acceptedIds": [],
+        "winner": "impostors",
+        "delta": {
+          "A": 1,
+          "B": 1,
+          "C": 0,
+          "D": 2,
+          "E": 1,
+          "F": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    left: var(--x);
+    top: -32px;
+    width: var(--size);
+    height: calc(var(--size) * 1.4);
+    opacity: 0;
+    animation: fall var(--time) cubic-bezier(0.3, 0.2, 0.6, 1) var(--delay) 1 both;
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}

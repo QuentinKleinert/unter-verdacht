@@ -1,0 +1,65 @@
+:root {
+  /* Palette „Geheime Spielkarte“ */
+  --table: #102b30;
+  --table-deep: #0b2024;
+  --raised: #193e43;
+  --raised-strong: #23525a;
+  --paper: #fff8ea;
+  --paper-shade: #f3e8d0;
+  --paper-edge: #dccdab;
+  --ink: #122629;
+  --ink-soft: #48595c;
+  --grip: #ffd166;
+  --grip-deep: #c8962b;
+  --mint: #8ce0bc;
+  --coral: #ff9b86;
+  --on-table-soft: #b7cbc9;
+  --line: rgb(255 248 234 / 16%);
+  --line-strong: rgb(255 248 234 / 34%);
+  --ink-line: rgb(18 38 41 / 16%);
+
+  /* 8-px-Raster */
+  --s-half: 0.25rem;
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s5: 2.5rem;
+  --s6: 3rem;
+
+  --radius-card: 24px;
+  --radius: 16px;
+  --radius-small: 12px;
+
+  --tap: 48px;
+  --tap-primary: 56px;
+
+  --font: 'Nunito Sans', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 1px 0 var(--paper-edge), 0 10px 24px -8px rgb(4 16 18 / 60%);
+  --shadow-sheet: 0 -8px 40px rgb(4 16 18 / 55%);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-lid: 200ms;
+  --t-screen: 160ms;
+
+  /* Kartenrücken: überlappende Kreise ergeben Linsen, die wie Augen schauen. */
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23FFF8EA' stroke-opacity='.17' stroke-width='1.4'%3E%3Ccircle cx='28' cy='28' r='28'/%3E%3Ccircle r='28'/%3E%3Ccircle cx='56' r='28'/%3E%3Ccircle cy='56' r='28'/%3E%3Ccircle cx='56' cy='56' r='28'/%3E%3C/g%3E%3Cg fill='%23FFF8EA' fill-opacity='.2'%3E%3Ccircle cx='14' cy='14' r='2.4'/%3E%3Ccircle cx='42' cy='14' r='2.4'/%3E%3Ccircle cx='14' cy='42' r='2.4'/%3E%3Ccircle cx='42' cy='42' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-lid: 1ms;
+    --t-screen: 1ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: rgb(255 248 234 / 50%);
+    --line-strong: rgb(255 248 234 / 80%);
+    --ink-line: rgb(18 38 41 / 60%);
+    --on-table-soft: #e6f0ee;
+    --ink-soft: var(--ink);
+  }
+}

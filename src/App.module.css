@@ -1,0 +1,14 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 1072px;
+  margin-inline: auto;
+  padding: calc(0.25rem + env(safe-area-inset-top)) 0.5rem 0.25rem 1rem;
+  background: var(--raised);
+  border-radius: 0 0 var(--radius) var(--radius);
+
+  p {
+    flex: 1;
+  }
+}

@@ -1,0 +1,137 @@
+.lobby {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: 100%;
+  max-width: 1072px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: calc(0.75rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0
+    max(1rem, env(safe-area-inset-left));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+
+  > * {
+    flex: none;
+  }
+
+  button {
+    padding-inline: 0.8rem;
+  }
+}
+
+.columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s3);
+}
+
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.used {
+  padding: 0.9rem 1rem 0.35rem;
+  border-radius: var(--radius);
+  background: rgb(4 16 18 / 26%);
+
+  p {
+    color: var(--on-table-soft);
+  }
+
+  button {
+    margin-left: -1.1rem;
+    text-align: left;
+  }
+}
+
+.start {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  padding-block: 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--table) 14px);
+
+  button {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  button[aria-disabled='true'] {
+    background: var(--raised-strong);
+    color: var(--paper);
+    box-shadow: none;
+  }
+
+  p {
+    text-align: center;
+    color: var(--on-table-soft);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p[data-problem] {
+    color: var(--grip);
+    font-weight: 800;
+  }
+}
+
+@media (max-width: 359px) {
+  .header button svg {
+    display: none;
+  }
+}
+
+@media (max-height: 460px) {
+  .start {
+    position: static;
+  }
+}
+
+@media (max-height: 460px) and (min-width: 600px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: var(--s2);
+  }
+
+  .start {
+    position: sticky;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    align-items: center;
+    padding-block: 0.6rem calc(0.5rem + env(safe-area-inset-bottom));
+
+    button {
+      order: 1;
+    }
+
+    p {
+      text-align: right;
+    }
+  }
+}
+
+@media (min-width: 860px) {
+  .lobby {
+    padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right));
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+}

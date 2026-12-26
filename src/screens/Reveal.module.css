@@ -1,0 +1,347 @@
+.pile {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+
+  span {
+    --turn: calc((var(--i) - 3) * 9deg);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(54%, 220px);
+    aspect-ratio: 1.45;
+    margin: -76px 0 0 calc(min(54%, 220px) / -2);
+    border-radius: 14px;
+    background: var(--pattern) center / 56px 56px var(--raised);
+    border: 1.5px solid rgb(255 248 234 / 40%);
+    box-shadow: 0 6px 14px -6px rgb(4 16 18 / 70%);
+    transform: rotate(var(--turn)) translateY(calc(var(--i) * -3px));
+  }
+}
+
+.steps {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: var(--radius);
+  background: rgb(4 16 18 / 30%);
+
+  button {
+    flex: 1;
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    font-weight: 800;
+    color: var(--on-table-soft);
+
+    &[aria-current] {
+      background: var(--raised-strong);
+      color: var(--paper);
+    }
+  }
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1rem;
+    row-gap: 0.3rem;
+  }
+}
+
+.barName {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.barCount {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.barTrack {
+  grid-column: 1 / -1;
+  height: 16px;
+  border-radius: 8px;
+  background: rgb(4 16 18 / 36%);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    width: calc(var(--share) * 100%);
+    border-radius: inherit;
+    background: var(--paper);
+    transform-origin: left;
+    animation: grow 420ms var(--ease-out) var(--delay) backwards;
+  }
+
+  [data-accused] > & span {
+    background: var(--coral);
+  }
+}
+
+.tag {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  font-size: 1rem;
+  font-weight: 800;
+
+  &[data-tone='accused'] {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--ink);
+  }
+}
+
+.remark {
+  color: var(--on-table-soft);
+  text-wrap: balance;
+}
+
+.impostors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.35rem;
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    animation: turn 320ms var(--ease-out) backwards;
+  }
+
+  li:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  li:nth-child(n + 3) {
+    animation-delay: 160ms;
+  }
+}
+
+.roleSmall {
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.verdict {
+  margin-top: 0.35rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 900;
+
+  &[data-caught] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.crew {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+
+  h2 {
+    font-size: 1.125rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  li {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--raised);
+    font-weight: 700;
+  }
+}
+
+.word {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+
+  p + p {
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+}
+
+.attempts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+
+  > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius-card);
+    background: var(--raised);
+  }
+}
+
+.attemptWho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  strong {
+    font-size: 1.125rem;
+    font-weight: 900;
+  }
+
+  span {
+    color: var(--on-table-soft);
+  }
+}
+
+.guess {
+  font-size: 1.625rem;
+  font-weight: 900;
+  line-height: 1.2;
+  hyphens: auto;
+
+  &[data-long] {
+    font-size: 1.25rem;
+  }
+}
+
+.judge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: var(--radius);
+  background: rgb(4 16 18 / 34%);
+
+  button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    font-weight: 800;
+    color: var(--on-table-soft);
+
+    &[aria-pressed='true'] {
+      background: var(--paper);
+      color: var(--ink);
+    }
+  }
+}
+
+.suggestion {
+  font-size: 1rem;
+  color: var(--on-table-soft);
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    color: var(--on-table-soft);
+  }
+
+  strong {
+    color: var(--paper);
+    font-weight: 900;
+  }
+}
+
+.details {
+  border-top: 1px solid var(--line);
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    font-weight: 800;
+
+    svg {
+      transition: transform 140ms ease-out;
+    }
+  }
+
+  &[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+
+  dt {
+    color: var(--on-table-soft);
+  }
+
+  dd {
+    font-weight: 800;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotateX(-70deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barTrack span,
+  .impostors li {
+    animation: none;
+  }
+}

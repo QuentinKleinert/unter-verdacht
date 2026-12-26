@@ -1,0 +1,6633 @@
+{
+  "schemaVersion": 1,
+  "locale": "de-DE",
+  "categories": [
+    {
+      "id": "wohnen",
+      "label": "Haus & Wohnen",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "wohnen-01",
+          "word": "Sofa",
+          "aliases": [
+            "Couch"
+          ],
+          "hints": [
+            "Sonntag",
+            "Besuch"
+          ],
+          "starter": "Hier rückt man manchmal zusammen."
+        },
+        {
+          "id": "wohnen-02",
+          "word": "Kissen",
+          "aliases": [],
+          "hints": [
+            "weich",
+            "Schlacht"
+          ],
+          "starter": "Einmal aufschütteln hilft oft."
+        },
+        {
+          "id": "wohnen-03",
+          "word": "Bett",
+          "aliases": [],
+          "hints": [
+            "Morgen",
+            "Hotel"
+          ],
+          "starter": "Manchmal bleibt man einfach liegen."
+        },
+        {
+          "id": "wohnen-04",
+          "word": "Spiegel",
+          "aliases": [],
+          "hints": [
+            "Bad",
+            "Eitelkeit"
+          ],
+          "starter": "Man schaut oft vor dem Ausgehen hinein."
+        },
+        {
+          "id": "wohnen-05",
+          "word": "Lampe",
+          "aliases": [],
+          "hints": [
+            "Abend",
+            "Decke"
+          ],
+          "starter": "Ab und zu blendet sie."
+        },
+        {
+          "id": "wohnen-06",
+          "word": "Fenster",
+          "aliases": [],
+          "hints": [
+            "Aussicht",
+            "Zugluft"
+          ],
+          "starter": "Im Winter beschlägt es manchmal."
+        },
+        {
+          "id": "wohnen-07",
+          "word": "Tür",
+          "aliases": [],
+          "hints": [
+            "Besuch",
+            "Knarren"
+          ],
+          "starter": "Manchmal fällt sie ins Schloss."
+        },
+        {
+          "id": "wohnen-08",
+          "word": "Treppe",
+          "aliases": [],
+          "hints": [
+            "oben",
+            "Geländer"
+          ],
+          "starter": "Kinder nehmen manchmal zwei auf einmal."
+        },
+        {
+          "id": "wohnen-09",
+          "word": "Schlüssel",
+          "aliases": [],
+          "hints": [
+            "Tasche",
+            "Metall"
+          ],
+          "starter": "Er fehlt oft genau beim Losgehen."
+        },
+        {
+          "id": "wohnen-10",
+          "word": "Teppich",
+          "aliases": [],
+          "hints": [
+            "Boden",
+            "Fleck"
+          ],
+          "starter": "Krümel gehen darin gern verloren."
+        },
+        {
+          "id": "wohnen-11",
+          "word": "Schrank",
+          "aliases": [],
+          "hints": [
+            "Ordnung",
+            "Holz"
+          ],
+          "starter": "Hinter geschlossenen Türen herrscht manchmal Chaos."
+        },
+        {
+          "id": "wohnen-12",
+          "word": "Badewanne",
+          "aliases": [],
+          "hints": [
+            "Schaum",
+            "Feierabend"
+          ],
+          "starter": "Für manche ist sie zu kurz."
+        },
+        {
+          "id": "wohnen-13",
+          "word": "Zahnbürste",
+          "aliases": [],
+          "hints": [
+            "Morgen",
+            "Reise"
+          ],
+          "starter": "Im Bad hat meist jeder eine eigene."
+        },
+        {
+          "id": "wohnen-14",
+          "word": "Handtuch",
+          "aliases": [],
+          "hints": [
+            "Haken",
+            "Strand"
+          ],
+          "starter": "Nach Gebrauch hängt man es auf."
+        },
+        {
+          "id": "wohnen-15",
+          "word": "Staubsauger",
+          "aliases": [],
+          "hints": [
+            "Lärm",
+            "Krümel"
+          ],
+          "starter": "Haustiere nehmen manchmal Reißaus."
+        },
+        {
+          "id": "wohnen-16",
+          "word": "Waschmaschine",
+          "aliases": [],
+          "hints": [
+            "Drehung",
+            "Socken"
+          ],
+          "starter": "Manchmal wandert sie ein kleines Stück."
+        },
+        {
+          "id": "wohnen-17",
+          "word": "Balkon",
+          "aliases": [],
+          "hints": [
+            "Blumen",
+            "Geländer"
+          ],
+          "starter": "Dort sitzt man an warmen Abenden."
+        },
+        {
+          "id": "wohnen-18",
+          "word": "Keller",
+          "aliases": [],
+          "hints": [
+            "Treppe",
+            "Vorrat"
+          ],
+          "starter": "Dort lagern oft alte Sachen."
+        },
+        {
+          "id": "wohnen-19",
+          "word": "Briefkasten",
+          "aliases": [],
+          "hints": [
+            "Straße",
+            "Werbung"
+          ],
+          "starter": "Manche schauen jeden Morgen hinein."
+        },
+        {
+          "id": "wohnen-20",
+          "word": "Wecker",
+          "aliases": [],
+          "hints": [
+            "Schule",
+            "Montag"
+          ],
+          "starter": "Fünf Minuten mehr wären schön."
+        }
+      ]
+    },
+    {
+      "id": "kueche",
+      "label": "Küche & Geräte",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "kueche-01",
+          "word": "Kühlschrank",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Magnet"
+          ],
+          "starter": "Man öffnet ihn manchmal aus Langeweile."
+        },
+        {
+          "id": "kueche-02",
+          "word": "Herd",
+          "aliases": [],
+          "hints": [
+            "Hitze",
+            "Knopf"
+          ],
+          "starter": "Vor dem Urlaub prüft man ihn zweimal."
+        },
+        {
+          "id": "kueche-03",
+          "word": "Backofen",
+          "aliases": [],
+          "hints": [
+            "Blech",
+            "Sonntag"
+          ],
+          "starter": "Man schaut durch eine heiße Scheibe."
+        },
+        {
+          "id": "kueche-04",
+          "word": "Toaster",
+          "aliases": [],
+          "hints": [
+            "Frühstück",
+            "Sprung"
+          ],
+          "starter": "Manchmal riecht es plötzlich verbrannt."
+        },
+        {
+          "id": "kueche-05",
+          "word": "Wasserkocher",
+          "aliases": [],
+          "hints": [
+            "Pause",
+            "Kalk"
+          ],
+          "starter": "Er wird erst laut und dann still."
+        },
+        {
+          "id": "kueche-06",
+          "word": "Mikrowelle",
+          "aliases": [],
+          "hints": [
+            "Reste",
+            "Piepen"
+          ],
+          "starter": "In der Mitte bleibt es manchmal kalt."
+        },
+        {
+          "id": "kueche-07",
+          "word": "Pfanne",
+          "aliases": [],
+          "hints": [
+            "Griff",
+            "Öl"
+          ],
+          "starter": "Profis wenden mit einem Schwung."
+        },
+        {
+          "id": "kueche-08",
+          "word": "Topf",
+          "aliases": [],
+          "hints": [
+            "Deckel",
+            "Dampf"
+          ],
+          "starter": "Wenn man wegsieht, läuft er über."
+        },
+        {
+          "id": "kueche-09",
+          "word": "Sieb",
+          "aliases": [],
+          "hints": [
+            "Löcher",
+            "Nudeln"
+          ],
+          "starter": "Ein Teil bleibt oben hängen."
+        },
+        {
+          "id": "kueche-10",
+          "word": "Schneidebrett",
+          "aliases": [],
+          "hints": [
+            "Holz",
+            "Spuren"
+          ],
+          "starter": "Es schützt die Arbeitsfläche."
+        },
+        {
+          "id": "kueche-11",
+          "word": "Messer",
+          "aliases": [],
+          "hints": [
+            "Schärfe",
+            "Besteck"
+          ],
+          "starter": "Am Griff lässt es sich weiterreichen."
+        },
+        {
+          "id": "kueche-12",
+          "word": "Gabel",
+          "aliases": [],
+          "hints": [
+            "Tisch",
+            "Spitzen"
+          ],
+          "starter": "Man kann damit etwas aufwickeln."
+        },
+        {
+          "id": "kueche-13",
+          "word": "Löffel",
+          "aliases": [],
+          "hints": [
+            "Suppe",
+            "Silber"
+          ],
+          "starter": "Beim Probieren pustet man kurz."
+        },
+        {
+          "id": "kueche-14",
+          "word": "Teller",
+          "aliases": [],
+          "hints": [
+            "Bruch",
+            "Rand"
+          ],
+          "starter": "Nachschlag passt meistens noch drauf."
+        },
+        {
+          "id": "kueche-15",
+          "word": "Tasse",
+          "aliases": [],
+          "hints": [
+            "Henkel",
+            "Büro"
+          ],
+          "starter": "Viele haben ein persönliches Lieblingsstück."
+        },
+        {
+          "id": "kueche-16",
+          "word": "Trinkglas",
+          "aliases": [
+            "Glas"
+          ],
+          "hints": [
+            "Klang",
+            "Durchsicht"
+          ],
+          "starter": "Beim Anstoßen hört man es gut."
+        },
+        {
+          "id": "kueche-17",
+          "word": "Schneebesen",
+          "aliases": [],
+          "hints": [
+            "Luft",
+            "Draht"
+          ],
+          "starter": "Man dreht ihn schnell aus dem Handgelenk."
+        },
+        {
+          "id": "kueche-18",
+          "word": "Nudelholz",
+          "aliases": [
+            "Teigrolle"
+          ],
+          "hints": [
+            "Druck",
+            "Bäckerei"
+          ],
+          "starter": "Es macht Unebenheiten platt."
+        },
+        {
+          "id": "kueche-19",
+          "word": "Küchenwaage",
+          "aliases": [],
+          "hints": [
+            "Gramm",
+            "Rezept"
+          ],
+          "starter": "Vor dem Befüllen stellt man sie zurück."
+        },
+        {
+          "id": "kueche-20",
+          "word": "Geschirrspüler",
+          "aliases": [
+            "Spülmaschine"
+          ],
+          "hints": [
+            "Korb",
+            "Tab"
+          ],
+          "starter": "Über das Einräumen wird oft gestritten."
+        }
+      ]
+    },
+    {
+      "id": "essen",
+      "label": "Lieblingsessen",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "essen-01",
+          "word": "Pizza",
+          "aliases": [],
+          "hints": [
+            "Karton",
+            "Abend"
+          ],
+          "starter": "Der Rand bleibt manchmal liegen."
+        },
+        {
+          "id": "essen-02",
+          "word": "Spaghetti",
+          "aliases": [],
+          "hints": [
+            "Italien",
+            "Fleck"
+          ],
+          "starter": "Manche schneiden sie zur Sicherheit klein."
+        },
+        {
+          "id": "essen-03",
+          "word": "Pommes",
+          "aliases": [
+            "Pommes frites",
+            "Fritten"
+          ],
+          "hints": [
+            "Freibad",
+            "Salz"
+          ],
+          "starter": "Man klaut sie gern vom Nachbarteller."
+        },
+        {
+          "id": "essen-04",
+          "word": "Burger",
+          "aliases": [
+            "Hamburger"
+          ],
+          "hints": [
+            "Stapel",
+            "Hände"
+          ],
+          "starter": "Beim Reinbeißen rutscht unten etwas raus."
+        },
+        {
+          "id": "essen-05",
+          "word": "Döner",
+          "aliases": [
+            "Döner Kebab"
+          ],
+          "hints": [
+            "Pause",
+            "Spieß"
+          ],
+          "starter": "Man bestellt ihn oft ohne Zwiebeln."
+        },
+        {
+          "id": "essen-06",
+          "word": "Schnitzel",
+          "aliases": [],
+          "hints": [
+            "Zitrone",
+            "Klopfen"
+          ],
+          "starter": "Manchmal verdeckt es fast den ganzen Teller."
+        },
+        {
+          "id": "essen-07",
+          "word": "Bratwurst",
+          "aliases": [],
+          "hints": [
+            "Rauch",
+            "Stadion"
+          ],
+          "starter": "Dazu gibt es oft nur ein Brötchen."
+        },
+        {
+          "id": "essen-08",
+          "word": "Sushi",
+          "aliases": [],
+          "hints": [
+            "Rolle",
+            "Stäbchen"
+          ],
+          "starter": "Man tunkt es oft kurz ein."
+        },
+        {
+          "id": "essen-09",
+          "word": "Lasagne",
+          "aliases": [],
+          "hints": [
+            "Schichten",
+            "Auflauf"
+          ],
+          "starter": "Das erste Stück zerfällt besonders leicht."
+        },
+        {
+          "id": "essen-10",
+          "word": "Suppe",
+          "aliases": [],
+          "hints": [
+            "Winter",
+            "Schüssel"
+          ],
+          "starter": "Bei Erkältung tut sie vielen gut."
+        },
+        {
+          "id": "essen-11",
+          "word": "Salat",
+          "aliases": [],
+          "hints": [
+            "Beilage",
+            "Grün"
+          ],
+          "starter": "Die Soße kommt oft erst kurz vorher dazu."
+        },
+        {
+          "id": "essen-12",
+          "word": "Brot",
+          "aliases": [],
+          "hints": [
+            "Kruste",
+            "Abend"
+          ],
+          "starter": "Die erste Scheibe hat viele Namen."
+        },
+        {
+          "id": "essen-13",
+          "word": "Käse",
+          "aliases": [],
+          "hints": [
+            "Geruch",
+            "Maus"
+          ],
+          "starter": "Manche Sorten werden über Jahre gelagert."
+        },
+        {
+          "id": "essen-14",
+          "word": "Butter",
+          "aliases": [],
+          "hints": [
+            "Messer",
+            "Frühstück"
+          ],
+          "starter": "Direkt aus der Kälte ist sie widerspenstig."
+        },
+        {
+          "id": "essen-15",
+          "word": "Spiegelei",
+          "aliases": [],
+          "hints": [
+            "Sonntag",
+            "Pfanne"
+          ],
+          "starter": "Die Mitte soll oft weich bleiben."
+        },
+        {
+          "id": "essen-16",
+          "word": "Reis",
+          "aliases": [],
+          "hints": [
+            "Asien",
+            "Hochzeit"
+          ],
+          "starter": "Beim Kochen wird daraus deutlich mehr."
+        },
+        {
+          "id": "essen-17",
+          "word": "Kartoffelbrei",
+          "aliases": [
+            "Kartoffelpüree",
+            "Kartoffelstampf"
+          ],
+          "hints": [
+            "Beilage",
+            "Stampfen"
+          ],
+          "starter": "Man macht gern eine Mulde für Soße."
+        },
+        {
+          "id": "essen-18",
+          "word": "Pfannkuchen",
+          "aliases": [
+            "Eierkuchen",
+            "Palatschinke"
+          ],
+          "hints": [
+            "Wenden",
+            "Teig"
+          ],
+          "starter": "Manche rollen ihn mit Marmelade ein."
+        },
+        {
+          "id": "essen-19",
+          "word": "Brezel",
+          "aliases": [
+            "Brezn",
+            "Bretzel"
+          ],
+          "hints": [
+            "Knoten",
+            "Salz"
+          ],
+          "starter": "Sie hat eine ziemlich eigene Form."
+        },
+        {
+          "id": "essen-20",
+          "word": "Sandwich",
+          "aliases": [],
+          "hints": [
+            "Pause",
+            "Dreieck"
+          ],
+          "starter": "In der Mitte stecken oft mehrere Zutaten."
+        }
+      ]
+    },
+    {
+      "id": "garten",
+      "label": "Obst & Gemüse",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "garten-01",
+          "word": "Apfel",
+          "aliases": [],
+          "hints": [
+            "Pause",
+            "Herbst"
+          ],
+          "starter": "In der Mitte bleibt meist etwas übrig."
+        },
+        {
+          "id": "garten-02",
+          "word": "Birne",
+          "aliases": [],
+          "hints": [
+            "Form",
+            "Baum"
+          ],
+          "starter": "Reif bekommt sie schnell Druckstellen."
+        },
+        {
+          "id": "garten-03",
+          "word": "Banane",
+          "aliases": [],
+          "hints": [
+            "Sport",
+            "Gelb"
+          ],
+          "starter": "Sie hat ihre eigene Verpackung."
+        },
+        {
+          "id": "garten-04",
+          "word": "Erdbeere",
+          "aliases": [],
+          "hints": [
+            "Sommer",
+            "Feld"
+          ],
+          "starter": "Ihre Oberfläche hat viele kleine Punkte."
+        },
+        {
+          "id": "garten-05",
+          "word": "Kirsche",
+          "aliases": [],
+          "hints": [
+            "Paar",
+            "Kern"
+          ],
+          "starter": "Man kann sie sich hinters Ohr hängen."
+        },
+        {
+          "id": "garten-06",
+          "word": "Weintraube",
+          "aliases": [
+            "Traube"
+          ],
+          "hints": [
+            "Ernte",
+            "Bündel"
+          ],
+          "starter": "Selten liegt nur eine allein da."
+        },
+        {
+          "id": "garten-07",
+          "word": "Wassermelone",
+          "aliases": [
+            "Melone"
+          ],
+          "hints": [
+            "Picknick",
+            "Streifen"
+          ],
+          "starter": "Ein Stück hält man oft mit beiden Händen."
+        },
+        {
+          "id": "garten-08",
+          "word": "Ananas",
+          "aliases": [],
+          "hints": [
+            "Urlaub",
+            "Stacheln"
+          ],
+          "starter": "Oben trägt sie eine grüne Krone."
+        },
+        {
+          "id": "garten-09",
+          "word": "Zitrone",
+          "aliases": [],
+          "hints": [
+            "Tee",
+            "Gesicht"
+          ],
+          "starter": "Ein Biss verändert den Gesichtsausdruck."
+        },
+        {
+          "id": "garten-10",
+          "word": "Orange",
+          "aliases": [
+            "Apfelsine"
+          ],
+          "hints": [
+            "Winter",
+            "Saft"
+          ],
+          "starter": "Nach dem Schälen duften die Hände."
+        },
+        {
+          "id": "garten-11",
+          "word": "Kiwi",
+          "aliases": [],
+          "hints": [
+            "Löffel",
+            "Pelz"
+          ],
+          "starter": "Die Schale fühlt sich ungewohnt an."
+        },
+        {
+          "id": "garten-12",
+          "word": "Pfirsich",
+          "aliases": [],
+          "hints": [
+            "Sommer",
+            "Flaum"
+          ],
+          "starter": "Beim Essen kleben oft die Finger."
+        },
+        {
+          "id": "garten-13",
+          "word": "Tomate",
+          "aliases": [],
+          "hints": [
+            "Rot",
+            "Soße"
+          ],
+          "starter": "Sie landet häufig auf italienischen Gerichten."
+        },
+        {
+          "id": "garten-14",
+          "word": "Gurke",
+          "aliases": [],
+          "hints": [
+            "Scheiben",
+            "Wellness"
+          ],
+          "starter": "Man legt sie manchmal auf die Augen."
+        },
+        {
+          "id": "garten-15",
+          "word": "Karotte",
+          "aliases": [
+            "Möhre",
+            "Mohrrübe"
+          ],
+          "hints": [
+            "Orange",
+            "Erde"
+          ],
+          "starter": "Sie taucht auch bei Schneefiguren auf."
+        },
+        {
+          "id": "garten-16",
+          "word": "Kartoffel",
+          "aliases": [
+            "Erdapfel"
+          ],
+          "hints": [
+            "Keller",
+            "Erde"
+          ],
+          "starter": "Aus ihren Augen wachsen kleine Triebe."
+        },
+        {
+          "id": "garten-17",
+          "word": "Zwiebel",
+          "aliases": [],
+          "hints": [
+            "Tränen",
+            "Schichten"
+          ],
+          "starter": "Schon beim Vorbereiten reagiert das Gesicht."
+        },
+        {
+          "id": "garten-18",
+          "word": "Knoblauch",
+          "aliases": [],
+          "hints": [
+            "Atem",
+            "Vampir"
+          ],
+          "starter": "Am nächsten Tag merkt man ihn noch."
+        },
+        {
+          "id": "garten-19",
+          "word": "Paprika",
+          "aliases": [],
+          "hints": [
+            "Farben",
+            "Füllung"
+          ],
+          "starter": "Innen ist viel Platz für anderes."
+        },
+        {
+          "id": "garten-20",
+          "word": "Kürbis",
+          "aliases": [],
+          "hints": [
+            "Herbst",
+            "Suppe"
+          ],
+          "starter": "Im Oktober bekommt er manchmal ein Gesicht."
+        }
+      ]
+    },
+    {
+      "id": "naschen",
+      "label": "Süßes & Getränke",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "naschen-01",
+          "word": "Schokolade",
+          "aliases": [
+            "Schoki"
+          ],
+          "hints": [
+            "Tafel",
+            "Trost"
+          ],
+          "starter": "In der Hosentasche wird es schwierig."
+        },
+        {
+          "id": "naschen-02",
+          "word": "Gummibärchen",
+          "aliases": [
+            "Gummibär",
+            "Gummibären"
+          ],
+          "hints": [
+            "Tüte",
+            "Bunt"
+          ],
+          "starter": "Manche suchen nur eine Farbe heraus."
+        },
+        {
+          "id": "naschen-03",
+          "word": "Lutscher",
+          "aliases": [
+            "Lolli"
+          ],
+          "hints": [
+            "Stiel",
+            "Geduld"
+          ],
+          "starter": "Er wird mit der Zeit kleiner."
+        },
+        {
+          "id": "naschen-04",
+          "word": "Kaugummi",
+          "aliases": [],
+          "hints": [
+            "Blase",
+            "Minze"
+          ],
+          "starter": "Unter dem Tisch ist er besonders unbeliebt."
+        },
+        {
+          "id": "naschen-05",
+          "word": "Waffel",
+          "aliases": [],
+          "hints": [
+            "Muster",
+            "Jahrmarkt"
+          ],
+          "starter": "Oft landet weißer Staub darauf."
+        },
+        {
+          "id": "naschen-06",
+          "word": "Eis",
+          "aliases": [
+            "Speiseeis",
+            "Eiscreme"
+          ],
+          "hints": [
+            "Sommer",
+            "Kugel"
+          ],
+          "starter": "Wer trödelt, bekommt klebrige Hände."
+        },
+        {
+          "id": "naschen-07",
+          "word": "Torte",
+          "aliases": [],
+          "hints": [
+            "Geburtstag",
+            "Schichten"
+          ],
+          "starter": "Der erste Schnitt ist oft feierlich."
+        },
+        {
+          "id": "naschen-08",
+          "word": "Keks",
+          "aliases": [],
+          "hints": [
+            "Dose",
+            "Krümel"
+          ],
+          "starter": "Manche tunken ihn kurz in Milch."
+        },
+        {
+          "id": "naschen-09",
+          "word": "Pudding",
+          "aliases": [],
+          "hints": [
+            "Haut",
+            "Löffel"
+          ],
+          "starter": "Beim Umdrehen wackelt er manchmal."
+        },
+        {
+          "id": "naschen-10",
+          "word": "Honig",
+          "aliases": [],
+          "hints": [
+            "Blüte",
+            "Gold"
+          ],
+          "starter": "Er zieht lange klebrige Fäden."
+        },
+        {
+          "id": "naschen-11",
+          "word": "Marmelade",
+          "aliases": [
+            "Konfitüre"
+          ],
+          "hints": [
+            "Frühstück",
+            "Glas"
+          ],
+          "starter": "Im Sommer kochen manche einen Vorrat."
+        },
+        {
+          "id": "naschen-12",
+          "word": "Zuckerwatte",
+          "aliases": [],
+          "hints": [
+            "Wolke",
+            "Kirmes"
+          ],
+          "starter": "Kaum im Mund ist sie verschwunden."
+        },
+        {
+          "id": "naschen-13",
+          "word": "Kaffee",
+          "aliases": [],
+          "hints": [
+            "Büro",
+            "Duft"
+          ],
+          "starter": "Für viele beginnt damit der Tag."
+        },
+        {
+          "id": "naschen-14",
+          "word": "Tee",
+          "aliases": [],
+          "hints": [
+            "Decke",
+            "Zeit"
+          ],
+          "starter": "Zu langes Warten macht ihn manchmal bitter."
+        },
+        {
+          "id": "naschen-15",
+          "word": "Kakao",
+          "aliases": [
+            "Heiße Schokolade"
+          ],
+          "hints": [
+            "Winter",
+            "Milch"
+          ],
+          "starter": "Oben schwimmen manchmal kleine Klumpen."
+        },
+        {
+          "id": "naschen-16",
+          "word": "Limonade",
+          "aliases": [
+            "Limo"
+          ],
+          "hints": [
+            "Sommer",
+            "Bläschen"
+          ],
+          "starter": "Beim Öffnen zischt es oft."
+        },
+        {
+          "id": "naschen-17",
+          "word": "Cola",
+          "aliases": [],
+          "hints": [
+            "Dunkel",
+            "Eiswürfel"
+          ],
+          "starter": "Viele bestellen sie zum Fast Food."
+        },
+        {
+          "id": "naschen-18",
+          "word": "Milchshake",
+          "aliases": [
+            "Milkshake"
+          ],
+          "hints": [
+            "Strohhalm",
+            "Schaum"
+          ],
+          "starter": "Manche Sorten sind fast zu dick zum Trinken."
+        },
+        {
+          "id": "naschen-19",
+          "word": "Apfelschorle",
+          "aliases": [],
+          "hints": [
+            "Sport",
+            "Sprudel"
+          ],
+          "starter": "Viele mischen sie sich selbst."
+        },
+        {
+          "id": "naschen-20",
+          "word": "Mineralwasser",
+          "aliases": [],
+          "hints": [
+            "Quelle",
+            "Flasche"
+          ],
+          "starter": "Im Restaurant gibt es oft zwei Varianten."
+        }
+      ]
+    },
+    {
+      "id": "tiere",
+      "label": "Tiere an Land",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "tiere-01",
+          "word": "Hund",
+          "aliases": [],
+          "hints": [
+            "Treue",
+            "Park"
+          ],
+          "starter": "Oft wartet er an der Haustür."
+        },
+        {
+          "id": "tiere-02",
+          "word": "Katze",
+          "aliases": [],
+          "hints": [
+            "Sofa",
+            "Nacht"
+          ],
+          "starter": "Sie entscheidet gern selbst über Nähe."
+        },
+        {
+          "id": "tiere-03",
+          "word": "Pferd",
+          "aliases": [],
+          "hints": [
+            "Wiese",
+            "Leder"
+          ],
+          "starter": "Man hört es schon auf dem Pflaster."
+        },
+        {
+          "id": "tiere-04",
+          "word": "Kuh",
+          "aliases": [],
+          "hints": [
+            "Glocke",
+            "Flecken"
+          ],
+          "starter": "Sie kaut auch im Liegen weiter."
+        },
+        {
+          "id": "tiere-05",
+          "word": "Schwein",
+          "aliases": [],
+          "hints": [
+            "Glück",
+            "Schlamm"
+          ],
+          "starter": "Die Nase spielt beim Suchen eine große Rolle."
+        },
+        {
+          "id": "tiere-06",
+          "word": "Schaf",
+          "aliases": [],
+          "hints": [
+            "Wolke",
+            "Wiese"
+          ],
+          "starter": "Manche zählen es vor dem Einschlafen."
+        },
+        {
+          "id": "tiere-07",
+          "word": "Ziege",
+          "aliases": [],
+          "hints": [
+            "Berg",
+            "Bart"
+          ],
+          "starter": "Auf kleinen Vorsprüngen ist sie erstaunlich sicher."
+        },
+        {
+          "id": "tiere-08",
+          "word": "Huhn",
+          "aliases": [],
+          "hints": [
+            "Hof",
+            "Korn"
+          ],
+          "starter": "Es scharrt gern im Boden."
+        },
+        {
+          "id": "tiere-09",
+          "word": "Kaninchen",
+          "aliases": [],
+          "hints": [
+            "Garten",
+            "Tunnel"
+          ],
+          "starter": "Beim Fressen bewegt sich die Nase schnell."
+        },
+        {
+          "id": "tiere-10",
+          "word": "Hamster",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Vorrat"
+          ],
+          "starter": "In die Backen passt erstaunlich viel."
+        },
+        {
+          "id": "tiere-11",
+          "word": "Igel",
+          "aliases": [],
+          "hints": [
+            "Herbst",
+            "Garten"
+          ],
+          "starter": "Bei Gefahr macht er sich ganz rund."
+        },
+        {
+          "id": "tiere-12",
+          "word": "Eichhörnchen",
+          "aliases": [],
+          "hints": [
+            "Park",
+            "Vorrat"
+          ],
+          "starter": "Es verschwindet blitzschnell am Stamm."
+        },
+        {
+          "id": "tiere-13",
+          "word": "Fuchs",
+          "aliases": [],
+          "hints": [
+            "Wald",
+            "Schlau"
+          ],
+          "starter": "In Geschichten trickst er gern andere aus."
+        },
+        {
+          "id": "tiere-14",
+          "word": "Wolf",
+          "aliases": [],
+          "hints": [
+            "Mond",
+            "Gruppe"
+          ],
+          "starter": "Sein Ruf ist weithin zu hören."
+        },
+        {
+          "id": "tiere-15",
+          "word": "Bär",
+          "aliases": [],
+          "hints": [
+            "Winter",
+            "Honig"
+          ],
+          "starter": "Als Stofftier ist er besonders beliebt."
+        },
+        {
+          "id": "tiere-16",
+          "word": "Elefant",
+          "aliases": [],
+          "hints": [
+            "Grau",
+            "Gedächtnis"
+          ],
+          "starter": "Er kann sich selbst eine Dusche geben."
+        },
+        {
+          "id": "tiere-17",
+          "word": "Giraffe",
+          "aliases": [],
+          "hints": [
+            "Flecken",
+            "Baum"
+          ],
+          "starter": "Beim Trinken muss sie sich weit bücken."
+        },
+        {
+          "id": "tiere-18",
+          "word": "Löwe",
+          "aliases": [],
+          "hints": [
+            "König",
+            "Gras"
+          ],
+          "starter": "Sein Ruf trägt weit über die Ebene."
+        },
+        {
+          "id": "tiere-19",
+          "word": "Zebra",
+          "aliases": [],
+          "hints": [
+            "Savanne",
+            "Muster"
+          ],
+          "starter": "Keins hat genau dieselbe Zeichnung."
+        },
+        {
+          "id": "tiere-20",
+          "word": "Känguru",
+          "aliases": [],
+          "hints": [
+            "Australien",
+            "Sprung"
+          ],
+          "starter": "Der Nachwuchs fährt eine Weile mit."
+        }
+      ]
+    },
+    {
+      "id": "meer",
+      "label": "Meer & Küste",
+      "defaultOn": false,
+      "words": [
+        {
+          "id": "meer-01",
+          "word": "Delfin",
+          "aliases": [
+            "Delphin"
+          ],
+          "hints": [
+            "Sprung",
+            "Gruppe"
+          ],
+          "starter": "Er begleitet manchmal ein Schiff."
+        },
+        {
+          "id": "meer-02",
+          "word": "Hai",
+          "aliases": [],
+          "hints": [
+            "Film",
+            "Flosse"
+          ],
+          "starter": "Schon ein kleiner Teil über Wasser macht nervös."
+        },
+        {
+          "id": "meer-03",
+          "word": "Wal",
+          "aliases": [],
+          "hints": [
+            "Riese",
+            "Atem"
+          ],
+          "starter": "Man sieht manchmal eine Fontäne."
+        },
+        {
+          "id": "meer-04",
+          "word": "Qualle",
+          "aliases": [],
+          "hints": [
+            "Durchsichtig",
+            "Sommer"
+          ],
+          "starter": "Einige möchte man lieber nicht berühren."
+        },
+        {
+          "id": "meer-05",
+          "word": "Krake",
+          "aliases": [
+            "Oktopus"
+          ],
+          "hints": [
+            "Versteck",
+            "Tinte"
+          ],
+          "starter": "Er kann mehrere Dinge gleichzeitig festhalten."
+        },
+        {
+          "id": "meer-06",
+          "word": "Seestern",
+          "aliases": [],
+          "hints": [
+            "Boden",
+            "Form"
+          ],
+          "starter": "Man findet ihn oft mit fünf Armen."
+        },
+        {
+          "id": "meer-07",
+          "word": "Seepferdchen",
+          "aliases": [],
+          "hints": [
+            "Aufrecht",
+            "Abzeichen"
+          ],
+          "starter": "Der Vater trägt den Nachwuchs aus."
+        },
+        {
+          "id": "meer-08",
+          "word": "Muschel",
+          "aliases": [],
+          "hints": [
+            "Urlaub",
+            "Sammlung"
+          ],
+          "starter": "Man hält sie sich manchmal ans Ohr."
+        },
+        {
+          "id": "meer-09",
+          "word": "Krabbe",
+          "aliases": [],
+          "hints": [
+            "Kneifen",
+            "Sand"
+          ],
+          "starter": "Sie läuft auffällig zur Seite."
+        },
+        {
+          "id": "meer-10",
+          "word": "Robbe",
+          "aliases": [],
+          "hints": [
+            "Felsen",
+            "Sonne"
+          ],
+          "starter": "An Land wirkt sie ziemlich unbeholfen."
+        },
+        {
+          "id": "meer-11",
+          "word": "Pinguin",
+          "aliases": [],
+          "hints": [
+            "Frack",
+            "Kälte"
+          ],
+          "starter": "Im Wasser ist er viel geschickter."
+        },
+        {
+          "id": "meer-12",
+          "word": "Möwe",
+          "aliases": [],
+          "hints": [
+            "Hafen",
+            "Diebstahl"
+          ],
+          "starter": "Beim Essen im Freien schaut man besser hoch."
+        },
+        {
+          "id": "meer-13",
+          "word": "Koralle",
+          "aliases": [],
+          "hints": [
+            "Farbe",
+            "Tauchen"
+          ],
+          "starter": "Viele kleine Lebewesen bauen daran."
+        },
+        {
+          "id": "meer-14",
+          "word": "Alge",
+          "aliases": [],
+          "hints": [
+            "Grün",
+            "Rutschig"
+          ],
+          "starter": "Manchmal wickelt sie sich um den Fuß."
+        },
+        {
+          "id": "meer-15",
+          "word": "Leuchtturm",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Felsen"
+          ],
+          "starter": "Sein Signal erkennt man von Weitem."
+        },
+        {
+          "id": "meer-16",
+          "word": "Welle",
+          "aliases": [],
+          "hints": [
+            "Rhythmus",
+            "Wind"
+          ],
+          "starter": "Sie läuft aus und verschwindet wieder."
+        },
+        {
+          "id": "meer-17",
+          "word": "Ebbe",
+          "aliases": [],
+          "hints": [
+            "Mond",
+            "Watt"
+          ],
+          "starter": "Plötzlich kann man viel weiter laufen."
+        },
+        {
+          "id": "meer-18",
+          "word": "Sandburg",
+          "aliases": [],
+          "hints": [
+            "Eimer",
+            "Kinder"
+          ],
+          "starter": "Ein einziger Schwall kann alles zerstören."
+        },
+        {
+          "id": "meer-19",
+          "word": "Anker",
+          "aliases": [],
+          "hints": [
+            "Schwer",
+            "Pause"
+          ],
+          "starter": "Er bleibt unten, bis es weitergeht."
+        },
+        {
+          "id": "meer-20",
+          "word": "Flaschenpost",
+          "aliases": [],
+          "hints": [
+            "Geheimnis",
+            "Strömung"
+          ],
+          "starter": "Wer sie findet, weiß vorher niemand."
+        }
+      ]
+    },
+    {
+      "id": "natur",
+      "label": "Wald & Natur",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "natur-01",
+          "word": "Baum",
+          "aliases": [],
+          "hints": [
+            "Schatten",
+            "Alter"
+          ],
+          "starter": "Sein Umfang wächst mit den Jahren."
+        },
+        {
+          "id": "natur-02",
+          "word": "Blatt",
+          "aliases": [],
+          "hints": [
+            "Herbst",
+            "Grün"
+          ],
+          "starter": "Es segelt manchmal bis vor die Tür."
+        },
+        {
+          "id": "natur-03",
+          "word": "Tannenzapfen",
+          "aliases": [],
+          "hints": [
+            "Basteln",
+            "Harz"
+          ],
+          "starter": "Er öffnet sich bei Trockenheit."
+        },
+        {
+          "id": "natur-04",
+          "word": "Pilz",
+          "aliases": [],
+          "hints": [
+            "Korb",
+            "Feuchtigkeit"
+          ],
+          "starter": "Viele tragen oben einen kleinen Hut."
+        },
+        {
+          "id": "natur-05",
+          "word": "Moos",
+          "aliases": [],
+          "hints": [
+            "Weich",
+            "Schatten"
+          ],
+          "starter": "Es fühlt sich wie ein Polster an."
+        },
+        {
+          "id": "natur-06",
+          "word": "Rose",
+          "aliases": [],
+          "hints": [
+            "Geschenk",
+            "Duft"
+          ],
+          "starter": "Beim Anfassen ist Vorsicht angesagt."
+        },
+        {
+          "id": "natur-07",
+          "word": "Sonnenblume",
+          "aliases": [],
+          "hints": [
+            "Gelb",
+            "Kerne"
+          ],
+          "starter": "Sie überragt oft den Gartenzaun."
+        },
+        {
+          "id": "natur-08",
+          "word": "Kaktus",
+          "aliases": [],
+          "hints": [
+            "Fensterbank",
+            "Wüste"
+          ],
+          "starter": "Er verzeiht längere Urlaube."
+        },
+        {
+          "id": "natur-09",
+          "word": "Löwenzahn",
+          "aliases": [
+            "Pusteblume"
+          ],
+          "hints": [
+            "Wunsch",
+            "Wiese"
+          ],
+          "starter": "Ein Atemzug schickt viele auf Reisen."
+        },
+        {
+          "id": "natur-10",
+          "word": "Biene",
+          "aliases": [],
+          "hints": [
+            "Blüte",
+            "Sommer"
+          ],
+          "starter": "Sie zeigt anderen tanzend den Weg."
+        },
+        {
+          "id": "natur-11",
+          "word": "Schmetterling",
+          "aliases": [
+            "Falter"
+          ],
+          "hints": [
+            "Farbe",
+            "Verwandlung"
+          ],
+          "starter": "Früher konnte er nur kriechen."
+        },
+        {
+          "id": "natur-12",
+          "word": "Ameise",
+          "aliases": [],
+          "hints": [
+            "Straße",
+            "Team"
+          ],
+          "starter": "Gemeinsam räumen viele von ihnen Krümel weg."
+        },
+        {
+          "id": "natur-13",
+          "word": "Spinne",
+          "aliases": [],
+          "hints": [
+            "Ecke",
+            "Geduld"
+          ],
+          "starter": "Man erkennt oft zuerst ihre Arbeit."
+        },
+        {
+          "id": "natur-14",
+          "word": "Regenwurm",
+          "aliases": [],
+          "hints": [
+            "Erde",
+            "Angeln"
+          ],
+          "starter": "Nach einem Schauer liegt er auf Wegen."
+        },
+        {
+          "id": "natur-15",
+          "word": "Schnecke",
+          "aliases": [],
+          "hints": [
+            "Tempo",
+            "Garten"
+          ],
+          "starter": "Man erkennt ihren Weg auch später."
+        },
+        {
+          "id": "natur-16",
+          "word": "Berg",
+          "aliases": [],
+          "hints": [
+            "Aussicht",
+            "Anstrengung"
+          ],
+          "starter": "Oben macht man gern ein Foto."
+        },
+        {
+          "id": "natur-17",
+          "word": "Höhle",
+          "aliases": [],
+          "hints": [
+            "Echo",
+            "Dunkel"
+          ],
+          "starter": "Drinnen bleibt es im Sommer kühl."
+        },
+        {
+          "id": "natur-18",
+          "word": "Wasserfall",
+          "aliases": [],
+          "hints": [
+            "Lärm",
+            "Felsen"
+          ],
+          "starter": "In der Nähe wird man leicht nass."
+        },
+        {
+          "id": "natur-19",
+          "word": "Vulkan",
+          "aliases": [],
+          "hints": [
+            "Insel",
+            "Hitze"
+          ],
+          "starter": "Er kann sehr lange ruhig bleiben."
+        },
+        {
+          "id": "natur-20",
+          "word": "Wüste",
+          "aliases": [],
+          "hints": [
+            "Hitze",
+            "Weite"
+          ],
+          "starter": "Nachts wird es manchmal überraschend kalt."
+        }
+      ]
+    },
+    {
+      "id": "wetter",
+      "label": "Wetter & Jahreszeiten",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "wetter-01",
+          "word": "Regen",
+          "aliases": [],
+          "hints": [
+            "Fenster",
+            "Grau"
+          ],
+          "starter": "Man hört ihn oft vor dem Aufstehen."
+        },
+        {
+          "id": "wetter-02",
+          "word": "Schnee",
+          "aliases": [],
+          "hints": [
+            "Ruhe",
+            "Weiß"
+          ],
+          "starter": "Am Morgen sind plötzlich alle Spuren sichtbar."
+        },
+        {
+          "id": "wetter-03",
+          "word": "Hagel",
+          "aliases": [],
+          "hints": [
+            "Dach",
+            "Körner"
+          ],
+          "starter": "Autos stehen dann besser in der Garage."
+        },
+        {
+          "id": "wetter-04",
+          "word": "Nebel",
+          "aliases": [],
+          "hints": [
+            "Morgen",
+            "Langsam"
+          ],
+          "starter": "Vertraute Wege wirken plötzlich fremd."
+        },
+        {
+          "id": "wetter-05",
+          "word": "Sturm",
+          "aliases": [],
+          "hints": [
+            "Fenster",
+            "Äste"
+          ],
+          "starter": "Auf dem Balkon räumt man vorher auf."
+        },
+        {
+          "id": "wetter-06",
+          "word": "Gewitter",
+          "aliases": [],
+          "hints": [
+            "Sommer",
+            "Abstand"
+          ],
+          "starter": "Manche zählen dabei die Sekunden."
+        },
+        {
+          "id": "wetter-07",
+          "word": "Blitz",
+          "aliases": [],
+          "hints": [
+            "Sekunde",
+            "Licht"
+          ],
+          "starter": "Er kommt meist vor dem lauten Teil."
+        },
+        {
+          "id": "wetter-08",
+          "word": "Donner",
+          "aliases": [],
+          "hints": [
+            "Grollen",
+            "Entfernung"
+          ],
+          "starter": "Man spürt ihn manchmal in der Brust."
+        },
+        {
+          "id": "wetter-09",
+          "word": "Regenbogen",
+          "aliases": [],
+          "hints": [
+            "Farben",
+            "Himmel"
+          ],
+          "starter": "Man sieht ihn oft nach einem Schauer."
+        },
+        {
+          "id": "wetter-10",
+          "word": "Wolke",
+          "aliases": [],
+          "hints": [
+            "Form",
+            "Schatten"
+          ],
+          "starter": "Jeder erkennt etwas anderes darin."
+        },
+        {
+          "id": "wetter-11",
+          "word": "Sonne",
+          "aliases": [],
+          "hints": [
+            "Brille",
+            "Wärme"
+          ],
+          "starter": "Im Sommer geht sie spät unter."
+        },
+        {
+          "id": "wetter-12",
+          "word": "Wind",
+          "aliases": [],
+          "hints": [
+            "Drachen",
+            "Haare"
+          ],
+          "starter": "Man sieht nur, was er bewegt."
+        },
+        {
+          "id": "wetter-13",
+          "word": "Frost",
+          "aliases": [],
+          "hints": [
+            "Auto",
+            "Morgen"
+          ],
+          "starter": "Er malt Muster an die Scheibe."
+        },
+        {
+          "id": "wetter-14",
+          "word": "Glatteis",
+          "aliases": [],
+          "hints": [
+            "Vorsicht",
+            "Straße"
+          ],
+          "starter": "Ein Schritt kann schon zu viel sein."
+        },
+        {
+          "id": "wetter-15",
+          "word": "Pfütze",
+          "aliases": [],
+          "hints": [
+            "Stiefel",
+            "Spiegelung"
+          ],
+          "starter": "Kinder gehen oft absichtlich mitten durch."
+        },
+        {
+          "id": "wetter-16",
+          "word": "Tau",
+          "aliases": [],
+          "hints": [
+            "Wiese",
+            "Früh"
+          ],
+          "starter": "Ohne Schauer werden die Schuhe nass."
+        },
+        {
+          "id": "wetter-17",
+          "word": "Frühling",
+          "aliases": [],
+          "hints": [
+            "Blüten",
+            "Neustart"
+          ],
+          "starter": "Die Jacken werden wieder dünner."
+        },
+        {
+          "id": "wetter-18",
+          "word": "Sommer",
+          "aliases": [],
+          "hints": [
+            "Ferien",
+            "Abend"
+          ],
+          "starter": "Man sitzt lange draußen im Hellen."
+        },
+        {
+          "id": "wetter-19",
+          "word": "Herbst",
+          "aliases": [],
+          "hints": [
+            "Bunt",
+            "Jacke"
+          ],
+          "starter": "Die Gehwege rascheln unter den Schuhen."
+        },
+        {
+          "id": "wetter-20",
+          "word": "Winter",
+          "aliases": [],
+          "hints": [
+            "Dunkel",
+            "Heizung"
+          ],
+          "starter": "Beim Ausatmen sieht man manchmal eine Wolke."
+        }
+      ]
+    },
+    {
+      "id": "koerper",
+      "label": "Körper & Sinne",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "koerper-01",
+          "word": "Auge",
+          "aliases": [],
+          "hints": [
+            "Farbe",
+            "Blick"
+          ],
+          "starter": "Bei hellem Licht wird die Öffnung kleiner."
+        },
+        {
+          "id": "koerper-02",
+          "word": "Ohr",
+          "aliases": [],
+          "hints": [
+            "Musik",
+            "Schmuck"
+          ],
+          "starter": "Bei Kälte versteckt man es gern."
+        },
+        {
+          "id": "koerper-03",
+          "word": "Nase",
+          "aliases": [],
+          "hints": [
+            "Duft",
+            "Winter"
+          ],
+          "starter": "Bei manchen kitzelt sie im Frühling."
+        },
+        {
+          "id": "koerper-04",
+          "word": "Mund",
+          "aliases": [],
+          "hints": [
+            "Essen",
+            "Gespräch"
+          ],
+          "starter": "Beim Gähnen hält man die Hand davor."
+        },
+        {
+          "id": "koerper-05",
+          "word": "Zunge",
+          "aliases": [],
+          "hints": [
+            "Geschmack",
+            "Frech"
+          ],
+          "starter": "Nach bunten Süßigkeiten verrät sie einen."
+        },
+        {
+          "id": "koerper-06",
+          "word": "Zahn",
+          "aliases": [],
+          "hints": [
+            "Milch",
+            "Besuch"
+          ],
+          "starter": "Beim Ausfallen gibt es manchmal Geld."
+        },
+        {
+          "id": "koerper-07",
+          "word": "Haare",
+          "aliases": [
+            "Haar"
+          ],
+          "hints": [
+            "Wind",
+            "Schnitt"
+          ],
+          "starter": "Nach dem Schlafen stehen sie oft ab."
+        },
+        {
+          "id": "koerper-08",
+          "word": "Bart",
+          "aliases": [],
+          "hints": [
+            "Kinn",
+            "Kratzen"
+          ],
+          "starter": "Darin bleiben manchmal Krümel hängen."
+        },
+        {
+          "id": "koerper-09",
+          "word": "Hand",
+          "aliases": [],
+          "hints": [
+            "Begrüßung",
+            "Werkzeug"
+          ],
+          "starter": "Beim Applaus braucht man oft zwei."
+        },
+        {
+          "id": "koerper-10",
+          "word": "Daumen",
+          "aliases": [],
+          "hints": [
+            "Zeichen",
+            "Griff"
+          ],
+          "starter": "Nach oben bedeutet er etwas Gutes."
+        },
+        {
+          "id": "koerper-11",
+          "word": "Fingernagel",
+          "aliases": [],
+          "hints": [
+            "Lack",
+            "Kratzen"
+          ],
+          "starter": "Manche kauen aus Nervosität daran."
+        },
+        {
+          "id": "koerper-12",
+          "word": "Ellbogen",
+          "aliases": [
+            "Ellenbogen"
+          ],
+          "hints": [
+            "Tisch",
+            "Platz"
+          ],
+          "starter": "In der Menge setzt man ihn manchmal ein."
+        },
+        {
+          "id": "koerper-13",
+          "word": "Knie",
+          "aliases": [],
+          "hints": [
+            "Pflaster",
+            "Treppe"
+          ],
+          "starter": "Beim Hinfallen bekommt es oft etwas ab."
+        },
+        {
+          "id": "koerper-14",
+          "word": "Fuß",
+          "aliases": [],
+          "hints": [
+            "Schuh",
+            "Sand"
+          ],
+          "starter": "Im Urlaub sieht man seinen Abdruck."
+        },
+        {
+          "id": "koerper-15",
+          "word": "Bauch",
+          "aliases": [],
+          "hints": [
+            "Hunger",
+            "Lachen"
+          ],
+          "starter": "Er meldet sich manchmal ziemlich laut."
+        },
+        {
+          "id": "koerper-16",
+          "word": "Herz",
+          "aliases": [],
+          "hints": [
+            "Aufregung",
+            "Rhythmus"
+          ],
+          "starter": "Beim Rennen wird es schneller."
+        },
+        {
+          "id": "koerper-17",
+          "word": "Gehirn",
+          "aliases": [],
+          "hints": [
+            "Rätsel",
+            "Kopf"
+          ],
+          "starter": "Es arbeitet sogar im Schlaf."
+        },
+        {
+          "id": "koerper-18",
+          "word": "Schluckauf",
+          "aliases": [],
+          "hints": [
+            "Überraschung",
+            "Wasser"
+          ],
+          "starter": "Viele versuchen kurz die Luft anzuhalten."
+        },
+        {
+          "id": "koerper-19",
+          "word": "Gänsehaut",
+          "aliases": [],
+          "hints": [
+            "Musik",
+            "Kälte"
+          ],
+          "starter": "Plötzlich sieht man lauter kleine Punkte."
+        },
+        {
+          "id": "koerper-20",
+          "word": "Niesen",
+          "aliases": [],
+          "hints": [
+            "Frühling",
+            "Taschentuch"
+          ],
+          "starter": "Danach bekommt man oft gute Wünsche."
+        }
+      ]
+    },
+    {
+      "id": "kleidung",
+      "label": "Kleidung & Accessoires",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "kleidung-01",
+          "word": "Hose",
+          "aliases": [],
+          "hints": [
+            "Taschen",
+            "Beine"
+          ],
+          "starter": "Beim Anprobieren zählt auch die Länge."
+        },
+        {
+          "id": "kleidung-02",
+          "word": "Jeans",
+          "aliases": [],
+          "hints": [
+            "Blau",
+            "Robust"
+          ],
+          "starter": "Neue färben manchmal auf helle Möbel ab."
+        },
+        {
+          "id": "kleidung-03",
+          "word": "T-Shirt",
+          "aliases": [
+            "Shirt"
+          ],
+          "hints": [
+            "Sommer",
+            "Aufdruck"
+          ],
+          "starter": "Ein beliebtes Mitbringsel von Konzerten."
+        },
+        {
+          "id": "kleidung-04",
+          "word": "Pullover",
+          "aliases": [
+            "Pulli"
+          ],
+          "hints": [
+            "Winter",
+            "Wolle"
+          ],
+          "starter": "Beim Anziehen verstrubbelt er die Frisur."
+        },
+        {
+          "id": "kleidung-05",
+          "word": "Hemd",
+          "aliases": [],
+          "hints": [
+            "Bügeln",
+            "Kragen"
+          ],
+          "starter": "Ein Knopf sitzt gern einmal falsch."
+        },
+        {
+          "id": "kleidung-06",
+          "word": "Kleid",
+          "aliases": [],
+          "hints": [
+            "Fest",
+            "Stoff"
+          ],
+          "starter": "Manche drehen sich damit vor dem Spiegel."
+        },
+        {
+          "id": "kleidung-07",
+          "word": "Rock",
+          "aliases": [],
+          "hints": [
+            "Tanz",
+            "Wind"
+          ],
+          "starter": "Bei einer Drehung schwingt er mit."
+        },
+        {
+          "id": "kleidung-08",
+          "word": "Jacke",
+          "aliases": [],
+          "hints": [
+            "Herbst",
+            "Haken"
+          ],
+          "starter": "An der Garderobe verwechselt man sie leicht."
+        },
+        {
+          "id": "kleidung-09",
+          "word": "Mantel",
+          "aliases": [],
+          "hints": [
+            "Kälte",
+            "Länge"
+          ],
+          "starter": "Er reicht oft bis zu den Knien."
+        },
+        {
+          "id": "kleidung-10",
+          "word": "Schal",
+          "aliases": [],
+          "hints": [
+            "Stadion",
+            "Winter"
+          ],
+          "starter": "Man legt ihn manchmal mehrfach herum."
+        },
+        {
+          "id": "kleidung-11",
+          "word": "Mütze",
+          "aliases": [],
+          "hints": [
+            "Ohren",
+            "Wolle"
+          ],
+          "starter": "Beim Abnehmen stehen die Haare ab."
+        },
+        {
+          "id": "kleidung-12",
+          "word": "Handschuh",
+          "aliases": [],
+          "hints": [
+            "Kälte",
+            "Paar"
+          ],
+          "starter": "Mit ihm wird Tippen manchmal schwierig."
+        },
+        {
+          "id": "kleidung-13",
+          "word": "Socke",
+          "aliases": [
+            "Socken"
+          ],
+          "hints": [
+            "Wäsche",
+            "Partner"
+          ],
+          "starter": "Eine verschwindet besonders häufig."
+        },
+        {
+          "id": "kleidung-14",
+          "word": "Stiefel",
+          "aliases": [],
+          "hints": [
+            "Pfütze",
+            "Leder"
+          ],
+          "starter": "Im Dezember stellt man ihn vor die Tür."
+        },
+        {
+          "id": "kleidung-15",
+          "word": "Turnschuh",
+          "aliases": [
+            "Sneaker",
+            "Sportschuh"
+          ],
+          "hints": [
+            "Sport",
+            "Schnürsenkel"
+          ],
+          "starter": "Manche tragen ihn auch zum Anzug."
+        },
+        {
+          "id": "kleidung-16",
+          "word": "Hausschuh",
+          "aliases": [
+            "Pantoffel",
+            "Schlappen"
+          ],
+          "hints": [
+            "Gemütlich",
+            "Besuch"
+          ],
+          "starter": "Er wartet oft gleich am Eingang."
+        },
+        {
+          "id": "kleidung-17",
+          "word": "Gürtel",
+          "aliases": [],
+          "hints": [
+            "Loch",
+            "Leder"
+          ],
+          "starter": "Nach einem Festessen sitzt er enger."
+        },
+        {
+          "id": "kleidung-18",
+          "word": "Sonnenbrille",
+          "aliases": [],
+          "hints": [
+            "Urlaub",
+            "Dunkel"
+          ],
+          "starter": "Viele schieben sie auf den Kopf."
+        },
+        {
+          "id": "kleidung-19",
+          "word": "Armbanduhr",
+          "aliases": [],
+          "hints": [
+            "Zeit",
+            "Geschenk"
+          ],
+          "starter": "Ein kurzer Blick genügt oft."
+        },
+        {
+          "id": "kleidung-20",
+          "word": "Regenschirm",
+          "aliases": [
+            "Schirm"
+          ],
+          "hints": [
+            "Wetter",
+            "Griff"
+          ],
+          "starter": "Bei Wind klappt er manchmal falsch herum."
+        }
+      ]
+    },
+    {
+      "id": "schule",
+      "label": "Schule & Lernen",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "schule-01",
+          "word": "Schultüte",
+          "aliases": [
+            "Zuckertüte"
+          ],
+          "hints": [
+            "Süßes",
+            "Anfang"
+          ],
+          "starter": "Auf dem ersten Foto hält man sie fest."
+        },
+        {
+          "id": "schule-02",
+          "word": "Ranzen",
+          "aliases": [
+            "Schulranzen",
+            "Schultasche"
+          ],
+          "hints": [
+            "Rücken",
+            "Gewicht"
+          ],
+          "starter": "Am Freitag ist er oft voller Zettel."
+        },
+        {
+          "id": "schule-03",
+          "word": "Bleistift",
+          "aliases": [],
+          "hints": [
+            "Grau",
+            "Holz"
+          ],
+          "starter": "Durch Gebrauch wird er immer kürzer."
+        },
+        {
+          "id": "schule-04",
+          "word": "Radiergummi",
+          "aliases": [
+            "Radierer"
+          ],
+          "hints": [
+            "Fehler",
+            "Krümel"
+          ],
+          "starter": "Bei starkem Druck leidet das Papier."
+        },
+        {
+          "id": "schule-05",
+          "word": "Lineal",
+          "aliases": [],
+          "hints": [
+            "Gerade",
+            "Länge"
+          ],
+          "starter": "Man unterstreicht damit besonders ordentlich."
+        },
+        {
+          "id": "schule-06",
+          "word": "Zirkel",
+          "aliases": [],
+          "hints": [
+            "Spitze",
+            "Drehung"
+          ],
+          "starter": "Ein Ende bleibt an derselben Stelle."
+        },
+        {
+          "id": "schule-07",
+          "word": "Schere",
+          "aliases": [],
+          "hints": [
+            "Basteln",
+            "Griff"
+          ],
+          "starter": "Für Linkshänder gibt es eigene Modelle."
+        },
+        {
+          "id": "schule-08",
+          "word": "Kleber",
+          "aliases": [
+            "Klebstoff"
+          ],
+          "hints": [
+            "Basteln",
+            "Finger"
+          ],
+          "starter": "Offen trocknet er schnell aus."
+        },
+        {
+          "id": "schule-09",
+          "word": "Heft",
+          "aliases": [],
+          "hints": [
+            "Linien",
+            "Rand"
+          ],
+          "starter": "Vorn schreibt man oft seinen Namen hin."
+        },
+        {
+          "id": "schule-10",
+          "word": "Tafel",
+          "aliases": [],
+          "hints": [
+            "Vorne",
+            "Grün"
+          ],
+          "starter": "Am Ende wischt jemand darüber."
+        },
+        {
+          "id": "schule-11",
+          "word": "Kreide",
+          "aliases": [],
+          "hints": [
+            "Staub",
+            "Gehweg"
+          ],
+          "starter": "An den Fingern bleiben weiße Spuren."
+        },
+        {
+          "id": "schule-12",
+          "word": "Schwamm",
+          "aliases": [],
+          "hints": [
+            "Wasser",
+            "Putzen"
+          ],
+          "starter": "Ausgedrückt wird er wieder leichter."
+        },
+        {
+          "id": "schule-13",
+          "word": "Pausenhof",
+          "aliases": [],
+          "hints": [
+            "Lärm",
+            "Draußen"
+          ],
+          "starter": "Nach dem Klingeln leert er sich schnell."
+        },
+        {
+          "id": "schule-14",
+          "word": "Hausaufgaben",
+          "aliases": [],
+          "hints": [
+            "Nachmittag",
+            "Heft"
+          ],
+          "starter": "Manche erledigen sie noch kurz vor Beginn."
+        },
+        {
+          "id": "schule-15",
+          "word": "Zeugnis",
+          "aliases": [],
+          "hints": [
+            "Sommer",
+            "Unterschrift"
+          ],
+          "starter": "Es kommt oft kurz vor den Ferien."
+        },
+        {
+          "id": "schule-16",
+          "word": "Klassenfahrt",
+          "aliases": [],
+          "hints": [
+            "Bus",
+            "Übernachtung"
+          ],
+          "starter": "Die Zimmerverteilung ist oft das große Thema."
+        },
+        {
+          "id": "schule-17",
+          "word": "Sporthalle",
+          "aliases": [
+            "Turnhalle"
+          ],
+          "hints": [
+            "Echo",
+            "Schuhe"
+          ],
+          "starter": "Draußen getragene Sohlen sind oft unerwünscht."
+        },
+        {
+          "id": "schule-18",
+          "word": "Mathematik",
+          "aliases": [
+            "Mathe"
+          ],
+          "hints": [
+            "Zahlen",
+            "Kopf"
+          ],
+          "starter": "Am Ende soll die Rechnung aufgehen."
+        },
+        {
+          "id": "schule-19",
+          "word": "Diktat",
+          "aliases": [],
+          "hints": [
+            "Stille",
+            "Rechtschreibung"
+          ],
+          "starter": "Alle schreiben gleichzeitig denselben Text."
+        },
+        {
+          "id": "schule-20",
+          "word": "Spickzettel",
+          "aliases": [],
+          "hints": [
+            "Risiko",
+            "Winzig"
+          ],
+          "starter": "Mit etwas Pech wird er entdeckt."
+        }
+      ]
+    },
+    {
+      "id": "berufe",
+      "label": "Berufe",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "berufe-01",
+          "word": "Feuerwehrmann",
+          "aliases": [
+            "Feuerwehrfrau",
+            "Feuerwehrkraft"
+          ],
+          "hints": [
+            "Alarm",
+            "Helm"
+          ],
+          "starter": "Wenn es eilt, machen alle Platz."
+        },
+        {
+          "id": "berufe-02",
+          "word": "Polizistin",
+          "aliases": [
+            "Polizist"
+          ],
+          "hints": [
+            "Uniform",
+            "Verkehr"
+          ],
+          "starter": "Sie bittet manchmal um den Ausweis."
+        },
+        {
+          "id": "berufe-03",
+          "word": "Lehrer",
+          "aliases": [
+            "Lehrerin"
+          ],
+          "hints": [
+            "Ferien",
+            "Stimme"
+          ],
+          "starter": "Er kennt viele Vornamen auf einmal."
+        },
+        {
+          "id": "berufe-04",
+          "word": "Ärztin",
+          "aliases": [
+            "Arzt",
+            "Doktor",
+            "Doktorin"
+          ],
+          "hints": [
+            "Wartezimmer",
+            "Kittel"
+          ],
+          "starter": "Sie fragt oft, wo es wehtut."
+        },
+        {
+          "id": "berufe-05",
+          "word": "Zahnarzt",
+          "aliases": [
+            "Zahnärztin"
+          ],
+          "hints": [
+            "Bohrer",
+            "Angst"
+          ],
+          "starter": "Während der Arbeit antwortet man oft undeutlich."
+        },
+        {
+          "id": "berufe-06",
+          "word": "Bäckerin",
+          "aliases": [
+            "Bäcker"
+          ],
+          "hints": [
+            "Früh",
+            "Mehl"
+          ],
+          "starter": "Sie arbeitet schon, wenn andere noch schlafen."
+        },
+        {
+          "id": "berufe-07",
+          "word": "Koch",
+          "aliases": [
+            "Köchin"
+          ],
+          "hints": [
+            "Hitze",
+            "Schürze"
+          ],
+          "starter": "Er kostet vieles vor den Gästen."
+        },
+        {
+          "id": "berufe-08",
+          "word": "Kellnerin",
+          "aliases": [
+            "Kellner"
+          ],
+          "hints": [
+            "Trinkgeld",
+            "Tablett"
+          ],
+          "starter": "Sie trägt manchmal drei Teller gleichzeitig."
+        },
+        {
+          "id": "berufe-09",
+          "word": "Friseur",
+          "aliases": [
+            "Friseurin",
+            "Frisör",
+            "Frisörin"
+          ],
+          "hints": [
+            "Spiegel",
+            "Schere"
+          ],
+          "starter": "Er fragt, wie viel weg darf."
+        },
+        {
+          "id": "berufe-10",
+          "word": "Pilotin",
+          "aliases": [
+            "Pilot"
+          ],
+          "hints": [
+            "Höhe",
+            "Uniform"
+          ],
+          "starter": "Ihre Stimme hört man manchmal vor der Landung."
+        },
+        {
+          "id": "berufe-11",
+          "word": "Busfahrer",
+          "aliases": [
+            "Busfahrerin"
+          ],
+          "hints": [
+            "Haltestelle",
+            "Lenkrad"
+          ],
+          "starter": "Er fährt oft dieselbe Strecke hin und zurück."
+        },
+        {
+          "id": "berufe-12",
+          "word": "Briefträgerin",
+          "aliases": [
+            "Briefträger",
+            "Postbote",
+            "Postbotin"
+          ],
+          "hints": [
+            "Tasche",
+            "Straße"
+          ],
+          "starter": "Sie kommt an sehr vielen Haustüren vorbei."
+        },
+        {
+          "id": "berufe-13",
+          "word": "Gärtner",
+          "aliases": [
+            "Gärtnerin"
+          ],
+          "hints": [
+            "Draußen",
+            "Erde"
+          ],
+          "starter": "Seine Arbeit wird im Frühling besonders sichtbar."
+        },
+        {
+          "id": "berufe-14",
+          "word": "Fotografin",
+          "aliases": [
+            "Fotograf"
+          ],
+          "hints": [
+            "Licht",
+            "Geduld"
+          ],
+          "starter": "Sie bittet Gruppen zusammenzurücken."
+        },
+        {
+          "id": "berufe-15",
+          "word": "Schauspieler",
+          "aliases": [
+            "Schauspielerin"
+          ],
+          "hints": [
+            "Text",
+            "Rolle"
+          ],
+          "starter": "Er trägt bei der Arbeit oft fremde Namen."
+        },
+        {
+          "id": "berufe-16",
+          "word": "Richterin",
+          "aliases": [
+            "Richter"
+          ],
+          "hints": [
+            "Saal",
+            "Entscheidung"
+          ],
+          "starter": "Sie hört sich verschiedene Seiten an."
+        },
+        {
+          "id": "berufe-17",
+          "word": "Detektiv",
+          "aliases": [
+            "Detektivin"
+          ],
+          "hints": [
+            "Lupe",
+            "Spur"
+          ],
+          "starter": "Er versucht Lücken in einer Geschichte zu finden."
+        },
+        {
+          "id": "berufe-18",
+          "word": "Bauer",
+          "aliases": [
+            "Bäuerin",
+            "Landwirt",
+            "Landwirtin"
+          ],
+          "hints": [
+            "Feld",
+            "Morgen"
+          ],
+          "starter": "Für ihn ist das Wetter besonders wichtig."
+        },
+        {
+          "id": "berufe-19",
+          "word": "Mechaniker",
+          "aliases": [
+            "Mechanikerin"
+          ],
+          "hints": [
+            "Öl",
+            "Werkstatt"
+          ],
+          "starter": "Er hört oft zuerst auf ungewöhnliche Geräusche."
+        },
+        {
+          "id": "berufe-20",
+          "word": "Programmiererin",
+          "aliases": [
+            "Programmierer",
+            "Softwareentwicklerin",
+            "Softwareentwickler"
+          ],
+          "hints": [
+            "Tastatur",
+            "Fehler"
+          ],
+          "starter": "Ein einzelnes Zeichen kann viel Arbeit machen."
+        }
+      ]
+    },
+    {
+      "id": "stadt",
+      "label": "Orte in der Stadt",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "stadt-01",
+          "word": "Supermarkt",
+          "aliases": [],
+          "hints": [
+            "Wagen",
+            "Schlange"
+          ],
+          "starter": "An der Kasse liegt oft noch etwas Süßes."
+        },
+        {
+          "id": "stadt-02",
+          "word": "Apotheke",
+          "aliases": [],
+          "hints": [
+            "Rezept",
+            "Notdienst"
+          ],
+          "starter": "Manchmal geht man direkt nach der Praxis dorthin."
+        },
+        {
+          "id": "stadt-03",
+          "word": "Krankenhaus",
+          "aliases": [],
+          "hints": [
+            "Besuch",
+            "Flur"
+          ],
+          "starter": "Die Zimmer haben oft nummerierte Betten."
+        },
+        {
+          "id": "stadt-04",
+          "word": "Bibliothek",
+          "aliases": [
+            "Bücherei"
+          ],
+          "hints": [
+            "Stille",
+            "Ausweis"
+          ],
+          "starter": "Wer zu spät zurückkommt, zahlt manchmal etwas."
+        },
+        {
+          "id": "stadt-05",
+          "word": "Museum",
+          "aliases": [],
+          "hints": [
+            "Geschichte",
+            "Eintritt"
+          ],
+          "starter": "Berühren ist meistens unerwünscht."
+        },
+        {
+          "id": "stadt-06",
+          "word": "Kino",
+          "aliases": [],
+          "hints": [
+            "Dunkel",
+            "Sitzreihe"
+          ],
+          "starter": "Viele kommen schon wegen der Vorschau."
+        },
+        {
+          "id": "stadt-07",
+          "word": "Theater",
+          "aliases": [],
+          "hints": [
+            "Vorhang",
+            "Abend"
+          ],
+          "starter": "Am Schluss verbeugen sich mehrere Personen."
+        },
+        {
+          "id": "stadt-08",
+          "word": "Restaurant",
+          "aliases": [],
+          "hints": [
+            "Karte",
+            "Reservierung"
+          ],
+          "starter": "Manche fragen nach einer Empfehlung."
+        },
+        {
+          "id": "stadt-09",
+          "word": "Café",
+          "aliases": [],
+          "hints": [
+            "Nachmittag",
+            "Treffen"
+          ],
+          "starter": "Am Fenster sind die Plätze schnell besetzt."
+        },
+        {
+          "id": "stadt-10",
+          "word": "Spielplatz",
+          "aliases": [],
+          "hints": [
+            "Sand",
+            "Kinder"
+          ],
+          "starter": "Hier hört man oft die Bitte um Anschubsen."
+        },
+        {
+          "id": "stadt-11",
+          "word": "Schwimmbad",
+          "aliases": [
+            "Freibad",
+            "Hallenbad"
+          ],
+          "hints": [
+            "Chlor",
+            "Sommer"
+          ],
+          "starter": "Vor dem Reinlaufen wird man oft gewarnt."
+        },
+        {
+          "id": "stadt-12",
+          "word": "Zoo",
+          "aliases": [
+            "Tierpark",
+            "Tiergarten"
+          ],
+          "hints": [
+            "Familie",
+            "Fütterung"
+          ],
+          "starter": "Manche Bewohner kommen erst abends heraus."
+        },
+        {
+          "id": "stadt-13",
+          "word": "Park",
+          "aliases": [],
+          "hints": [
+            "Bank",
+            "Spaziergang"
+          ],
+          "starter": "Zwischen den Häusern ist hier viel Grün."
+        },
+        {
+          "id": "stadt-14",
+          "word": "Rathaus",
+          "aliases": [],
+          "hints": [
+            "Platz",
+            "Termin"
+          ],
+          "starter": "Hier wird manchmal standesamtlich geheiratet."
+        },
+        {
+          "id": "stadt-15",
+          "word": "Kirche",
+          "aliases": [],
+          "hints": [
+            "Sonntag",
+            "Turm"
+          ],
+          "starter": "Schon von draußen hört man manchmal Musik."
+        },
+        {
+          "id": "stadt-16",
+          "word": "Bahnhof",
+          "aliases": [],
+          "hints": [
+            "Abschied",
+            "Anzeige"
+          ],
+          "starter": "Man schaut ständig auf die Uhr."
+        },
+        {
+          "id": "stadt-17",
+          "word": "Flughafen",
+          "aliases": [],
+          "hints": [
+            "Koffer",
+            "Kontrolle"
+          ],
+          "starter": "Die Wartezeit beginnt oft lange vor der Reise."
+        },
+        {
+          "id": "stadt-18",
+          "word": "Marktplatz",
+          "aliases": [],
+          "hints": [
+            "Samstag",
+            "Stände"
+          ],
+          "starter": "An manchen Tagen wird hier früh aufgebaut."
+        },
+        {
+          "id": "stadt-19",
+          "word": "Baustelle",
+          "aliases": [],
+          "hints": [
+            "Lärm",
+            "Umweg"
+          ],
+          "starter": "Man fragt sich oft, wann sie verschwindet."
+        },
+        {
+          "id": "stadt-20",
+          "word": "Friseursalon",
+          "aliases": [
+            "Friseurladen",
+            "Frisörsalon"
+          ],
+          "hints": [
+            "Spiegel",
+            "Termin"
+          ],
+          "starter": "Auf dem Boden wird besonders häufig gefegt."
+        }
+      ]
+    },
+    {
+      "id": "verkehr",
+      "label": "Unterwegs",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "verkehr-01",
+          "word": "Auto",
+          "aliases": [
+            "Pkw"
+          ],
+          "hints": [
+            "Garage",
+            "Stau"
+          ],
+          "starter": "Hinten fragt oft jemand nach der Restzeit."
+        },
+        {
+          "id": "verkehr-02",
+          "word": "Fahrrad",
+          "aliases": [
+            "Rad"
+          ],
+          "hints": [
+            "Balance",
+            "Kette"
+          ],
+          "starter": "Wer bergauf fährt, kommt ins Schwitzen."
+        },
+        {
+          "id": "verkehr-03",
+          "word": "Motorrad",
+          "aliases": [],
+          "hints": [
+            "Helm",
+            "Lärm"
+          ],
+          "starter": "In der Kurve lehnt man sich zur Seite."
+        },
+        {
+          "id": "verkehr-04",
+          "word": "Roller",
+          "aliases": [
+            "Tretroller"
+          ],
+          "hints": [
+            "Stadt",
+            "Lenker"
+          ],
+          "starter": "Eine kleine Bordsteinkante kann schon stören."
+        },
+        {
+          "id": "verkehr-05",
+          "word": "Bus",
+          "aliases": [],
+          "hints": [
+            "Gruppe",
+            "Haltestelle"
+          ],
+          "starter": "Vor dem Aussteigen drückt man oft einen Knopf."
+        },
+        {
+          "id": "verkehr-06",
+          "word": "Straßenbahn",
+          "aliases": [
+            "Tram"
+          ],
+          "hints": [
+            "Schienen",
+            "Stadt"
+          ],
+          "starter": "Sie teilt sich manchmal die Straße mit Autos."
+        },
+        {
+          "id": "verkehr-07",
+          "word": "Zug",
+          "aliases": [
+            "Eisenbahn",
+            "Bahn"
+          ],
+          "hints": [
+            "Fenster",
+            "Verspätung"
+          ],
+          "starter": "Man muss manchmal durch mehrere Abteile laufen."
+        },
+        {
+          "id": "verkehr-08",
+          "word": "U-Bahn",
+          "aliases": [
+            "Untergrundbahn"
+          ],
+          "hints": [
+            "Treppe",
+            "Tunnel"
+          ],
+          "starter": "Oben merkt man wenig vom Verkehr darunter."
+        },
+        {
+          "id": "verkehr-09",
+          "word": "Taxi",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Preis"
+          ],
+          "starter": "Man nennt zuerst meistens ein Ziel."
+        },
+        {
+          "id": "verkehr-10",
+          "word": "Lkw",
+          "aliases": [
+            "Lastwagen",
+            "Lastkraftwagen"
+          ],
+          "hints": [
+            "Lieferung",
+            "Autobahn"
+          ],
+          "starter": "Hinten ist Platz für sehr viele Kartons."
+        },
+        {
+          "id": "verkehr-11",
+          "word": "Traktor",
+          "aliases": [
+            "Trecker"
+          ],
+          "hints": [
+            "Feld",
+            "Reifen"
+          ],
+          "starter": "Auf der Landstraße fährt er vielen zu langsam."
+        },
+        {
+          "id": "verkehr-12",
+          "word": "Bagger",
+          "aliases": [],
+          "hints": [
+            "Sand",
+            "Arm"
+          ],
+          "starter": "Er arbeitet oft lange an einem Loch."
+        },
+        {
+          "id": "verkehr-13",
+          "word": "Flugzeug",
+          "aliases": [
+            "Flieger"
+          ],
+          "hints": [
+            "Wolken",
+            "Sitz"
+          ],
+          "starter": "Beim Start drückt es einen nach hinten."
+        },
+        {
+          "id": "verkehr-14",
+          "word": "Hubschrauber",
+          "aliases": [
+            "Helikopter"
+          ],
+          "hints": [
+            "Lärm",
+            "Rettung"
+          ],
+          "starter": "Er kann in der Luft stehen bleiben."
+        },
+        {
+          "id": "verkehr-15",
+          "word": "Schiff",
+          "aliases": [],
+          "hints": [
+            "Hafen",
+            "Wellen"
+          ],
+          "starter": "Die Zimmer an Bord sind oft klein."
+        },
+        {
+          "id": "verkehr-16",
+          "word": "Segelboot",
+          "aliases": [],
+          "hints": [
+            "Wind",
+            "Freizeit"
+          ],
+          "starter": "Man muss manchmal im Zickzack fahren."
+        },
+        {
+          "id": "verkehr-17",
+          "word": "Heißluftballon",
+          "aliases": [],
+          "hints": [
+            "Korb",
+            "Aussicht"
+          ],
+          "starter": "Wo man landet, hängt vom Wetter ab."
+        },
+        {
+          "id": "verkehr-18",
+          "word": "Ampel",
+          "aliases": [],
+          "hints": [
+            "Geduld",
+            "Farbe"
+          ],
+          "starter": "Man schaut beim Warten immer wieder hoch."
+        },
+        {
+          "id": "verkehr-19",
+          "word": "Zebrastreifen",
+          "aliases": [
+            "Fußgängerüberweg"
+          ],
+          "hints": [
+            "Vorrang",
+            "Straße"
+          ],
+          "starter": "Hier wechseln viele zu Fuß die Seite."
+        },
+        {
+          "id": "verkehr-20",
+          "word": "Stau",
+          "aliases": [],
+          "hints": [
+            "Ferien",
+            "Geduld"
+          ],
+          "starter": "Die andere Spur scheint immer schneller."
+        }
+      ]
+    },
+    {
+      "id": "urlaub",
+      "label": "Urlaub & Reisen",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "urlaub-01",
+          "word": "Koffer",
+          "aliases": [
+            "Reisekoffer"
+          ],
+          "hints": [
+            "Rollen",
+            "Gewicht"
+          ],
+          "starter": "Manchmal setzt man sich zum Schließen darauf."
+        },
+        {
+          "id": "urlaub-02",
+          "word": "Reisepass",
+          "aliases": [
+            "Pass"
+          ],
+          "hints": [
+            "Stempel",
+            "Grenze"
+          ],
+          "starter": "Das Foto gefällt den wenigsten."
+        },
+        {
+          "id": "urlaub-03",
+          "word": "Hotel",
+          "aliases": [],
+          "hints": [
+            "Empfang",
+            "Frühstück"
+          ],
+          "starter": "Die Türen sehen oft alle gleich aus."
+        },
+        {
+          "id": "urlaub-04",
+          "word": "Zelt",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Aufbau"
+          ],
+          "starter": "Im Regen hofft man auf dichte Nähte."
+        },
+        {
+          "id": "urlaub-05",
+          "word": "Schlafsack",
+          "aliases": [],
+          "hints": [
+            "Kälte",
+            "Reißverschluss"
+          ],
+          "starter": "Man schlüpft abends ganz hinein."
+        },
+        {
+          "id": "urlaub-06",
+          "word": "Rucksack",
+          "aliases": [],
+          "hints": [
+            "Wandern",
+            "Schulter"
+          ],
+          "starter": "Nach einer Pause merkt man sein Gewicht."
+        },
+        {
+          "id": "urlaub-07",
+          "word": "Landkarte",
+          "aliases": [
+            "Karte"
+          ],
+          "hints": [
+            "Orientierung",
+            "Falten"
+          ],
+          "starter": "Manche drehen sie in Laufrichtung."
+        },
+        {
+          "id": "urlaub-08",
+          "word": "Kompass",
+          "aliases": [],
+          "hints": [
+            "Richtung",
+            "Wald"
+          ],
+          "starter": "Eine kleine Nadel hilft bei der Entscheidung."
+        },
+        {
+          "id": "urlaub-09",
+          "word": "Strand",
+          "aliases": [],
+          "hints": [
+            "Handtuch",
+            "Sommer"
+          ],
+          "starter": "Am Abend findet man Körner in jeder Tasche."
+        },
+        {
+          "id": "urlaub-10",
+          "word": "Sonnencreme",
+          "aliases": [
+            "Sonnenmilch"
+          ],
+          "hints": [
+            "Duft",
+            "Sommer"
+          ],
+          "starter": "Den Rücken erreicht man nur schwer allein."
+        },
+        {
+          "id": "urlaub-11",
+          "word": "Liegestuhl",
+          "aliases": [
+            "Sonnenliege"
+          ],
+          "hints": [
+            "Pause",
+            "Pool"
+          ],
+          "starter": "Das Zusammenklappen kann knifflig sein."
+        },
+        {
+          "id": "urlaub-12",
+          "word": "Pool",
+          "aliases": [
+            "Swimmingpool"
+          ],
+          "hints": [
+            "Hotel",
+            "Blau"
+          ],
+          "starter": "Einige sichern sich morgens die besten Plätze."
+        },
+        {
+          "id": "urlaub-13",
+          "word": "Postkarte",
+          "aliases": [
+            "Ansichtskarte"
+          ],
+          "hints": [
+            "Gruß",
+            "Kiosk"
+          ],
+          "starter": "Manchmal kommt sie später an als man selbst."
+        },
+        {
+          "id": "urlaub-14",
+          "word": "Souvenir",
+          "aliases": [
+            "Andenken",
+            "Mitbringsel"
+          ],
+          "hints": [
+            "Erinnerung",
+            "Regal"
+          ],
+          "starter": "Zu Hause fragt man sich, wohin damit."
+        },
+        {
+          "id": "urlaub-15",
+          "word": "Insel",
+          "aliases": [],
+          "hints": [
+            "Ruhe",
+            "Fähre"
+          ],
+          "starter": "In jede Richtung kommt irgendwann Wasser."
+        },
+        {
+          "id": "urlaub-16",
+          "word": "Wanderung",
+          "aliases": [
+            "Wandern"
+          ],
+          "hints": [
+            "Schuhe",
+            "Aussicht"
+          ],
+          "starter": "Der Rückweg fühlt sich manchmal länger an."
+        },
+        {
+          "id": "urlaub-17",
+          "word": "Skilift",
+          "aliases": [],
+          "hints": [
+            "Höhe",
+            "Warten"
+          ],
+          "starter": "Das Aussteigen braucht am Anfang etwas Übung."
+        },
+        {
+          "id": "urlaub-18",
+          "word": "Ferienwohnung",
+          "aliases": [],
+          "hints": [
+            "Schlüssel",
+            "Küche"
+          ],
+          "starter": "Am letzten Tag steht oft Aufräumen an."
+        },
+        {
+          "id": "urlaub-19",
+          "word": "Buffet",
+          "aliases": [
+            "Büfett"
+          ],
+          "hints": [
+            "Auswahl",
+            "Schlange"
+          ],
+          "starter": "Der zweite Gang beginnt mit einem neuen Teller."
+        },
+        {
+          "id": "urlaub-20",
+          "word": "Jetlag",
+          "aliases": [],
+          "hints": [
+            "Müde",
+            "Fernreise"
+          ],
+          "starter": "Zur falschen Uhrzeit ist man hellwach."
+        }
+      ]
+    },
+    {
+      "id": "freizeit",
+      "label": "Freizeit & Spiele",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "freizeit-01",
+          "word": "Schach",
+          "aliases": [],
+          "hints": [
+            "König",
+            "Geduld"
+          ],
+          "starter": "Man denkt oft mehrere Züge voraus."
+        },
+        {
+          "id": "freizeit-02",
+          "word": "Würfel",
+          "aliases": [],
+          "hints": [
+            "Glück",
+            "Augen"
+          ],
+          "starter": "Viele pusten vor dem Werfen darauf."
+        },
+        {
+          "id": "freizeit-03",
+          "word": "Puzzle",
+          "aliases": [],
+          "hints": [
+            "Geduld",
+            "Rand"
+          ],
+          "starter": "Am Ende fehlt verdächtig oft ein Teil."
+        },
+        {
+          "id": "freizeit-04",
+          "word": "Kreuzworträtsel",
+          "aliases": [],
+          "hints": [
+            "Zeitung",
+            "Kästchen"
+          ],
+          "starter": "Ein Buchstabe hilft oft an zwei Stellen."
+        },
+        {
+          "id": "freizeit-05",
+          "word": "Verstecken",
+          "aliases": [
+            "Versteckspiel"
+          ],
+          "hints": [
+            "Zählen",
+            "Kinder"
+          ],
+          "starter": "An einem guten Platz muss man leise sein."
+        },
+        {
+          "id": "freizeit-06",
+          "word": "Fangen",
+          "aliases": [
+            "Fangspiel"
+          ],
+          "hints": [
+            "Rennen",
+            "Pause"
+          ],
+          "starter": "Eine Berührung tauscht die Rollen."
+        },
+        {
+          "id": "freizeit-07",
+          "word": "Schaukel",
+          "aliases": [],
+          "hints": [
+            "Schwung",
+            "Füße"
+          ],
+          "starter": "Man bewegt die Beine im richtigen Moment."
+        },
+        {
+          "id": "freizeit-08",
+          "word": "Rutsche",
+          "aliases": [],
+          "hints": [
+            "Höhe",
+            "Kinder"
+          ],
+          "starter": "Man steigt hinauf und kommt schnell wieder runter."
+        },
+        {
+          "id": "freizeit-09",
+          "word": "Karussell",
+          "aliases": [],
+          "hints": [
+            "Kirmes",
+            "Musik"
+          ],
+          "starter": "Die Eltern winken immer an derselben Stelle."
+        },
+        {
+          "id": "freizeit-10",
+          "word": "Achterbahn",
+          "aliases": [],
+          "hints": [
+            "Schrei",
+            "Bügel"
+          ],
+          "starter": "Vor der ersten Abfahrt wird es oft still."
+        },
+        {
+          "id": "freizeit-11",
+          "word": "Riesenrad",
+          "aliases": [],
+          "hints": [
+            "Aussicht",
+            "Langsam"
+          ],
+          "starter": "Ganz oben bleibt man manchmal kurz stehen."
+        },
+        {
+          "id": "freizeit-12",
+          "word": "Drachen",
+          "aliases": [
+            "Flugdrachen"
+          ],
+          "hints": [
+            "Wind",
+            "Leine"
+          ],
+          "starter": "Auf freiem Feld steigt er besser."
+        },
+        {
+          "id": "freizeit-13",
+          "word": "Seifenblase",
+          "aliases": [],
+          "hints": [
+            "Luft",
+            "Schimmer"
+          ],
+          "starter": "Eine Berührung reicht oft für das Ende."
+        },
+        {
+          "id": "freizeit-14",
+          "word": "Luftballon",
+          "aliases": [
+            "Ballon"
+          ],
+          "hints": [
+            "Feier",
+            "Knoten"
+          ],
+          "starter": "Ein lauter Knall erschreckt manchmal alle."
+        },
+        {
+          "id": "freizeit-15",
+          "word": "Picknick",
+          "aliases": [],
+          "hints": [
+            "Decke",
+            "Wiese"
+          ],
+          "starter": "Ameisen sind oft ungebetene Gäste."
+        },
+        {
+          "id": "freizeit-16",
+          "word": "Angeln",
+          "aliases": [],
+          "hints": [
+            "Geduld",
+            "Ufer"
+          ],
+          "starter": "Man wartet auf eine kleine Bewegung."
+        },
+        {
+          "id": "freizeit-17",
+          "word": "Buch",
+          "aliases": [],
+          "hints": [
+            "Sofa",
+            "Seite"
+          ],
+          "starter": "Ein Knick zeigt manchen die letzte Stelle."
+        },
+        {
+          "id": "freizeit-18",
+          "word": "Stricken",
+          "aliases": [],
+          "hints": [
+            "Winter",
+            "Nadeln"
+          ],
+          "starter": "Wenn etwas herunterfällt, fehlt eine Masche."
+        },
+        {
+          "id": "freizeit-19",
+          "word": "Zaubertrick",
+          "aliases": [
+            "Zauberkunststück"
+          ],
+          "hints": [
+            "Ablenkung",
+            "Staunen"
+          ],
+          "starter": "Man achtet oft auf die falsche Hand."
+        },
+        {
+          "id": "freizeit-20",
+          "word": "Karaoke",
+          "aliases": [],
+          "hints": [
+            "Text",
+            "Mut"
+          ],
+          "starter": "Das Publikum singt oft lauter mit."
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "label": "Sport",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "sport-01",
+          "word": "Tennis",
+          "aliases": [],
+          "hints": [
+            "Netz",
+            "Sommer"
+          ],
+          "starter": "Bei langen Duellen wandern die Köpfe hin und her."
+        },
+        {
+          "id": "sport-02",
+          "word": "Tischtennis",
+          "aliases": [],
+          "hints": [
+            "Platte",
+            "Keller"
+          ],
+          "starter": "Der kleine Ball springt erstaunlich schnell."
+        },
+        {
+          "id": "sport-03",
+          "word": "Badminton",
+          "aliases": [
+            "Federball"
+          ],
+          "hints": [
+            "Feder",
+            "Halle"
+          ],
+          "starter": "Draußen stört schon ein leichter Wind."
+        },
+        {
+          "id": "sport-04",
+          "word": "Basketball",
+          "aliases": [],
+          "hints": [
+            "Höhe",
+            "Halle"
+          ],
+          "starter": "Ein Treffer von weit draußen zählt mehr."
+        },
+        {
+          "id": "sport-05",
+          "word": "Volleyball",
+          "aliases": [],
+          "hints": [
+            "Strand",
+            "Team"
+          ],
+          "starter": "Der Boden sollte möglichst unberührt bleiben."
+        },
+        {
+          "id": "sport-06",
+          "word": "Handball",
+          "aliases": [],
+          "hints": [
+            "Halle",
+            "Tor"
+          ],
+          "starter": "Vor dem Wurf geht es oft in die Luft."
+        },
+        {
+          "id": "sport-07",
+          "word": "Boxen",
+          "aliases": [],
+          "hints": [
+            "Runde",
+            "Handschuh"
+          ],
+          "starter": "Ein Gong unterbricht das Ganze."
+        },
+        {
+          "id": "sport-08",
+          "word": "Schwimmen",
+          "aliases": [],
+          "hints": [
+            "Bahn",
+            "Brille"
+          ],
+          "starter": "Beim Wenden stößt man sich kräftig ab."
+        },
+        {
+          "id": "sport-09",
+          "word": "Tauchen",
+          "aliases": [],
+          "hints": [
+            "Tiefe",
+            "Atem"
+          ],
+          "starter": "Gespräche funktionieren meist über Handzeichen."
+        },
+        {
+          "id": "sport-10",
+          "word": "Surfen",
+          "aliases": [
+            "Wellenreiten"
+          ],
+          "hints": [
+            "Balance",
+            "Wind"
+          ],
+          "starter": "Der richtige Moment zum Aufstehen ist wichtig."
+        },
+        {
+          "id": "sport-11",
+          "word": "Skifahren",
+          "aliases": [],
+          "hints": [
+            "Winter",
+            "Hang"
+          ],
+          "starter": "Anfänger fahren oft in großen Bögen."
+        },
+        {
+          "id": "sport-12",
+          "word": "Schlittschuhlaufen",
+          "aliases": [
+            "Eislaufen"
+          ],
+          "hints": [
+            "Kälte",
+            "Balance"
+          ],
+          "starter": "Die ersten Schritte gelingen an der Bande."
+        },
+        {
+          "id": "sport-13",
+          "word": "Eishockey",
+          "aliases": [],
+          "hints": [
+            "Tempo",
+            "Zähne"
+          ],
+          "starter": "Ein kleines schwarzes Teil ist schwer zu verfolgen."
+        },
+        {
+          "id": "sport-14",
+          "word": "Golf",
+          "aliases": [],
+          "hints": [
+            "Grün",
+            "Ruhe"
+          ],
+          "starter": "Weniger Versuche sind hier besser."
+        },
+        {
+          "id": "sport-15",
+          "word": "Bowling",
+          "aliases": [],
+          "hints": [
+            "Schuhe",
+            "Abend"
+          ],
+          "starter": "Im besten Fall fällt alles auf einmal."
+        },
+        {
+          "id": "sport-16",
+          "word": "Darts",
+          "aliases": [
+            "Dart"
+          ],
+          "hints": [
+            "Kneipe",
+            "Ziel"
+          ],
+          "starter": "Man rechnet nach fast jedem Wurf mit."
+        },
+        {
+          "id": "sport-17",
+          "word": "Marathon",
+          "aliases": [],
+          "hints": [
+            "Ausdauer",
+            "Straße"
+          ],
+          "starter": "Am Rand reichen viele Leute Getränke."
+        },
+        {
+          "id": "sport-18",
+          "word": "Hochsprung",
+          "aliases": [],
+          "hints": [
+            "Matte",
+            "Anlauf"
+          ],
+          "starter": "Nach jedem Erfolg wird es schwieriger."
+        },
+        {
+          "id": "sport-19",
+          "word": "Turnen",
+          "aliases": [],
+          "hints": [
+            "Körperspannung",
+            "Matte"
+          ],
+          "starter": "Die Landung soll möglichst ruhig aussehen."
+        },
+        {
+          "id": "sport-20",
+          "word": "Yoga",
+          "aliases": [],
+          "hints": [
+            "Atmung",
+            "Ruhe"
+          ],
+          "starter": "Manche Positionen tragen lustige Tiernamen."
+        }
+      ]
+    },
+    {
+      "id": "fussball",
+      "label": "Fußball",
+      "defaultOn": false,
+      "words": [
+        {
+          "id": "fussball-01",
+          "word": "Torwart",
+          "aliases": [
+            "Torhüter",
+            "Torhüterin",
+            "Keeper",
+            "Torwartin"
+          ],
+          "hints": [
+            "Handschuhe",
+            "Mut"
+          ],
+          "starter": "Er trägt oft eine andere Farbe."
+        },
+        {
+          "id": "fussball-02",
+          "word": "Schiedsrichter",
+          "aliases": [
+            "Schiri",
+            "Schiedsrichterin"
+          ],
+          "hints": [
+            "Pfeife",
+            "Diskussion"
+          ],
+          "starter": "Er läuft mit, gehört aber keinem Team an."
+        },
+        {
+          "id": "fussball-03",
+          "word": "Trainer",
+          "aliases": [
+            "Trainerin",
+            "Coach"
+          ],
+          "hints": [
+            "Linie",
+            "Taktik"
+          ],
+          "starter": "Er gestikuliert oft vom Rand aus."
+        },
+        {
+          "id": "fussball-04",
+          "word": "Kapitän",
+          "aliases": [
+            "Spielführer",
+            "Mannschaftskapitän",
+            "Kapitänin"
+          ],
+          "hints": [
+            "Binde",
+            "Verantwortung"
+          ],
+          "starter": "Er spricht oft für die ganze Mannschaft."
+        },
+        {
+          "id": "fussball-05",
+          "word": "Stürmer",
+          "aliases": [
+            "Angreifer",
+            "Stürmerin"
+          ],
+          "hints": [
+            "Abschluss",
+            "Druck"
+          ],
+          "starter": "Von ihm erwartet man besonders viele Treffer."
+        },
+        {
+          "id": "fussball-06",
+          "word": "Verteidiger",
+          "aliases": [
+            "Abwehrspieler",
+            "Verteidigerin"
+          ],
+          "hints": [
+            "Zweikampf",
+            "Hinten"
+          ],
+          "starter": "Sein Fehler wird oft besonders teuer."
+        },
+        {
+          "id": "fussball-07",
+          "word": "Elfmeter",
+          "aliases": [
+            "Strafstoß"
+          ],
+          "hints": [
+            "Nerven",
+            "Punkt"
+          ],
+          "starter": "Alle anderen schauen zunächst aus der Entfernung zu."
+        },
+        {
+          "id": "fussball-08",
+          "word": "Abseits",
+          "aliases": [],
+          "hints": [
+            "Linie",
+            "Timing"
+          ],
+          "starter": "Manchmal geht es um wenige Zentimeter."
+        },
+        {
+          "id": "fussball-09",
+          "word": "Eckball",
+          "aliases": [
+            "Ecke",
+            "Eckstoß"
+          ],
+          "hints": [
+            "Fahne",
+            "Flanke"
+          ],
+          "starter": "Vor der Ausführung wird es in der Mitte eng."
+        },
+        {
+          "id": "fussball-10",
+          "word": "Freistoß",
+          "aliases": [],
+          "hints": [
+            "Mauer",
+            "Ruhe"
+          ],
+          "starter": "Mehrere Spieler stellen sich dicht nebeneinander."
+        },
+        {
+          "id": "fussball-11",
+          "word": "Einwurf",
+          "aliases": [],
+          "hints": [
+            "Seitenlinie",
+            "Hände"
+          ],
+          "starter": "Beide Füße müssen den Boden berühren."
+        },
+        {
+          "id": "fussball-12",
+          "word": "Anpfiff",
+          "aliases": [],
+          "hints": [
+            "Beginn",
+            "Signal"
+          ],
+          "starter": "Die Fans haben lange auf diesen Moment gewartet."
+        },
+        {
+          "id": "fussball-13",
+          "word": "Halbzeit",
+          "aliases": [
+            "Halbzeitpause"
+          ],
+          "hints": [
+            "Pause",
+            "Kabine"
+          ],
+          "starter": "Danach tauschen die Teams die Seiten."
+        },
+        {
+          "id": "fussball-14",
+          "word": "Nachspielzeit",
+          "aliases": [],
+          "hints": [
+            "Tafel",
+            "Hoffnung"
+          ],
+          "starter": "Viele schauen jetzt häufiger auf die Uhr."
+        },
+        {
+          "id": "fussball-15",
+          "word": "Rote Karte",
+          "aliases": [],
+          "hints": [
+            "Frust",
+            "Dusche"
+          ],
+          "starter": "Danach geht jemand vorzeitig vom Platz."
+        },
+        {
+          "id": "fussball-16",
+          "word": "Trikot",
+          "aliases": [],
+          "hints": [
+            "Nummer",
+            "Tausch"
+          ],
+          "starter": "Nach dem Spiel wechselt es manchmal den Besitzer."
+        },
+        {
+          "id": "fussball-17",
+          "word": "Stadion",
+          "aliases": [],
+          "hints": [
+            "Gesang",
+            "Menge"
+          ],
+          "starter": "Dort stehen manchmal Tausende gleichzeitig auf."
+        },
+        {
+          "id": "fussball-18",
+          "word": "Latte",
+          "aliases": [
+            "Querlatte",
+            "Torlatte"
+          ],
+          "hints": [
+            "Metall",
+            "Pech"
+          ],
+          "starter": "Ein bisschen tiefer hätte oft gereicht."
+        },
+        {
+          "id": "fussball-19",
+          "word": "Fallrückzieher",
+          "aliases": [],
+          "hints": [
+            "Luft",
+            "Akrobatik"
+          ],
+          "starter": "Dabei zeigt der Rücken in Richtung Ziel."
+        },
+        {
+          "id": "fussball-20",
+          "word": "Eigentor",
+          "aliases": [],
+          "hints": [
+            "Pech",
+            "Jubel"
+          ],
+          "starter": "Am Ende freut sich die andere Seite."
+        }
+      ]
+    },
+    {
+      "id": "musik",
+      "label": "Musik & Bühne",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "musik-01",
+          "word": "Gitarre",
+          "aliases": [],
+          "hints": [
+            "Lagerfeuer",
+            "Finger"
+          ],
+          "starter": "Sie wird oft im Sitzen auf dem Bein gehalten."
+        },
+        {
+          "id": "musik-02",
+          "word": "Klavier",
+          "aliases": [
+            "Piano"
+          ],
+          "hints": [
+            "Tasten",
+            "Wohnzimmer"
+          ],
+          "starter": "Ein Umzug ist damit besonders schwierig."
+        },
+        {
+          "id": "musik-03",
+          "word": "Geige",
+          "aliases": [
+            "Violine"
+          ],
+          "hints": [
+            "Kinn",
+            "Bogen"
+          ],
+          "starter": "Sie ruht beim Spielen an der Schulter."
+        },
+        {
+          "id": "musik-04",
+          "word": "Schlagzeug",
+          "aliases": [
+            "Drums"
+          ],
+          "hints": [
+            "Nachbarn",
+            "Rhythmus"
+          ],
+          "starter": "Hände und Füße haben gleichzeitig zu tun."
+        },
+        {
+          "id": "musik-05",
+          "word": "Trompete",
+          "aliases": [],
+          "hints": [
+            "Gold",
+            "Atem"
+          ],
+          "starter": "Man drückt mit wenigen Fingern Ventile."
+        },
+        {
+          "id": "musik-06",
+          "word": "Blockflöte",
+          "aliases": [],
+          "hints": [
+            "Schule",
+            "Luft"
+          ],
+          "starter": "Am Anfang klingt sie manchmal ziemlich schrill."
+        },
+        {
+          "id": "musik-07",
+          "word": "Harfe",
+          "aliases": [],
+          "hints": [
+            "Engel",
+            "Saiten"
+          ],
+          "starter": "Mit einer Handbewegung hört man viele Töne."
+        },
+        {
+          "id": "musik-08",
+          "word": "Akkordeon",
+          "aliases": [
+            "Ziehharmonika"
+          ],
+          "hints": [
+            "Falten",
+            "Fest"
+          ],
+          "starter": "Beim Spielen verändert es ständig die Breite."
+        },
+        {
+          "id": "musik-09",
+          "word": "Mundharmonika",
+          "aliases": [],
+          "hints": [
+            "Tasche",
+            "Blues"
+          ],
+          "starter": "Auch beim Einatmen entstehen Töne."
+        },
+        {
+          "id": "musik-10",
+          "word": "Triangel",
+          "aliases": [],
+          "hints": [
+            "Metall",
+            "Einsatz"
+          ],
+          "starter": "Für einen kurzen Klang wartet man manchmal lange."
+        },
+        {
+          "id": "musik-11",
+          "word": "Mikrofon",
+          "aliases": [
+            "Mikro"
+          ],
+          "hints": [
+            "Stimme",
+            "Kabel"
+          ],
+          "starter": "Vor Beginn zählt jemand kurz hinein."
+        },
+        {
+          "id": "musik-12",
+          "word": "Kopfhörer",
+          "aliases": [],
+          "hints": [
+            "Bahn",
+            "Ruhe"
+          ],
+          "starter": "Andere hören meistens wenig davon."
+        },
+        {
+          "id": "musik-13",
+          "word": "Lautsprecher",
+          "aliases": [
+            "Box",
+            "Musikbox"
+          ],
+          "hints": [
+            "Bass",
+            "Party"
+          ],
+          "starter": "Bei hoher Lautstärke spürt man Vibrationen."
+        },
+        {
+          "id": "musik-14",
+          "word": "Konzert",
+          "aliases": [],
+          "hints": [
+            "Tickets",
+            "Menge"
+          ],
+          "starter": "Nach dem Ende rufen viele nach mehr."
+        },
+        {
+          "id": "musik-15",
+          "word": "Chor",
+          "aliases": [],
+          "hints": [
+            "Gruppe",
+            "Stimme"
+          ],
+          "starter": "Mehrere Menschen atmen oft gleichzeitig ein."
+        },
+        {
+          "id": "musik-16",
+          "word": "Dirigent",
+          "aliases": [
+            "Dirigentin"
+          ],
+          "hints": [
+            "Stab",
+            "Rücken"
+          ],
+          "starter": "Er schaut seltener ins Publikum als die anderen."
+        },
+        {
+          "id": "musik-17",
+          "word": "Applaus",
+          "aliases": [
+            "Beifall"
+          ],
+          "hints": [
+            "Ende",
+            "Hände"
+          ],
+          "starter": "Manchmal stehen die Leute dafür auf."
+        },
+        {
+          "id": "musik-18",
+          "word": "Refrain",
+          "aliases": [],
+          "hints": [
+            "Wiederholung",
+            "Ohrwurm"
+          ],
+          "starter": "Hier kennen viele plötzlich den Text."
+        },
+        {
+          "id": "musik-19",
+          "word": "Notenblatt",
+          "aliases": [],
+          "hints": [
+            "Papier",
+            "Linien"
+          ],
+          "starter": "Die Augen wandern beim Spielen darüber."
+        },
+        {
+          "id": "musik-20",
+          "word": "Tanzfläche",
+          "aliases": [],
+          "hints": [
+            "Abend",
+            "Mut"
+          ],
+          "starter": "Die ersten Personen haben es am schwersten."
+        }
+      ]
+    },
+    {
+      "id": "feiern",
+      "label": "Feste & Feiern",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "feiern-01",
+          "word": "Geburtstag",
+          "aliases": [],
+          "hints": [
+            "Alter",
+            "Anruf"
+          ],
+          "starter": "Dieses Datum kennt man meist auswendig."
+        },
+        {
+          "id": "feiern-02",
+          "word": "Hochzeit",
+          "aliases": [],
+          "hints": [
+            "Ring",
+            "Familie"
+          ],
+          "starter": "Zwei Menschen stehen besonders im Mittelpunkt."
+        },
+        {
+          "id": "feiern-03",
+          "word": "Silvester",
+          "aliases": [],
+          "hints": [
+            "Mitternacht",
+            "Countdown"
+          ],
+          "starter": "Man bleibt extra lange wach."
+        },
+        {
+          "id": "feiern-04",
+          "word": "Ostern",
+          "aliases": [],
+          "hints": [
+            "Frühling",
+            "Versteck"
+          ],
+          "starter": "Im Garten beginnt oft eine große Suche."
+        },
+        {
+          "id": "feiern-05",
+          "word": "Halloween",
+          "aliases": [],
+          "hints": [
+            "Kostüm",
+            "Tür"
+          ],
+          "starter": "Abends klingeln ungewöhnlich viele Kinder."
+        },
+        {
+          "id": "feiern-06",
+          "word": "Karneval",
+          "aliases": [
+            "Fasching",
+            "Fastnacht"
+          ],
+          "hints": [
+            "Bunt",
+            "Umzug"
+          ],
+          "starter": "Viele sind für einen Tag jemand anderes."
+        },
+        {
+          "id": "feiern-07",
+          "word": "Einladung",
+          "aliases": [],
+          "hints": [
+            "Termin",
+            "Papier"
+          ],
+          "starter": "Man bittet oft um eine Rückmeldung."
+        },
+        {
+          "id": "feiern-08",
+          "word": "Geschenk",
+          "aliases": [],
+          "hints": [
+            "Schleife",
+            "Überraschung"
+          ],
+          "starter": "Manche versuchen vorher, den Inhalt zu ertasten."
+        },
+        {
+          "id": "feiern-09",
+          "word": "Kerze",
+          "aliases": [],
+          "hints": [
+            "Wunsch",
+            "Licht"
+          ],
+          "starter": "Ein kurzer Atemzug genügt oft."
+        },
+        {
+          "id": "feiern-10",
+          "word": "Konfetti",
+          "aliases": [],
+          "hints": [
+            "Bunt",
+            "Boden"
+          ],
+          "starter": "Tage später findet man immer noch Reste."
+        },
+        {
+          "id": "feiern-11",
+          "word": "Girlande",
+          "aliases": [],
+          "hints": [
+            "Bunt",
+            "Wand"
+          ],
+          "starter": "Sie hängt oft in lockeren Bögen."
+        },
+        {
+          "id": "feiern-12",
+          "word": "Feuerwerk",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Lärm"
+          ],
+          "starter": "Fast alle schauen gleichzeitig nach oben."
+        },
+        {
+          "id": "feiern-13",
+          "word": "Wunderkerze",
+          "aliases": [],
+          "hints": [
+            "Funken",
+            "Hand"
+          ],
+          "starter": "Man schreibt damit manchmal Namen in die Luft."
+        },
+        {
+          "id": "feiern-14",
+          "word": "Blumenstrauß",
+          "aliases": [
+            "Strauß"
+          ],
+          "hints": [
+            "Duft",
+            "Vase"
+          ],
+          "starter": "Oft bringt man ihn als Dankeschön mit."
+        },
+        {
+          "id": "feiern-15",
+          "word": "Kostüm",
+          "aliases": [
+            "Verkleidung"
+          ],
+          "hints": [
+            "Verwandlung",
+            "Stoff"
+          ],
+          "starter": "Man erkennt Freunde manchmal erst an der Stimme."
+        },
+        {
+          "id": "feiern-16",
+          "word": "Maske",
+          "aliases": [],
+          "hints": [
+            "Gesicht",
+            "Geheimnis"
+          ],
+          "starter": "Die Augen bleiben oft frei."
+        },
+        {
+          "id": "feiern-17",
+          "word": "Gästeliste",
+          "aliases": [],
+          "hints": [
+            "Planung",
+            "Namen"
+          ],
+          "starter": "Kurz vorher wird oft noch jemand ergänzt."
+        },
+        {
+          "id": "feiern-18",
+          "word": "Polonaise",
+          "aliases": [],
+          "hints": [
+            "Reihe",
+            "Musik"
+          ],
+          "starter": "Die Hände liegen oft auf fremden Schultern."
+        },
+        {
+          "id": "feiern-19",
+          "word": "Überraschungsparty",
+          "aliases": [],
+          "hints": [
+            "Geheimnis",
+            "Freunde"
+          ],
+          "starter": "Alle müssen gleichzeitig still sein."
+        },
+        {
+          "id": "feiern-20",
+          "word": "Fotobox",
+          "aliases": [
+            "Fotoautomat"
+          ],
+          "hints": [
+            "Erinnerung",
+            "Quatsch"
+          ],
+          "starter": "Mehrere Köpfe drängen sich dicht zusammen."
+        }
+      ]
+    },
+    {
+      "id": "winterfest",
+      "label": "Weihnachten & Advent",
+      "defaultOn": false,
+      "words": [
+        {
+          "id": "winterfest-01",
+          "word": "Weihnachtsbaum",
+          "aliases": [
+            "Tannenbaum",
+            "Christbaum"
+          ],
+          "hints": [
+            "Wohnzimmer",
+            "Duft"
+          ],
+          "starter": "Beim Abbau bleibt einiges auf dem Teppich."
+        },
+        {
+          "id": "winterfest-02",
+          "word": "Adventskalender",
+          "aliases": [],
+          "hints": [
+            "Morgen",
+            "Geduld"
+          ],
+          "starter": "Manche schauen heimlich einen Tag voraus."
+        },
+        {
+          "id": "winterfest-03",
+          "word": "Adventskranz",
+          "aliases": [],
+          "hints": [
+            "Sonntag",
+            "Tisch"
+          ],
+          "starter": "Von Woche zu Woche wird es heller."
+        },
+        {
+          "id": "winterfest-04",
+          "word": "Weihnachtsmann",
+          "aliases": [],
+          "hints": [
+            "Bart",
+            "Sack"
+          ],
+          "starter": "Er hat an einem Abend besonders viel zu tun."
+        },
+        {
+          "id": "winterfest-05",
+          "word": "Nikolaus",
+          "aliases": [],
+          "hints": [
+            "Stiefel",
+            "Morgen"
+          ],
+          "starter": "Am Vorabend wird manchmal noch fleißig geputzt."
+        },
+        {
+          "id": "winterfest-06",
+          "word": "Rentier",
+          "aliases": [],
+          "hints": [
+            "Norden",
+            "Geweih"
+          ],
+          "starter": "In Geschichten zieht es eine schwere Last."
+        },
+        {
+          "id": "winterfest-07",
+          "word": "Schlitten",
+          "aliases": [
+            "Rodel"
+          ],
+          "hints": [
+            "Hügel",
+            "Kufen"
+          ],
+          "starter": "Nach jeder Fahrt muss man wieder hoch."
+        },
+        {
+          "id": "winterfest-08",
+          "word": "Schneemann",
+          "aliases": [],
+          "hints": [
+            "Garten",
+            "Karotte"
+          ],
+          "starter": "Bei Wärme verliert er schnell die Form."
+        },
+        {
+          "id": "winterfest-09",
+          "word": "Schneeflocke",
+          "aliases": [],
+          "hints": [
+            "Kälte",
+            "Muster"
+          ],
+          "starter": "Auf der warmen Hand verschwindet sie rasch."
+        },
+        {
+          "id": "winterfest-10",
+          "word": "Lebkuchen",
+          "aliases": [
+            "Pfefferkuchen"
+          ],
+          "hints": [
+            "Gewürz",
+            "Herz"
+          ],
+          "starter": "Manche bauen daraus sogar kleine Häuser."
+        },
+        {
+          "id": "winterfest-11",
+          "word": "Plätzchen",
+          "aliases": [
+            "Weihnachtsplätzchen"
+          ],
+          "hints": [
+            "Dose",
+            "Backen"
+          ],
+          "starter": "Vor dem Essen werden sie oft verziert."
+        },
+        {
+          "id": "winterfest-12",
+          "word": "Stollen",
+          "aliases": [
+            "Christstollen",
+            "Weihnachtsstollen"
+          ],
+          "hints": [
+            "Rosinen",
+            "Dresden"
+          ],
+          "starter": "Außen trägt er eine dicke weiße Schicht."
+        },
+        {
+          "id": "winterfest-13",
+          "word": "Zimt",
+          "aliases": [],
+          "hints": [
+            "Duft",
+            "Braun"
+          ],
+          "starter": "Eine kleine Prise passt gut auf Milchreis."
+        },
+        {
+          "id": "winterfest-14",
+          "word": "Bratapfel",
+          "aliases": [],
+          "hints": [
+            "Ofen",
+            "Füllung"
+          ],
+          "starter": "Vor dem Erwärmen entfernt man die Mitte."
+        },
+        {
+          "id": "winterfest-15",
+          "word": "Nussknacker",
+          "aliases": [],
+          "hints": [
+            "Holz",
+            "Kraft"
+          ],
+          "starter": "Bei manchen Figuren bewegt sich der Unterkiefer."
+        },
+        {
+          "id": "winterfest-16",
+          "word": "Lichterkette",
+          "aliases": [],
+          "hints": [
+            "Kabel",
+            "Fenster"
+          ],
+          "starter": "Jedes Jahr muss man sie wieder entwirren."
+        },
+        {
+          "id": "winterfest-17",
+          "word": "Christbaumkugel",
+          "aliases": [
+            "Weihnachtskugel",
+            "Tannenbaumkugel"
+          ],
+          "hints": [
+            "Glanz",
+            "Zerbrechlich"
+          ],
+          "starter": "Beim Aufhängen sieht man sich verzerrt."
+        },
+        {
+          "id": "winterfest-18",
+          "word": "Weihnachtsmarkt",
+          "aliases": [
+            "Christkindlmarkt"
+          ],
+          "hints": [
+            "Kälte",
+            "Buden"
+          ],
+          "starter": "Warme Hände bekommt man oft an einem Becher."
+        },
+        {
+          "id": "winterfest-19",
+          "word": "Bescherung",
+          "aliases": [],
+          "hints": [
+            "Spannung",
+            "Familie"
+          ],
+          "starter": "Danach liegt überall Papier herum."
+        },
+        {
+          "id": "winterfest-20",
+          "word": "Engel",
+          "aliases": [],
+          "hints": [
+            "Flügel",
+            "Himmel"
+          ],
+          "starter": "Man findet ihn manchmal ganz oben am Baum."
+        }
+      ]
+    },
+    {
+      "id": "maerchen",
+      "label": "Märchen & Fantasie",
+      "defaultOn": false,
+      "words": [
+        {
+          "id": "maerchen-01",
+          "word": "Prinzessin",
+          "aliases": [],
+          "hints": [
+            "Krone",
+            "Schloss"
+          ],
+          "starter": "In Geschichten muss sie manchmal Prüfungen bestehen."
+        },
+        {
+          "id": "maerchen-02",
+          "word": "König",
+          "aliases": [],
+          "hints": [
+            "Thron",
+            "Reich"
+          ],
+          "starter": "Er trägt bei wichtigen Anlässen etwas auf dem Kopf."
+        },
+        {
+          "id": "maerchen-03",
+          "word": "Ritter",
+          "aliases": [],
+          "hints": [
+            "Pferd",
+            "Metall"
+          ],
+          "starter": "Im Kampf trägt er schweres Gepäck."
+        },
+        {
+          "id": "maerchen-04",
+          "word": "Hexe",
+          "aliases": [],
+          "hints": [
+            "Wald",
+            "Kessel"
+          ],
+          "starter": "Ihr Fahrzeug steht sonst in der Putzecke."
+        },
+        {
+          "id": "maerchen-05",
+          "word": "Zauberer",
+          "aliases": [
+            "Magier"
+          ],
+          "hints": [
+            "Stab",
+            "Bart"
+          ],
+          "starter": "Er kann Dinge tun, die anderen unmöglich sind."
+        },
+        {
+          "id": "maerchen-06",
+          "word": "Fee",
+          "aliases": [],
+          "hints": [
+            "Wunsch",
+            "Glitzer"
+          ],
+          "starter": "In Geschichten hilft sie oft unerwartet."
+        },
+        {
+          "id": "maerchen-07",
+          "word": "Riese",
+          "aliases": [],
+          "hints": [
+            "Größe",
+            "Schritte"
+          ],
+          "starter": "Für ihn wirken normale Häuser ziemlich klein."
+        },
+        {
+          "id": "maerchen-08",
+          "word": "Zwerg",
+          "aliases": [],
+          "hints": [
+            "Berg",
+            "Mütze"
+          ],
+          "starter": "In Geschichten arbeitet er oft unter der Erde."
+        },
+        {
+          "id": "maerchen-09",
+          "word": "Einhorn",
+          "aliases": [],
+          "hints": [
+            "Regenbogen",
+            "Pferd"
+          ],
+          "starter": "An der Stirn erkennt man es sofort."
+        },
+        {
+          "id": "maerchen-10",
+          "word": "Drache",
+          "aliases": [],
+          "hints": [
+            "Höhle",
+            "Mut"
+          ],
+          "starter": "Manche bewachen einen kostbaren Schatz."
+        },
+        {
+          "id": "maerchen-11",
+          "word": "Meerjungfrau",
+          "aliases": [
+            "Nixe"
+          ],
+          "hints": [
+            "Wellen",
+            "Gesang"
+          ],
+          "starter": "An Land fällt ihr das Gehen schwer."
+        },
+        {
+          "id": "maerchen-12",
+          "word": "Gespenst",
+          "aliases": [
+            "Geist"
+          ],
+          "hints": [
+            "Mitternacht",
+            "Schloss"
+          ],
+          "starter": "Manche stellen es mit einem Bettlaken dar."
+        },
+        {
+          "id": "maerchen-13",
+          "word": "Vampir",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Schloss"
+          ],
+          "starter": "Sonnenaufgänge meidet er lieber."
+        },
+        {
+          "id": "maerchen-14",
+          "word": "Werwolf",
+          "aliases": [],
+          "hints": [
+            "Mond",
+            "Verwandlung"
+          ],
+          "starter": "In bestimmten Nächten ändert sich sein Aussehen."
+        },
+        {
+          "id": "maerchen-15",
+          "word": "Schatztruhe",
+          "aliases": [],
+          "hints": [
+            "Gold",
+            "Insel"
+          ],
+          "starter": "Ein schwerer Deckel verbirgt den Inhalt."
+        },
+        {
+          "id": "maerchen-16",
+          "word": "Zaubertrank",
+          "aliases": [],
+          "hints": [
+            "Flasche",
+            "Wirkung"
+          ],
+          "starter": "Ein einziger Schluck verändert manchmal alles."
+        },
+        {
+          "id": "maerchen-17",
+          "word": "Fliegender Teppich",
+          "aliases": [
+            "Zauberteppich"
+          ],
+          "hints": [
+            "Luft",
+            "Reise"
+          ],
+          "starter": "Man nimmt darauf im Sitzen Fahrt auf."
+        },
+        {
+          "id": "maerchen-18",
+          "word": "Glaskugel",
+          "aliases": [],
+          "hints": [
+            "Zukunft",
+            "Tisch"
+          ],
+          "starter": "Man schaut hinein und hofft auf Antworten."
+        },
+        {
+          "id": "maerchen-19",
+          "word": "Schloss",
+          "aliases": [
+            "Königsschloss"
+          ],
+          "hints": [
+            "Turm",
+            "Fest"
+          ],
+          "starter": "Hier finden in Geschichten große Bälle statt."
+        },
+        {
+          "id": "maerchen-20",
+          "word": "Krone",
+          "aliases": [],
+          "hints": [
+            "Gold",
+            "Macht"
+          ],
+          "starter": "Für viele ist sie ein Zeichen von Herrschaft."
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "label": "Film & Fernsehen",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "film-01",
+          "word": "Popcorn",
+          "aliases": [],
+          "hints": [
+            "Rascheln",
+            "Abend"
+          ],
+          "starter": "Am Boden bleiben oft harte Reste."
+        },
+        {
+          "id": "film-02",
+          "word": "Fernbedienung",
+          "aliases": [],
+          "hints": [
+            "Sofa",
+            "Streit"
+          ],
+          "starter": "Sie verschwindet gern zwischen den Polstern."
+        },
+        {
+          "id": "film-03",
+          "word": "Fernseher",
+          "aliases": [
+            "TV",
+            "Fernsehgerät"
+          ],
+          "hints": [
+            "Wohnzimmer",
+            "Abend"
+          ],
+          "starter": "Die ganze Sitzgruppe ist oft darauf ausgerichtet."
+        },
+        {
+          "id": "film-04",
+          "word": "Serie",
+          "aliases": [],
+          "hints": [
+            "Abend",
+            "Geduld"
+          ],
+          "starter": "Es bleibt selten bei einer Folge."
+        },
+        {
+          "id": "film-05",
+          "word": "Nachrichten",
+          "aliases": [],
+          "hints": [
+            "Abend",
+            "Welt"
+          ],
+          "starter": "An manchen Tagen gibt es eine Sonderausgabe."
+        },
+        {
+          "id": "film-06",
+          "word": "Werbung",
+          "aliases": [],
+          "hints": [
+            "Pause",
+            "Nervig"
+          ],
+          "starter": "Viele nutzen den Moment für den Kühlschrank."
+        },
+        {
+          "id": "film-07",
+          "word": "Dokumentation",
+          "aliases": [
+            "Doku",
+            "Dokumentarfilm"
+          ],
+          "hints": [
+            "Wissen",
+            "Natur"
+          ],
+          "starter": "Eine Stimme erklärt oft die Bilder."
+        },
+        {
+          "id": "film-08",
+          "word": "Zeichentrickfilm",
+          "aliases": [
+            "Zeichentrick"
+          ],
+          "hints": [
+            "Kindheit",
+            "Farbe"
+          ],
+          "starter": "Die Figuren müssen sich nicht an Physik halten."
+        },
+        {
+          "id": "film-09",
+          "word": "Horrorfilm",
+          "aliases": [
+            "Gruselfilm"
+          ],
+          "hints": [
+            "Decke",
+            "Stille"
+          ],
+          "starter": "Man ahnt schon, dass gleich etwas passiert."
+        },
+        {
+          "id": "film-10",
+          "word": "Krimi",
+          "aliases": [
+            "Kriminalfilm"
+          ],
+          "hints": [
+            "Spur",
+            "Spannung"
+          ],
+          "starter": "Viele raten vor dem Ende mit."
+        },
+        {
+          "id": "film-11",
+          "word": "Komödie",
+          "aliases": [],
+          "hints": [
+            "Laune",
+            "Missverständnis"
+          ],
+          "starter": "Im Publikum wird es immer wieder laut."
+        },
+        {
+          "id": "film-12",
+          "word": "Liebesfilm",
+          "aliases": [
+            "Romanze"
+          ],
+          "hints": [
+            "Gefühle",
+            "Date"
+          ],
+          "starter": "Das Ende braucht oft eine große Geste."
+        },
+        {
+          "id": "film-13",
+          "word": "Trailer",
+          "aliases": [
+            "Filmtrailer"
+          ],
+          "hints": [
+            "Vorschau",
+            "Vorfreude"
+          ],
+          "starter": "Manchmal sieht man schon die besten Stellen."
+        },
+        {
+          "id": "film-14",
+          "word": "Abspann",
+          "aliases": [],
+          "hints": [
+            "Namen",
+            "Musik"
+          ],
+          "starter": "Nur wenige bleiben bis ganz zum Schluss sitzen."
+        },
+        {
+          "id": "film-15",
+          "word": "Untertitel",
+          "aliases": [],
+          "hints": [
+            "Sprache",
+            "Lesen"
+          ],
+          "starter": "Die Augen wandern häufig nach unten."
+        },
+        {
+          "id": "film-16",
+          "word": "Kamera",
+          "aliases": [
+            "Filmkamera"
+          ],
+          "hints": [
+            "Linse",
+            "Aufnahme"
+          ],
+          "starter": "Manchmal soll man ausdrücklich nicht hineinschauen."
+        },
+        {
+          "id": "film-17",
+          "word": "Regisseur",
+          "aliases": [
+            "Regisseurin"
+          ],
+          "hints": [
+            "Anweisung",
+            "Set"
+          ],
+          "starter": "Er entscheidet oft, ob alle noch einmal müssen."
+        },
+        {
+          "id": "film-18",
+          "word": "Stuntman",
+          "aliases": [
+            "Stuntfrau",
+            "Stuntdouble"
+          ],
+          "hints": [
+            "Risiko",
+            "Ersatz"
+          ],
+          "starter": "Er übernimmt besonders schwierige Bewegungen."
+        },
+        {
+          "id": "film-19",
+          "word": "Kostümbild",
+          "aliases": [],
+          "hints": [
+            "Kleidung",
+            "Epoche"
+          ],
+          "starter": "Es hilft, Figuren in eine andere Zeit zu versetzen."
+        },
+        {
+          "id": "film-20",
+          "word": "Filmklappe",
+          "aliases": [
+            "Klappe"
+          ],
+          "hints": [
+            "Start",
+            "Geräusch"
+          ],
+          "starter": "Sie erscheint kurz vor der eigentlichen Szene."
+        }
+      ]
+    },
+    {
+      "id": "technik",
+      "label": "Technik & Internet",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "technik-01",
+          "word": "Handy",
+          "aliases": [
+            "Smartphone",
+            "Mobiltelefon"
+          ],
+          "hints": [
+            "Tasche",
+            "Erreichbar"
+          ],
+          "starter": "Man schaut manchmal ohne Anlass darauf."
+        },
+        {
+          "id": "technik-02",
+          "word": "Tablet",
+          "aliases": [],
+          "hints": [
+            "Sofa",
+            "Reise"
+          ],
+          "starter": "Beim Lesen hält man es oft mit beiden Händen."
+        },
+        {
+          "id": "technik-03",
+          "word": "Laptop",
+          "aliases": [
+            "Notebook"
+          ],
+          "hints": [
+            "Reise",
+            "Arbeit"
+          ],
+          "starter": "Zum Feierabend klappt man ihn oft zu."
+        },
+        {
+          "id": "technik-04",
+          "word": "Computer",
+          "aliases": [
+            "PC",
+            "Rechner"
+          ],
+          "hints": [
+            "Schreibtisch",
+            "Arbeit"
+          ],
+          "starter": "Manchmal hilft es, ihn neu zu starten."
+        },
+        {
+          "id": "technik-05",
+          "word": "Tastatur",
+          "aliases": [
+            "Keyboard"
+          ],
+          "hints": [
+            "Finger",
+            "Büro"
+          ],
+          "starter": "Zwischen den Reihen sammeln sich Krümel."
+        },
+        {
+          "id": "technik-06",
+          "word": "Maus",
+          "aliases": [
+            "Computermaus"
+          ],
+          "hints": [
+            "Klick",
+            "Schreibtisch"
+          ],
+          "starter": "Eine kleine Bewegung verändert die Position eines Pfeils."
+        },
+        {
+          "id": "technik-07",
+          "word": "Bildschirm",
+          "aliases": [
+            "Monitor"
+          ],
+          "hints": [
+            "Licht",
+            "Augen"
+          ],
+          "starter": "Viele putzen ihn erst bei dunklem Hintergrund."
+        },
+        {
+          "id": "technik-08",
+          "word": "Drucker",
+          "aliases": [],
+          "hints": [
+            "Papier",
+            "Büro"
+          ],
+          "starter": "Gerade wenn es eilt, streikt er."
+        },
+        {
+          "id": "technik-09",
+          "word": "Ladekabel",
+          "aliases": [],
+          "hints": [
+            "Steckdose",
+            "Reise"
+          ],
+          "starter": "Im Urlaub wird es oft ausgeliehen."
+        },
+        {
+          "id": "technik-10",
+          "word": "Akku",
+          "aliases": [
+            "Akkumulator"
+          ],
+          "hints": [
+            "Prozent",
+            "Ausdauer"
+          ],
+          "starter": "Kurz vor null wird man unruhig."
+        },
+        {
+          "id": "technik-11",
+          "word": "WLAN",
+          "aliases": [
+            "WiFi"
+          ],
+          "hints": [
+            "Empfang",
+            "Besuch"
+          ],
+          "starter": "Gäste fragen manchmal gleich nach dem Zugang."
+        },
+        {
+          "id": "technik-12",
+          "word": "Passwort",
+          "aliases": [
+            "Kennwort"
+          ],
+          "hints": [
+            "Geheimnis",
+            "Vergessen"
+          ],
+          "starter": "Man sieht beim Eingeben oft nur Punkte."
+        },
+        {
+          "id": "technik-13",
+          "word": "Suchmaschine",
+          "aliases": [],
+          "hints": [
+            "Frage",
+            "Internet"
+          ],
+          "starter": "Die meisten schauen nur die ersten Treffer an."
+        },
+        {
+          "id": "technik-14",
+          "word": "E-Mail",
+          "aliases": [
+            "Mail"
+          ],
+          "hints": [
+            "Postfach",
+            "Arbeit"
+          ],
+          "starter": "Man vergisst manchmal den Anhang."
+        },
+        {
+          "id": "technik-15",
+          "word": "Emoji",
+          "aliases": [
+            "Emoticon"
+          ],
+          "hints": [
+            "Gefühl",
+            "Nachricht"
+          ],
+          "starter": "Ein einziges Zeichen ändert manchmal den Ton."
+        },
+        {
+          "id": "technik-16",
+          "word": "Selfie",
+          "aliases": [
+            "Selbstporträt"
+          ],
+          "hints": [
+            "Arm",
+            "Winkel"
+          ],
+          "starter": "Man sieht sich schon vor der Aufnahme."
+        },
+        {
+          "id": "technik-17",
+          "word": "Videoanruf",
+          "aliases": [
+            "Videotelefonat",
+            "Videocall"
+          ],
+          "hints": [
+            "Entfernung",
+            "Familie"
+          ],
+          "starter": "Am Ende winken oft alle in eine Richtung."
+        },
+        {
+          "id": "technik-18",
+          "word": "Roboter",
+          "aliases": [],
+          "hints": [
+            "Metall",
+            "Helfer"
+          ],
+          "starter": "Er erledigt oft dieselbe Bewegung immer wieder."
+        },
+        {
+          "id": "technik-19",
+          "word": "Drohne",
+          "aliases": [],
+          "hints": [
+            "Luft",
+            "Summen"
+          ],
+          "starter": "Von unten sieht man nur ein kleines Gerät."
+        },
+        {
+          "id": "technik-20",
+          "word": "USB-Stick",
+          "aliases": [
+            "Speicherstick"
+          ],
+          "hints": [
+            "Tasche",
+            "Datei"
+          ],
+          "starter": "Er transportiert viel auf kleinstem Raum."
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "label": "Videospiele",
+      "defaultOn": false,
+      "words": [
+        {
+          "id": "gaming-01",
+          "word": "Controller",
+          "aliases": [
+            "Gamepad"
+          ],
+          "hints": [
+            "Sofa",
+            "Daumen"
+          ],
+          "starter": "Bei Besuch braucht man manchmal einen zweiten."
+        },
+        {
+          "id": "gaming-02",
+          "word": "Spielkonsole",
+          "aliases": [
+            "Konsole"
+          ],
+          "hints": [
+            "Fernseher",
+            "Wohnzimmer"
+          ],
+          "starter": "Oft spielt die ganze Familie am selben Gerät."
+        },
+        {
+          "id": "gaming-03",
+          "word": "Joystick",
+          "aliases": [],
+          "hints": [
+            "Arcade",
+            "Richtung"
+          ],
+          "starter": "Eine Hand kippt ihn zur Seite."
+        },
+        {
+          "id": "gaming-04",
+          "word": "Level",
+          "aliases": [
+            "Spielstufe"
+          ],
+          "hints": [
+            "Fortschritt",
+            "Schwierigkeit"
+          ],
+          "starter": "Nach vielen Versuchen kennt man jeden Abschnitt."
+        },
+        {
+          "id": "gaming-05",
+          "word": "Endgegner",
+          "aliases": [
+            "Boss",
+            "Endboss"
+          ],
+          "hints": [
+            "Finale",
+            "Geduld"
+          ],
+          "starter": "Vorher füllt man oft alle Vorräte auf."
+        },
+        {
+          "id": "gaming-06",
+          "word": "Extraleben",
+          "aliases": [
+            "Zusatzleben"
+          ],
+          "hints": [
+            "Fehler",
+            "Chance"
+          ],
+          "starter": "Damit verzeiht das Spiel noch einen Versuch."
+        },
+        {
+          "id": "gaming-07",
+          "word": "Highscore",
+          "aliases": [
+            "Bestpunktzahl"
+          ],
+          "hints": [
+            "Rekord",
+            "Liste"
+          ],
+          "starter": "Man will den eigenen Namen ganz oben sehen."
+        },
+        {
+          "id": "gaming-08",
+          "word": "Spielstand",
+          "aliases": [
+            "Speicherstand",
+            "Savegame"
+          ],
+          "hints": [
+            "Pause",
+            "Fortschritt"
+          ],
+          "starter": "Wenn er weg ist, fehlen manchmal viele Stunden."
+        },
+        {
+          "id": "gaming-09",
+          "word": "Tutorial",
+          "aliases": [
+            "Einführung"
+          ],
+          "hints": [
+            "Anfang",
+            "Erklärung"
+          ],
+          "starter": "Erfahrene Leute überspringen es gern."
+        },
+        {
+          "id": "gaming-10",
+          "word": "Inventar",
+          "aliases": [],
+          "hints": [
+            "Platz",
+            "Sammeln"
+          ],
+          "starter": "Irgendwann muss man etwas zurücklassen."
+        },
+        {
+          "id": "gaming-11",
+          "word": "Schatzkarte",
+          "aliases": [],
+          "hints": [
+            "Suche",
+            "Insel"
+          ],
+          "starter": "Eine Markierung macht einen Ort besonders interessant."
+        },
+        {
+          "id": "gaming-12",
+          "word": "Rüstung",
+          "aliases": [],
+          "hints": [
+            "Schutz",
+            "Gewicht"
+          ],
+          "starter": "Sie verändert oft auch das Aussehen."
+        },
+        {
+          "id": "gaming-13",
+          "word": "Schwert",
+          "aliases": [],
+          "hints": [
+            "Klinge",
+            "Abenteuer"
+          ],
+          "starter": "Manche Figuren tragen es auf dem Rücken."
+        },
+        {
+          "id": "gaming-14",
+          "word": "Schild",
+          "aliases": [],
+          "hints": [
+            "Abwehr",
+            "Arm"
+          ],
+          "starter": "Man hebt ihn kurz vor einem Treffer."
+        },
+        {
+          "id": "gaming-15",
+          "word": "Rennspiel",
+          "aliases": [],
+          "hints": [
+            "Tempo",
+            "Strecke"
+          ],
+          "starter": "In der letzten Kurve kann noch alles passieren."
+        },
+        {
+          "id": "gaming-16",
+          "word": "Rollenspiel",
+          "aliases": [],
+          "hints": [
+            "Geschichte",
+            "Entscheidung"
+          ],
+          "starter": "Man verbringt manchmal Stunden mit der eigenen Figur."
+        },
+        {
+          "id": "gaming-17",
+          "word": "Mehrspieler",
+          "aliases": [
+            "Multiplayer",
+            "Mehrspielermodus"
+          ],
+          "hints": [
+            "Freunde",
+            "Team"
+          ],
+          "starter": "Hier verabredet man sich oft vorher."
+        },
+        {
+          "id": "gaming-18",
+          "word": "Pause",
+          "aliases": [
+            "Spielpause"
+          ],
+          "hints": [
+            "Unterbrechung",
+            "Menü"
+          ],
+          "starter": "Online funktioniert sie oft gerade nicht."
+        },
+        {
+          "id": "gaming-19",
+          "word": "Cheatcode",
+          "aliases": [
+            "Cheat"
+          ],
+          "hints": [
+            "Trick",
+            "Eingabe"
+          ],
+          "starter": "Eine geheime Kombination macht manches leichter."
+        },
+        {
+          "id": "gaming-20",
+          "word": "Ladebildschirm",
+          "aliases": [
+            "Ladescreen"
+          ],
+          "hints": [
+            "Warten",
+            "Balken"
+          ],
+          "starter": "Hier liest man manchmal hilfreiche Tipps."
+        }
+      ]
+    },
+    {
+      "id": "all",
+      "label": "Weltraum & Science-Fiction",
+      "defaultOn": false,
+      "words": [
+        {
+          "id": "all-01",
+          "word": "Mond",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Kalender"
+          ],
+          "starter": "Seine sichtbare Form ändert sich regelmäßig."
+        },
+        {
+          "id": "all-02",
+          "word": "Stern",
+          "aliases": [],
+          "hints": [
+            "Wunsch",
+            "Nacht"
+          ],
+          "starter": "In der Stadt sieht man weniger davon."
+        },
+        {
+          "id": "all-03",
+          "word": "Erde",
+          "aliases": [],
+          "hints": [
+            "Blau",
+            "Heimat"
+          ],
+          "starter": "Aus der Entfernung sieht man vor allem Wasser."
+        },
+        {
+          "id": "all-04",
+          "word": "Mars",
+          "aliases": [],
+          "hints": [
+            "Rot",
+            "Nachbar"
+          ],
+          "starter": "Roboter haben dort schon Spuren hinterlassen."
+        },
+        {
+          "id": "all-05",
+          "word": "Saturn",
+          "aliases": [],
+          "hints": [
+            "Schmuck",
+            "Ferne"
+          ],
+          "starter": "Seine auffällige Form erkennt man auf vielen Bildern."
+        },
+        {
+          "id": "all-06",
+          "word": "Planet",
+          "aliases": [],
+          "hints": [
+            "Bahn",
+            "Kugel"
+          ],
+          "starter": "Er zieht seine Runden um eine Lichtquelle."
+        },
+        {
+          "id": "all-07",
+          "word": "Rakete",
+          "aliases": [],
+          "hints": [
+            "Start",
+            "Rauch"
+          ],
+          "starter": "Vor dem Abheben zählt man rückwärts."
+        },
+        {
+          "id": "all-08",
+          "word": "Raumschiff",
+          "aliases": [],
+          "hints": [
+            "Reise",
+            "Besatzung"
+          ],
+          "starter": "Der nächste Halt kann sehr weit entfernt sein."
+        },
+        {
+          "id": "all-09",
+          "word": "Astronaut",
+          "aliases": [
+            "Astronautin",
+            "Kosmonaut",
+            "Raumfahrer",
+            "Raumfahrerin"
+          ],
+          "hints": [
+            "Helm",
+            "Training"
+          ],
+          "starter": "Bei der Arbeit schwebt er manchmal davon."
+        },
+        {
+          "id": "all-10",
+          "word": "Raumstation",
+          "aliases": [],
+          "hints": [
+            "Forschung",
+            "Schweben"
+          ],
+          "starter": "Die Bewohner sehen viele Sonnenaufgänge am Tag."
+        },
+        {
+          "id": "all-11",
+          "word": "Satellit",
+          "aliases": [],
+          "hints": [
+            "Empfang",
+            "Umlauf"
+          ],
+          "starter": "Er hilft uns manchmal bei der Orientierung."
+        },
+        {
+          "id": "all-12",
+          "word": "Teleskop",
+          "aliases": [
+            "Fernrohr"
+          ],
+          "hints": [
+            "Ferne",
+            "Nacht"
+          ],
+          "starter": "Was weit weg ist, erscheint plötzlich nah."
+        },
+        {
+          "id": "all-13",
+          "word": "Komet",
+          "aliases": [],
+          "hints": [
+            "Himmel",
+            "Besuch"
+          ],
+          "starter": "Er zieht manchmal eine leuchtende Spur hinter sich her."
+        },
+        {
+          "id": "all-14",
+          "word": "Sternschnuppe",
+          "aliases": [
+            "Meteor"
+          ],
+          "hints": [
+            "Wunsch",
+            "Augenblick"
+          ],
+          "starter": "Wer kurz wegschaut, verpasst sie leicht."
+        },
+        {
+          "id": "all-15",
+          "word": "Schwarzes Loch",
+          "aliases": [],
+          "hints": [
+            "Dunkel",
+            "Anziehung"
+          ],
+          "starter": "Ab einer Grenze kommt nichts mehr zurück."
+        },
+        {
+          "id": "all-16",
+          "word": "Schwerelosigkeit",
+          "aliases": [],
+          "hints": [
+            "Schweben",
+            "Training"
+          ],
+          "starter": "Ein losgelassener Stift fällt nicht einfach runter."
+        },
+        {
+          "id": "all-17",
+          "word": "Alien",
+          "aliases": [
+            "Außerirdischer",
+            "Außerirdische"
+          ],
+          "hints": [
+            "Besuch",
+            "Grün"
+          ],
+          "starter": "In Filmen spricht es selten sofort unsere Sprache."
+        },
+        {
+          "id": "all-18",
+          "word": "UFO",
+          "aliases": [
+            "Fliegende Untertasse"
+          ],
+          "hints": [
+            "Rätsel",
+            "Himmel"
+          ],
+          "starter": "Viele Aufnahmen davon sind erstaunlich unscharf."
+        },
+        {
+          "id": "all-19",
+          "word": "Zeitmaschine",
+          "aliases": [],
+          "hints": [
+            "Geschichte",
+            "Reise"
+          ],
+          "starter": "Ein falsches Datum kann alles ändern."
+        },
+        {
+          "id": "all-20",
+          "word": "Laser",
+          "aliases": [],
+          "hints": [
+            "Licht",
+            "Gerade"
+          ],
+          "starter": "Ein kleiner Punkt kann weit entfernt auftauchen."
+        }
+      ]
+    },
+    {
+      "id": "handwerk",
+      "label": "Werkstatt & Garten",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "handwerk-01",
+          "word": "Hammer",
+          "aliases": [],
+          "hints": [
+            "Lärm",
+            "Griff"
+          ],
+          "starter": "Ein falscher Schlag tut am Finger weh."
+        },
+        {
+          "id": "handwerk-02",
+          "word": "Nagel",
+          "aliases": [],
+          "hints": [
+            "Bild",
+            "Wand"
+          ],
+          "starter": "Der Kopf bleibt oft ein Stück draußen."
+        },
+        {
+          "id": "handwerk-03",
+          "word": "Schraube",
+          "aliases": [],
+          "hints": [
+            "Drehen",
+            "Metall"
+          ],
+          "starter": "Mit jeder Umdrehung geht es etwas tiefer."
+        },
+        {
+          "id": "handwerk-04",
+          "word": "Schraubenzieher",
+          "aliases": [
+            "Schraubendreher"
+          ],
+          "hints": [
+            "Griff",
+            "Werkzeug"
+          ],
+          "starter": "Die Spitze muss zum Kopf passen."
+        },
+        {
+          "id": "handwerk-05",
+          "word": "Bohrmaschine",
+          "aliases": [
+            "Bohrer"
+          ],
+          "hints": [
+            "Lärm",
+            "Nachbarn"
+          ],
+          "starter": "Meist markiert man vorher eine kleine Stelle."
+        },
+        {
+          "id": "handwerk-06",
+          "word": "Säge",
+          "aliases": [],
+          "hints": [
+            "Holz",
+            "Zähne"
+          ],
+          "starter": "Am Ende liegen viele kleine Späne herum."
+        },
+        {
+          "id": "handwerk-07",
+          "word": "Zange",
+          "aliases": [],
+          "hints": [
+            "Griff",
+            "Draht"
+          ],
+          "starter": "Man drückt zwei Seiten zusammen."
+        },
+        {
+          "id": "handwerk-08",
+          "word": "Leiter",
+          "aliases": [],
+          "hints": [
+            "Höhe",
+            "Vorsicht"
+          ],
+          "starter": "Unten hält oft jemand zur Sicherheit fest."
+        },
+        {
+          "id": "handwerk-09",
+          "word": "Wasserwaage",
+          "aliases": [],
+          "hints": [
+            "Gerade",
+            "Bild"
+          ],
+          "starter": "Eine kleine Blase sollte in der Mitte bleiben."
+        },
+        {
+          "id": "handwerk-10",
+          "word": "Maßband",
+          "aliases": [],
+          "hints": [
+            "Länge",
+            "Rolle"
+          ],
+          "starter": "Man legt es manchmal um die Taille."
+        },
+        {
+          "id": "handwerk-11",
+          "word": "Pinsel",
+          "aliases": [],
+          "hints": [
+            "Farbe",
+            "Haare"
+          ],
+          "starter": "Nach der Arbeit sollte man ihn auswaschen."
+        },
+        {
+          "id": "handwerk-12",
+          "word": "Farbrolle",
+          "aliases": [
+            "Malerrolle"
+          ],
+          "hints": [
+            "Wand",
+            "Renovieren"
+          ],
+          "starter": "An die Ecken kommt sie schlecht heran."
+        },
+        {
+          "id": "handwerk-13",
+          "word": "Klebeband",
+          "aliases": [
+            "Klebestreifen",
+            "Tesafilm"
+          ],
+          "hints": [
+            "Paket",
+            "Suche"
+          ],
+          "starter": "Der Anfang ist oft schwer zu finden."
+        },
+        {
+          "id": "handwerk-14",
+          "word": "Taschenlampe",
+          "aliases": [],
+          "hints": [
+            "Camping",
+            "Batterie"
+          ],
+          "starter": "Bei Stromausfall sucht man sie im Dunkeln."
+        },
+        {
+          "id": "handwerk-15",
+          "word": "Schaufel",
+          "aliases": [],
+          "hints": [
+            "Erde",
+            "Graben"
+          ],
+          "starter": "Man hebt damit eine Ladung nach der anderen."
+        },
+        {
+          "id": "handwerk-16",
+          "word": "Harke",
+          "aliases": [
+            "Rechen"
+          ],
+          "hints": [
+            "Laub",
+            "Zinken"
+          ],
+          "starter": "Am Ende liegen viele kleine Haufen herum."
+        },
+        {
+          "id": "handwerk-17",
+          "word": "Gießkanne",
+          "aliases": [],
+          "hints": [
+            "Sommer",
+            "Griff"
+          ],
+          "starter": "Auf dem Rückweg ist sie viel leichter."
+        },
+        {
+          "id": "handwerk-18",
+          "word": "Gartenschlauch",
+          "aliases": [],
+          "hints": [
+            "Wasser",
+            "Knoten"
+          ],
+          "starter": "Ein Knick unterbricht die ganze Arbeit."
+        },
+        {
+          "id": "handwerk-19",
+          "word": "Rasenmäher",
+          "aliases": [],
+          "hints": [
+            "Samstag",
+            "Lärm"
+          ],
+          "starter": "Nachher riecht es oft besonders frisch."
+        },
+        {
+          "id": "handwerk-20",
+          "word": "Schubkarre",
+          "aliases": [],
+          "hints": [
+            "Last",
+            "Rad"
+          ],
+          "starter": "Man muss sie beim Fahren ausbalancieren."
+        }
+      ]
+    },
+    {
+      "id": "aktionen",
+      "label": "Was wir tun",
+      "defaultOn": true,
+      "words": [
+        {
+          "id": "aktionen-01",
+          "word": "Lachen",
+          "aliases": [],
+          "hints": [
+            "Freunde",
+            "Bauch"
+          ],
+          "starter": "Es steckt manchmal einen ganzen Raum an."
+        },
+        {
+          "id": "aktionen-02",
+          "word": "Weinen",
+          "aliases": [],
+          "hints": [
+            "Gefühl",
+            "Taschentuch"
+          ],
+          "starter": "Es passiert auch vor Freude."
+        },
+        {
+          "id": "aktionen-03",
+          "word": "Gähnen",
+          "aliases": [],
+          "hints": [
+            "Müde",
+            "Ansteckend"
+          ],
+          "starter": "Beim Lesen darüber passiert es manchmal schon."
+        },
+        {
+          "id": "aktionen-04",
+          "word": "Schlafen",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Ruhe"
+          ],
+          "starter": "Man merkt selten, wann es genau beginnt."
+        },
+        {
+          "id": "aktionen-05",
+          "word": "Träumen",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Fantasie"
+          ],
+          "starter": "Am Morgen fehlt oft schon die Hälfte."
+        },
+        {
+          "id": "aktionen-06",
+          "word": "Schnarchen",
+          "aliases": [],
+          "hints": [
+            "Nacht",
+            "Lärm"
+          ],
+          "starter": "Meist merken es die anderen zuerst."
+        },
+        {
+          "id": "aktionen-07",
+          "word": "Tanzen",
+          "aliases": [],
+          "hints": [
+            "Musik",
+            "Bewegung"
+          ],
+          "starter": "Manche trauen sich erst, wenn andere anfangen."
+        },
+        {
+          "id": "aktionen-08",
+          "word": "Singen",
+          "aliases": [],
+          "hints": [
+            "Dusche",
+            "Stimme"
+          ],
+          "starter": "Allein trifft man angeblich jeden Ton."
+        },
+        {
+          "id": "aktionen-09",
+          "word": "Pfeifen",
+          "aliases": [],
+          "hints": [
+            "Lippen",
+            "Melodie"
+          ],
+          "starter": "Mit zwei Fingern geht es besonders laut."
+        },
+        {
+          "id": "aktionen-10",
+          "word": "Flüstern",
+          "aliases": [],
+          "hints": [
+            "Geheimnis",
+            "Nähe"
+          ],
+          "starter": "Schon eine kleine Entfernung macht es schwer verständlich."
+        },
+        {
+          "id": "aktionen-11",
+          "word": "Lesen",
+          "aliases": [],
+          "hints": [
+            "Ruhe",
+            "Augen"
+          ],
+          "starter": "Manchmal springt man eine ganze Zeile zurück."
+        },
+        {
+          "id": "aktionen-12",
+          "word": "Malen",
+          "aliases": [],
+          "hints": [
+            "Farbe",
+            "Kinder"
+          ],
+          "starter": "Am Ende sind die Finger oft bunt."
+        },
+        {
+          "id": "aktionen-13",
+          "word": "Basteln",
+          "aliases": [],
+          "hints": [
+            "Papier",
+            "Tisch"
+          ],
+          "starter": "Danach liegen überall kleine Reste."
+        },
+        {
+          "id": "aktionen-14",
+          "word": "Kochen",
+          "aliases": [],
+          "hints": [
+            "Hunger",
+            "Zeit"
+          ],
+          "starter": "Man probiert oft schon vor dem Ende."
+        },
+        {
+          "id": "aktionen-15",
+          "word": "Backen",
+          "aliases": [],
+          "hints": [
+            "Duft",
+            "Sonntag"
+          ],
+          "starter": "Die Wartezeit verbringt man manchmal vor einer Scheibe."
+        },
+        {
+          "id": "aktionen-16",
+          "word": "Putzen",
+          "aliases": [],
+          "hints": [
+            "Musik",
+            "Samstag"
+          ],
+          "starter": "Man sieht den Unterschied oft erst bei Tageslicht."
+        },
+        {
+          "id": "aktionen-17",
+          "word": "Einkaufen",
+          "aliases": [],
+          "hints": [
+            "Liste",
+            "Wagen"
+          ],
+          "starter": "Am Ende hat man oft mehr als geplant."
+        },
+        {
+          "id": "aktionen-18",
+          "word": "Joggen",
+          "aliases": [
+            "Laufen"
+          ],
+          "hints": [
+            "Morgen",
+            "Ausdauer"
+          ],
+          "starter": "Viele messen dabei ihre Zeit pro Kilometer."
+        },
+        {
+          "id": "aktionen-19",
+          "word": "Klettern",
+          "aliases": [],
+          "hints": [
+            "Höhe",
+            "Griff"
+          ],
+          "starter": "Man sucht ständig nach dem nächsten Halt."
+        },
+        {
+          "id": "aktionen-20",
+          "word": "Verreisen",
+          "aliases": [],
+          "hints": [
+            "Vorfreude",
+            "Packen"
+          ],
+          "starter": "Vorher fragt man sich, was man vergessen hat."
+        }
+      ]
+    },
+    {
+      "id": "gefuehle",
+      "label": "Gefühle & knifflige Begriffe",
+      "defaultOn": false,
+      "words": [
+        {
+          "id": "gefuehle-01",
+          "word": "Freude",
+          "aliases": [],
+          "hints": [
+            "Lächeln",
+            "Teilen"
+          ],
+          "starter": "Gute Neuigkeiten lösen sie häufig aus."
+        },
+        {
+          "id": "gefuehle-02",
+          "word": "Angst",
+          "aliases": [
+            "Furcht"
+          ],
+          "hints": [
+            "Herz",
+            "Dunkelheit"
+          ],
+          "starter": "Sie lässt uns manchmal auf der Stelle stehen bleiben."
+        },
+        {
+          "id": "gefuehle-03",
+          "word": "Wut",
+          "aliases": [
+            "Zorn"
+          ],
+          "hints": [
+            "Hitze",
+            "Streit"
+          ],
+          "starter": "Manchmal hilft es, bis zehn zu zählen."
+        },
+        {
+          "id": "gefuehle-04",
+          "word": "Traurigkeit",
+          "aliases": [],
+          "hints": [
+            "Abschied",
+            "Trost"
+          ],
+          "starter": "Eine Umarmung hilft manchmal mehr als Worte."
+        },
+        {
+          "id": "gefuehle-05",
+          "word": "Überraschung",
+          "aliases": [],
+          "hints": [
+            "Augen",
+            "Plan"
+          ],
+          "starter": "Wenn man vorher davon weiß, ist sie dahin."
+        },
+        {
+          "id": "gefuehle-06",
+          "word": "Ekel",
+          "aliases": [],
+          "hints": [
+            "Geruch",
+            "Gesicht"
+          ],
+          "starter": "Man dreht sich manchmal sofort weg."
+        },
+        {
+          "id": "gefuehle-07",
+          "word": "Stolz",
+          "aliases": [],
+          "hints": [
+            "Erfolg",
+            "Familie"
+          ],
+          "starter": "Man zeigt anderen gern, was gelungen ist."
+        },
+        {
+          "id": "gefuehle-08",
+          "word": "Neid",
+          "aliases": [],
+          "hints": [
+            "Vergleich",
+            "Besitz"
+          ],
+          "starter": "Man hätte gern, was jemand anderes hat."
+        },
+        {
+          "id": "gefuehle-09",
+          "word": "Mut",
+          "aliases": [],
+          "hints": [
+            "Sprung",
+            "Entscheidung"
+          ],
+          "starter": "Man braucht ihn gerade dann, wenn man zögert."
+        },
+        {
+          "id": "gefuehle-10",
+          "word": "Geduld",
+          "aliases": [],
+          "hints": [
+            "Schlange",
+            "Zeit"
+          ],
+          "starter": "Kinder verlieren sie beim Warten besonders schnell."
+        },
+        {
+          "id": "gefuehle-11",
+          "word": "Langeweile",
+          "aliases": [],
+          "hints": [
+            "Uhr",
+            "Regen"
+          ],
+          "starter": "Eine Minute fühlt sich plötzlich sehr lang an."
+        },
+        {
+          "id": "gefuehle-12",
+          "word": "Heimweh",
+          "aliases": [],
+          "hints": [
+            "Reise",
+            "Familie"
+          ],
+          "starter": "Plötzlich vermisst man sogar ganz gewöhnliche Dinge."
+        },
+        {
+          "id": "gefuehle-13",
+          "word": "Fernweh",
+          "aliases": [],
+          "hints": [
+            "Bilder",
+            "Koffer"
+          ],
+          "starter": "Der Blick auf eine Karte kann es wecken."
+        },
+        {
+          "id": "gefuehle-14",
+          "word": "Nervosität",
+          "aliases": [
+            "Aufregung"
+          ],
+          "hints": [
+            "Prüfung",
+            "Hände"
+          ],
+          "starter": "Kurz vor dem Start wird sie oft stärker."
+        },
+        {
+          "id": "gefuehle-15",
+          "word": "Erleichterung",
+          "aliases": [],
+          "hints": [
+            "Ausatmen",
+            "Nachricht"
+          ],
+          "starter": "Man spürt sie nach einem knappen Ausgang."
+        },
+        {
+          "id": "gefuehle-16",
+          "word": "Neugier",
+          "aliases": [],
+          "hints": [
+            "Frage",
+            "Tür"
+          ],
+          "starter": "Sie wächst oft, wenn man etwas nicht sehen darf."
+        },
+        {
+          "id": "gefuehle-17",
+          "word": "Vertrauen",
+          "aliases": [],
+          "hints": [
+            "Geheimnis",
+            "Zeit"
+          ],
+          "starter": "Es entsteht langsam und kann schnell verschwinden."
+        },
+        {
+          "id": "gefuehle-18",
+          "word": "Glück",
+          "aliases": [],
+          "hints": [
+            "Zufall",
+            "Klee"
+          ],
+          "starter": "Manchmal hat man es im letzten Moment."
+        },
+        {
+          "id": "gefuehle-19",
+          "word": "Pech",
+          "aliases": [],
+          "hints": [
+            "Zufall",
+            "Panne"
+          ],
+          "starter": "Manchmal kommt alles an einem Tag zusammen."
+        },
+        {
+          "id": "gefuehle-20",
+          "word": "Freundschaft",
+          "aliases": [],
+          "hints": [
+            "Zeit",
+            "Geheimnis"
+          ],
+          "starter": "Sie hält manchmal über große Entfernungen."
+        }
+      ]
+    }
+  ]
+}

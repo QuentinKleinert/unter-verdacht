@@ -1,0 +1,14 @@
+.screen {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 1.5rem;
+
+  h1 {
+    font-size: 1.75rem;
+  }
+}

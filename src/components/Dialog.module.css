@@ -1,0 +1,129 @@
+.dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+  animation: rise 200ms var(--ease-out);
+
+  &::backdrop {
+    background: rgb(4 16 18 / 66%);
+    animation: fade 160ms ease-out;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--raised);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sheet);
+}
+
+.dialog[data-size='tall'] .panel {
+  height: 92vh;
+  height: 92dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 0.75rem 0.5rem 0.5rem 1.25rem;
+
+  h2 {
+    flex: 1;
+    font-size: 1.375rem;
+  }
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 1.25rem 1.25rem;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+@media (max-height: 460px) {
+  .dialog {
+    max-width: 680px;
+    max-height: 98vh;
+    max-height: 98dvh;
+  }
+
+  .dialog[data-size='tall'] .panel {
+    height: 98vh;
+    height: 98dvh;
+  }
+
+  .header {
+    padding-block: 0.25rem 0;
+  }
+
+  .footer {
+    grid-auto-columns: minmax(0, 1fr);
+    padding-block: 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+
+    &:not(:has(p)) {
+      grid-auto-flow: column;
+    }
+  }
+}
+
+@media (min-width: 640px) and (min-height: 560px) {
+  .dialog {
+    margin: auto;
+  }
+
+  .panel {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+  }
+
+  .dialog[data-size='tall'] .panel {
+    height: min(92dvh, 860px);
+  }
+
+  .dialog[data-size='small'] {
+    max-width: 440px;
+  }
+
+  .footer {
+    padding-bottom: 1.25rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: fade 120ms ease-out;
+  }
+}

@@ -1,0 +1,180 @@
+# Unter Verdacht!
+
+Ein Impostor-Spiel für den Familientisch. Alle spielen an **einem** Gerät, das verdeckt weitergereicht
+wird. Die Crew kennt das geheime Wort, die Impostoren nicht. Kein Konto, kein Server, keine Werbung.
+
+- 3 oder mehr Personen, bis zu knapp der Hälfte davon Impostoren
+- 600 Wörter in 30 Kategorien, jeweils mit zwei Tippwörtern und einer Starthilfe
+- Hinweisrunden, Timer oder freies Gespräch, fünf Tippstufen, Punkte oder nur Teamsieg
+- läuft auf Smartphone, Tablet und Laptop, hoch und quer, per Finger, Maus oder Tastatur
+
+## Schnellstart
+
+Voraussetzung ist Node.js 24 (siehe `.nvmrc`).
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+Danach <http://localhost:5173> öffnen. Zum Ausprobieren auf dem eigenen Handy im selben WLAN
+`npm run dev -- --host` verwenden und die angezeigte Netzwerkadresse aufrufen.
+
+## So läuft eine Runde
+
+1. **Lobby.** Namen in Sitzreihenfolge eintragen, Vorlage wählen oder Regeln einzeln einstellen.
+2. **Karten.** Jede Person bestätigt ihren Namen, zieht die Karte hoch und hält sie fest. Beim
+   Loslassen ist sie sofort wieder zu. Ohne Wischen geht es über „Mit Tippen aufdecken“.
+3. **Reden.** Reihum ein Wort pro Person, dann Diskussion.
+4. **Stimmzettel.** Alle wählen geheim ihre Verdächtigen. Die Crew tippt dazu eine Assoziation, die
+   Impostoren ihren Lösungsversuch. Beide Zettel sehen gleich aus.
+5. **Auflösung.** Erst die Stimmen, dann die Rollen, dann das Wort. Lösungsversuche lassen sich von
+   Hand anders werten, bevor das Ergebnis bestätigt wird.
+
+Die Crew gewinnt, wenn alle Impostoren eindeutig enttarnt sind **und** keiner das Wort errät.
+
+| Rolle | Wofür | Punkte |
+|---|---|---|
+| Crew | alle Impostoren verdächtigt | +2 |
+| Crew | mindestens einen, aber nicht alle verdächtigt | +1 |
+| Crew | Crew gewinnt, zusätzlich für jedes Crewmitglied | +1 |
+| Impostor | unentdeckt geblieben | +2 |
+| Impostor | Wort erraten | +3 |
+
+## Geheimhaltung
+
+- Wort und Rolle stehen nur im Dokument, solange die Karte offen ist, auch für Screenreader.
+- Loslassen, zweiter Finger, Fensterwechsel, Drehen, Escape oder 15 Sekunden Warten schließen die Karte.
+- Nach Tabwechsel, Neuladen oder Zurück-Taste erscheint immer die geschlossene Übergabe der Person,
+  die gerade dran ist. Die Zuteilung bleibt gleich.
+- Schaltflächen sind nach jedem Schritt kurz gesperrt, damit ein Doppeltap niemanden überspringt.
+
+## Daten
+
+Alles bleibt im Browser. Die App stellt nach dem Laden keine Anfragen mehr, die
+Content-Security-Policy verbietet sie sogar (`connect-src 'none'`).
+
+| Speicher | Inhalt | Lebensdauer |
+|---|---|---|
+| `sessionStorage` | laufende Partie | bis der Tab geschlossen wird |
+| `localStorage` | Geräteeinstellungen, Namen nur auf Wunsch | bis „Gespeicherte Daten löschen“ in der Lobby |
+
+Die laufende Partie enthält die Rollen im Klartext. Wer die Entwicklerwerkzeuge öffnet, kann schummeln.
+Für ein Spiel am selben Tisch ist das so gewollt.
+
+## Skripte
+
+| Befehl | Zweck |
+|---|---|
+| `npm run dev` | Entwicklungsserver |
+| `npm run check:words` | Wortschatz auf Struktur, Dubletten und Verräter in Tipps prüfen |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript für App, Tests und Werkzeuge |
+| `npm run test:run` | Regeln, Speicher und Bildschirme mit Vitest |
+| `npm run build` | Wortprüfung, Typprüfung und Produktionsbuild nach `dist` |
+| `npm run preview` | gebauten Stand mit denselben Sicherheits-Headern wie auf Vercel ansehen |
+| `npm run test:e2e` | baut und spielt ganze Partien in Chromium und WebKit |
+
+Vor dem ersten `test:e2e` einmalig die Testbrowser laden:
+
+```bash
+npx playwright install chromium webkit
+```
+
+## Wörter pflegen
+
+Der Wortschatz liegt in `src/data/Impostor-Wortschatz.json`. Ein Eintrag sieht so aus:
+
+```json
+{
+  "id": "wohnen-01",
+  "word": "Sofa",
+  "aliases": ["Couch"],
+  "hints": ["Sonntag", "Besuch"],
+  "starter": "Hier rückt man manchmal zusammen."
+}
+```
+
+- `id` muss eindeutig sein und mit der ID der Kategorie beginnen. An ihr erkennt eine laufende Partie
+  gespielte Wörter, also nachträglich nicht ändern.
+- `hints` braucht mindestens zwei einzelne Wörter, `starter` einen vollständigen Satz mit höchstens
+  zwölf Wörtern. Keins davon darf die Lösung enthalten.
+- `aliases` gelten beim Lösungsversuch ebenfalls als richtig.
+- `defaultOn` an der Kategorie bestimmt, ob sie zum Familienmix gehört.
+
+Danach `npm run check:words`. Der Build bricht bei Fehlern ab, eine kaputte Wortliste geht also nicht online.
+
+## Auf Vercel veröffentlichen
+
+Das Repository ist vorbereitet (`vercel.json`), aber noch nirgends veröffentlicht.
+
+1. Auf <https://vercel.com/new> dieses Repository importieren.
+2. Einstellungen kontrollieren. Sie werden aus `vercel.json` übernommen:
+
+   | Feld | Wert |
+   |---|---|
+   | Framework Preset | Vite |
+   | Root Directory | Projektwurzel (leer lassen) |
+   | Install Command | `npm ci` |
+   | Build Command | `npm run build` |
+   | Output Directory | `dist` |
+   | Node.js Version | 24.x |
+   | Environment Variables | keine |
+   | Functions, Datenbank, Rewrites | keine |
+
+3. **Deploy** drücken. Ab dann veröffentlicht jeder Push auf `main` automatisch.
+4. Auf der echten Adresse eine ganze Runde mit dem Handy spielen, mittendrin neu laden und einmal den
+   Flugmodus einschalten.
+
+Bleibt die Seite weiß, zuerst Root Directory, Output Directory und die Browserkonsole prüfen.
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `src/game` | Spielregeln als reine Funktionen: Ziehung, Wertung, Wortvergleich, Uhr, Reducer |
+| `src/screens` | Bildschirme von der Lobby bis zum Finale |
+| `src/components` | Geheimkarte, Sitzkreis, Dialog, Schaltflächen |
+| `src/storage` | Speichern und geprüftes Laden |
+| `src/data` | Wortschatz und seine Prüfung |
+| `tests` | Vitest, feste Prüffälle in `tests/fixtures` |
+| `e2e` | ganze Partien und alle Ansichten im Browser |
+
+## Prüfstand
+
+Stand 26. Dezember 2026.
+
+**Automatisch geprüft**
+
+- 153 Vitest-Prüfungen, darunter die mitgelieferten Prüffälle und mindestens 1.000 reproduzierbare
+  Ziehungen über verschiedene Gruppengrößen.
+- 71 Browserprüfungen in Chromium und WebKit mit simulierter Berührung: Standardpartie mit zehn Wertungen
+  und Revanche, zwei Impostoren, Spiel ohne Tipps, Unterbrechung und Neuladen, Timer und freie Runde,
+  Abbruch, Spiel ohne Netz, gesperrter Speicher, beschädigte Spielstände. Der Test mit zwei Fingern läuft
+  nur in Chromium.
+- Alle Ansichten bei 320×568, 390×844, 844×390, 750×292, 768×1024, 1024×768 und 1366×1024, dazu mit
+  150 % Schriftgröße, langen Namen und 50 Personen. Kontraste und Rollen prüft axe.
+
+**Von Hand im iOS-Simulator (iPhone 18 Pro, Safari)**
+
+- Namen eintragen, Karten per Wischgeste, Stimmzettel mit Bildschirmtastatur, Hoch- und Querformat,
+  Verlassen und Wiederkehr.
+
+**Noch nicht auf echten Geräten geprüft**
+
+- iPhone, iPad und Android-Handy in der Hand, mit echten Fingern und einer echten Runde am Tisch
+- iPad mit angeschlossener Tastatur
+- VoiceOver und TalkBack von Anfang bis Ende
+
+## Bekannte Grenzen
+
+- **App-Umschalter auf dem iPhone.** Safari meldet der Seite nicht, dass der Umschalter offen ist. Eine per
+  Tippen geöffnete Karte oder ein offener Stimmzettel bleibt in der Vorschau sichtbar. Mit der Wischgeste
+  passiert das bei der Karte nicht, weil sie beim Loslassen zugeht.
+- **Bildschirmfotos** kann eine Webseite nicht verhindern.
+- **Kein Offline-Neustart.** Eine geladene Partie läuft ohne Netz weiter, die Seite neu öffnen geht nur online.
+- **Ein Gerät pro Partie.** Wer den Link auf einem anderen Handy öffnet, startet ein eigenes Spiel.
+- **Tab geschlossen, Partie weg.** Das ist Absicht, damit keine Rollen auf dem Gerät liegen bleiben.

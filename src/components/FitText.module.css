@@ -1,0 +1,9 @@
+.fit {
+  width: 100%;
+  min-width: 0;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-align: inherit;
+}

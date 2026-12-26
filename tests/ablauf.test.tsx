@@ -1,0 +1,279 @@
+import { act, fireEvent, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { categories, wordsIn } from '../src/data/catalog.ts'
+import { reducer } from '../src/game/reducer.ts'
+import type { GameState } from '../src/game/types.ts'
+import { STEP_LOCK_MS } from '../src/hooks.ts'
+import { SESSION_KEY } from '../src/storage/session.ts'
+import {
+  deal,
+  dealAllCards,
+  family,
+  lobby,
+  people,
+  playRound,
+  seededRng,
+  talkToVote,
+} from '../src/test/helpers.ts'
+import { renderApp } from '../src/test/render-app.tsx'
+
+const press = (name: string | RegExp) => screen.getByRole('button', { name })
+const tap = (name: string | RegExp) => fireEvent.click(press(name))
+const unlock = () => act(() => vi.advanceTimersByTime(STEP_LOCK_MS))
+const secretLabel = () => screen.queryByText(/^(Crewmate · Dein Wort|Impostor · Dein Tipp)$/)
+
+/** Laufende Runde, in der Cem Impostor ist und das Wort „Popcorn“ lautet. */
+function started(patch = {}): GameState {
+  const table = lobby(family, patch)
+  const fixed = deal(table, seededRng(1), {
+    wordId: 'film-01',
+    impostorIds: ['C'],
+    firstSpeakerId: 'C',
+    hintByImpostor: { C: 'Am Boden bleiben oft harte Reste.' },
+    hintIndex: null,
+  })
+  return reducer(table, { type: 'START', deal: fixed })
+}
+
+afterEach(() => vi.useRealTimers())
+
+describe('Geheime Karte', () => {
+  const openGate = () => {
+    vi.useFakeTimers()
+    renderApp(started())
+    unlock()
+    tap('Ich bin Anna')
+    unlock()
+    const lid = screen.getByTestId('lid')
+    Object.defineProperty(lid.parentElement!, 'clientHeight', { configurable: true, value: 400 })
+    return lid
+  }
+  const at = (clientY: number, pointerId = 1, isPrimary = true) => ({
+    clientY,
+    pointerId,
+    isPrimary,
+    button: 0,
+  })
+
+  it('zeigt das Wort erst ab der Schwelle von 24 % der Kartenhöhe', () => {
+    const lid = openGate()
+    fireEvent.pointerDown(lid, at(500))
+    fireEvent.pointerMove(lid, at(500 - 95))
+    expect(secretLabel()).toBeNull()
+    expect(document.body.innerHTML).not.toContain('Popcorn')
+    fireEvent.pointerMove(lid, at(500 - 96))
+    expect(secretLabel()).toBeInTheDocument()
+    expect(screen.getByText('Popcorn')).toBeInTheDocument()
+    fireEvent.pointerUp(lid, at(500 - 96))
+    expect(document.body.innerHTML).not.toContain('Popcorn')
+    expect(press('Verdeckt weitergeben')).toBeEnabled()
+  })
+
+  it('zählt einen kurzen Wisch nicht als gesehen', () => {
+    const lid = openGate()
+    fireEvent.pointerDown(lid, at(500))
+    fireEvent.pointerMove(lid, at(440))
+    fireEvent.pointerUp(lid, at(440))
+    expect(press('Verdeckt weitergeben')).toBeDisabled()
+  })
+
+  it('ignoriert weitere Finger', () => {
+    const lid = openGate()
+    fireEvent.pointerDown(lid, at(500))
+    fireEvent.pointerMove(lid, at(380, 2, false))
+    expect(secretLabel()).toBeNull()
+    fireEvent.pointerMove(lid, at(380))
+    fireEvent.pointerUp(lid, at(380, 2, false))
+    expect(secretLabel()).toBeInTheDocument()
+    fireEvent.pointerCancel(lid, at(380))
+    expect(secretLabel()).toBeNull()
+  })
+
+  it('schließt per Tippen geöffnete Karten nach 15 Sekunden ohne Berührung', () => {
+    openGate()
+    tap('Mit Tippen aufdecken')
+    expect(screen.getByText('Popcorn')).toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(14_000))
+    fireEvent.pointerDown(document.body)
+    act(() => vi.advanceTimersByTime(14_900))
+    expect(screen.getByText('Popcorn')).toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(200))
+    expect(document.body.innerHTML).not.toContain('Popcorn')
+  })
+
+  it('sperrt neue Knöpfe kurz, damit ein Doppeltap niemanden überspringt', () => {
+    openGate()
+    tap('Mit Tippen aufdecken')
+    tap('Verdecken')
+    tap('Verdeckt weitergeben')
+    expect(press('Ich bin Ben')).toBeDisabled()
+    tap('Ich bin Ben')
+    expect(press('Ich bin Ben')).toBeInTheDocument()
+    unlock()
+    expect(press('Ich bin Ben')).toBeEnabled()
+  })
+})
+
+describe('Stimmzettel', () => {
+  const atVote = (voters: number, patch = {}) => {
+    vi.useFakeTimers()
+    let state = talkToVote(dealAllCards(started(patch)))
+    const { roundId } = state.round!.deal
+    for (const voter of family.slice(0, voters)) {
+      state = reducer(state, { type: 'OPEN_GATE', roundId, playerId: voter.id })
+      const target = voter.id === 'C' ? 'B' : 'C'
+      state = reducer(state, {
+        type: 'SUBMIT_BALLOT',
+        roundId,
+        ballot: { voterId: voter.id, suspects: [target], text: `Beitrag ${voter.name}` },
+      })
+    }
+    renderApp(state)
+    unlock()
+    tap(`Ich bin ${family[voters]!.name}`)
+    unlock()
+  }
+  const answer = () => document.querySelector<HTMLInputElement>('input[name="notiz"]')!
+  const structure = () =>
+    [...document.querySelectorAll('main *')]
+      .filter((element) => element.closest('ul') === null)
+      .map((element) => `${element.tagName}.${element.className}`)
+      .join(' ')
+
+  it('sieht für Crew und Impostor bis auf zwei Textzeilen gleich aus', () => {
+    atVote(1)
+    expect(screen.getByText('Deine Zugabe')).toBeInTheDocument()
+    const crew = structure()
+    expect(answer()).toHaveAttribute('autocomplete', 'off')
+    expect(answer()).toHaveAttribute('autocorrect', 'off')
+    expect(answer()).toHaveAttribute('autocapitalize', 'off')
+    expect(answer()).toHaveAttribute('spellcheck', 'false')
+    expect(answer()).not.toHaveAttribute('placeholder')
+    document.body.innerHTML = ''
+    sessionStorage.clear()
+    atVote(2)
+    expect(screen.getByText('Deine Lösung')).toBeInTheDocument()
+    expect(structure()).toBe(crew)
+    // Frühere Beiträge und die Lösung tauchen nirgends auf.
+    expect(document.body.innerHTML).not.toMatch(/Beitrag|Popcorn|harte Reste/)
+  })
+
+  it('bietet nur andere Personen an und verrät nicht, ob die Lösung stimmt', () => {
+    atVote(2)
+    expect(screen.queryByRole('button', { name: 'Cem' })).toBeNull()
+    tap('Anna')
+    const before = structure()
+    fireEvent.change(answer(), { target: { value: 'Popcorn' } })
+    expect(structure()).toBe(before)
+    fireEvent.submit(answer().form!)
+    unlock()
+    // Enter führt höchstens zur Prüfung, nie zur Abgabe.
+    expect(screen.getByRole('heading', { name: 'Stimmt das so?' })).toBeInTheDocument()
+    expect(screen.queryByText(/Zählt|richtig/)).toBeNull()
+    tap('Verbindlich abgeben')
+    expect(document.body.innerHTML).not.toContain('Popcorn')
+    expect(press('Ich bin Dana')).toBeInTheDocument()
+  })
+
+  it('verlangt Verdacht und Antwort, ein Pass ersetzt nur die Antwort', () => {
+    atVote(0)
+    tap('Ich passe')
+    expect(answer()).toBeDisabled()
+    tap('Prüfen')
+    expect(screen.getByText('Wähle noch 1 Person')).toBeInTheDocument()
+    tap('Ben')
+    tap('Ich passe')
+    fireEvent.change(answer(), { target: { value: ' … ' } })
+    fireEvent.change(answer(), { target: { value: '   ' } })
+    tap('Prüfen')
+    expect(screen.getByText(/Schreib etwas oder tippe auf/)).toBeInTheDocument()
+    fireEvent.change(answer(), { target: { value: 'x'.repeat(61) } })
+    expect(screen.getByText('Höchstens 60 Zeichen')).toBeInTheDocument()
+    tap('Ich passe')
+    tap('Prüfen')
+    unlock()
+    expect(screen.getByRole('heading', { name: 'Stimmt das so?' })).toBeInTheDocument()
+  })
+})
+
+describe('Regeln', () => {
+  it('schließt das Beispielwort erst aus, wenn jemand das Beispiel geöffnet hat', async () => {
+    const { user } = renderApp(lobby(family))
+    await user.click(press('So geht’s'))
+    const stored = () => JSON.parse(sessionStorage.getItem(SESSION_KEY)!) as Record<string, unknown>
+    expect(JSON.stringify(stored())).toContain('"exampleSeen":false')
+    const details = screen.getByText('Eine Runde zum Vorlesen').closest('details')!
+    details.open = true
+    fireEvent(details, new Event('toggle'))
+    expect(JSON.stringify(stored())).toContain('"exampleSeen":true')
+  })
+
+  it('zeigt während einer Runde keine Beispiele', () => {
+    vi.useFakeTimers()
+    renderApp(started())
+    unlock()
+    tap('Menü')
+    tap('Regeln')
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).queryByText('Eine Runde zum Vorlesen')).toBeNull()
+    expect(dialog).not.toHaveTextContent('Popcorn')
+  })
+})
+
+describe('Erschöpfter Wortvorrat', () => {
+  const [category] = categories
+  const exhausted = (): GameState => ({
+    ...playRound(started({ categoryIds: [category!.id] })),
+    usedWordIds: ['film-01', ...wordsIn([category!.id]).map((word) => word.id)],
+  })
+
+  it('mischt nur nach Bestätigung und nur die gewählten Kategorien neu', () => {
+    vi.useFakeTimers()
+    renderApp(exhausted())
+    unlock()
+    tap('Nächste Runde')
+    expect(
+      screen.getByRole('dialog', { name: 'Ihr habt alle Wörter dieser Auswahl gespielt' }),
+    ).toBeInTheDocument()
+    tap('Auswahl neu mischen')
+    tap('Neu mischen und starten')
+    expect(press('Ich bin Anna')).toBeInTheDocument()
+    const { usedWordIds } = (
+      JSON.parse(sessionStorage.getItem(SESSION_KEY)!) as { state?: GameState } & GameState
+    ).state ?? (JSON.parse(sessionStorage.getItem(SESSION_KEY)!) as GameState)
+    expect(usedWordIds).toHaveLength(2)
+    expect(usedWordIds).toContain('film-01')
+  })
+
+  it('erlaubt stattdessen weitere Kategorien', () => {
+    vi.useFakeTimers()
+    renderApp(exhausted())
+    unlock()
+    tap('Nächste Runde')
+    tap('Kategorien erweitern')
+    tap('Familienmix')
+    tap('460 Begriffe übernehmen')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    tap('Nächste Runde')
+    expect(press('Ich bin Anna')).toBeInTheDocument()
+  })
+})
+
+describe('Große Gruppen', () => {
+  it.each([3, 5, 8, 20, 50])('verteilt an %i Personen in Sitzreihenfolge', (count) => {
+    vi.useFakeTimers()
+    const table = lobby(people(count))
+    renderApp(reducer(table, { type: 'START', deal: deal(table, seededRng(count)) }))
+    for (let i = 1; i <= count; i += 1) {
+      unlock()
+      tap(`Ich bin Person ${i}`)
+      unlock()
+      tap('Mit Tippen aufdecken')
+      expect(secretLabel()).toBeInTheDocument()
+      tap('Verdecken')
+      expect(secretLabel()).toBeNull()
+      tap('Verdeckt weitergeben')
+    }
+    expect(screen.getByRole('heading', { name: /Alle bereit/ })).toBeInTheDocument()
+  })
+})
