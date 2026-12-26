@@ -3,6 +3,8 @@
 Ein Impostor-Spiel für den Familientisch. Alle spielen an **einem** Gerät, das verdeckt weitergereicht
 wird. Die Crew kennt das geheime Wort, die Impostoren nicht. Kein Konto, kein Server, keine Werbung.
 
+**Jetzt spielen: <https://unter-verdacht.vercel.app>**
+
 - 3 oder mehr Personen, bis zu knapp der Hälfte davon Impostoren
 - 600 Wörter in 30 Kategorien, jeweils mit zwei Tippwörtern und einer Starthilfe
 - Hinweisrunden, Timer oder freies Gespräch, fünf Tippstufen, Punkte oder nur Teamsieg
@@ -107,27 +109,34 @@ Der Wortschatz liegt in `src/data/Impostor-Wortschatz.json`. Ein Eintrag sieht s
 
 Danach `npm run check:words`. Der Build bricht bei Fehlern ab, eine kaputte Wortliste geht also nicht online.
 
-## Auf Vercel veröffentlichen
+## Veröffentlichung auf Vercel
 
-Das Repository ist vorbereitet (`vercel.json`), aber noch nirgends veröffentlicht.
+Die Seite läuft unter <https://unter-verdacht.vercel.app>. Das Vercel-Projekt ist mit diesem Repository
+verbunden: **Jeder Push auf `main` geht automatisch online**, andere Zweige bekommen eine Vorschau.
+Schlägt der Build fehl, bleibt der bisherige Stand online.
 
-1. Auf <https://vercel.com/new> dieses Repository importieren.
-2. Einstellungen kontrollieren. Sie werden aus `vercel.json` übernommen:
+Vor jedem Push auf `main`:
 
-   | Feld | Wert |
-   |---|---|
-   | Framework Preset | Vite |
-   | Root Directory | Projektwurzel (leer lassen) |
-   | Install Command | `npm ci` |
-   | Build Command | `npm run build` |
-   | Output Directory | `dist` |
-   | Node.js Version | 24.x |
-   | Environment Variables | keine |
-   | Functions, Datenbank, Rewrites | keine |
+```bash
+npm run lint && npm run test:run && npm run test:e2e
+```
 
-3. **Deploy** drücken. Ab dann veröffentlicht jeder Push auf `main` automatisch.
-4. Auf der echten Adresse eine ganze Runde mit dem Handy spielen, mittendrin neu laden und einmal den
-   Flugmodus einschalten.
+Für ein eigenes Vercel-Projekt das Repository auf <https://vercel.com/new> importieren. Die Einstellungen
+kommen aus `vercel.json` und `package.json`:
+
+| Feld | Wert |
+|---|---|
+| Framework Preset | Vite |
+| Root Directory | Projektwurzel (leer lassen) |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Node.js Version | 24.x |
+| Environment Variables | keine |
+| Functions, Datenbank, Rewrites | keine |
+
+Nach größeren Änderungen auf der echten Adresse eine ganze Runde mit dem Handy spielen, mittendrin neu
+laden und einmal den Flugmodus einschalten.
 
 Bleibt die Seite weiß, zuerst Root Directory, Output Directory und die Browserkonsole prüfen.
 
@@ -157,6 +166,8 @@ Stand 26. Dezember 2026.
   nur in Chromium.
 - Alle Ansichten bei 320×568, 390×844, 844×390, 750×292, 768×1024, 1024×768 und 1366×1024, dazu mit
   150 % Schriftgröße, langen Namen und 50 Personen. Kontraste und Rollen prüft axe.
+- Die ganzen Partien zusätzlich gegen <https://unter-verdacht.vercel.app>, ebenfalls in beiden Browsern,
+  einschließlich einer Runde ohne Netz.
 
 **Von Hand im iOS-Simulator (iPhone 18 Pro, Safari)**
 

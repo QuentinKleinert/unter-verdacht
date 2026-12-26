@@ -486,7 +486,7 @@ test('Abbruch: Runde ersetzen, vorzeitig beenden, Daten löschen', async ({ page
   ).toEqual(['fremder-schluessel'])
 })
 
-test('Nach dem Laden läuft eine ganze Runde ohne Netz und ohne Anfragen', async ({ page, context }) => {
+test('Nach dem Laden läuft eine ganze Runde ohne Netz und ohne Anfragen', async ({ page, context, baseURL }) => {
   await calm(page)
   await openLobby(page, ['Anna', 'Ben', 'Cem'])
   await page.waitForLoadState('networkidle')
@@ -506,7 +506,7 @@ test('Nach dem Laden läuft eine ganze Runde ohne Netz und ohne Anfragen', async
   await button(page, 'Zwischenstand').click()
   await expect(heading(page, 'Zwischenstand')).toBeVisible()
   expect(requests).toEqual([])
-  expect(page.url()).toMatch(/:\d+\/$/)
+  expect(page.url()).toBe(`${baseURL}/`)
   await context.setOffline(false)
 })
 
