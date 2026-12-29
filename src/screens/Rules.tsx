@@ -8,20 +8,33 @@ import { listenRule } from '../game/setup.ts'
 import type { TalkMode } from '../game/types.ts'
 import styles from './Rules.module.css'
 
+const votingRules: [string, string][] = [
+  [
+    'Stimmt geheim ab.',
+    'Alle wählen Verdächtige und tippen ein Wort: die Impostoren ihre Lösung, die Crew ein Tarnwort. So merkt niemand, wer gerade rät.',
+  ],
+  [
+    'Deckt auf.',
+    'Die Crew gewinnt, wenn alle Impostoren enttarnt sind und keiner das Wort errät. Sonst gewinnen die Impostoren.',
+  ],
+]
+
+/** „Nur Karten“: Die App stimmt nicht ab und zählt nichts. */
+const tableRules: [string, string][] = [
+  ['Entscheidet am Tisch.', 'Zeigt zum Beispiel alle gleichzeitig auf die Person, die ihr verdächtigt.'],
+  [
+    'Weiter geht’s.',
+    'Startet gleich die nächste Runde oder lasst euch erst den Impostor und dann das Wort zeigen.',
+  ],
+]
+
 export function RulesContent({ talk, inRound }: { talk: TalkMode; inRound: boolean }) {
   const { dispatch } = useGame()
   const rules: [string, string][] = [
     ['Schau geheim nach.', 'Die Crew sieht das Wort. Als Impostor musst du es herausfinden.'],
     ['Sag ein Wort.', 'Reihum nennt jeder eine passende Assoziation. Verrate die Lösung nicht.'],
     ['Hör genau hin.', listenRule(talk)],
-    [
-      'Stimmt geheim ab.',
-      'Alle wählen Verdächtige und tippen ein Wort: die Impostoren ihre Lösung, die Crew ein Tarnwort. So merkt niemand, wer gerade rät.',
-    ],
-    [
-      'Deckt auf.',
-      'Die Crew gewinnt, wenn alle Impostoren enttarnt sind und keiner das Wort errät. Sonst gewinnen die Impostoren.',
-    ],
+    ...(talk.kind === 'cards' ? tableRules : votingRules),
   ]
   return (
     <div className={styles.rules}>
@@ -51,57 +64,63 @@ export function RulesContent({ talk, inRound }: { talk: TalkMode; inRound: boole
             Nicht erlaubt sind Sätze, Pantomime, Buchstabieren, Anfangsbuchstaben, Übersetzungen, Reime
             und Teile der Lösung. Wer sich verspricht, korrigiert sich sofort.
           </p>
-          <p>Ist die Lösung doch gefallen, ersetzt ihr die Runde über das Menü.</p>
-        </div>
-      </details>
-
-      <details className={styles.details}>
-        <summary>
-          Wie zählen die Punkte? <ChevronDown size={20} aria-hidden="true" />
-        </summary>
-        <table className={styles.points}>
-          <thead>
-            <tr>
-              <th scope="col">Rolle</th>
-              <th scope="col">Dafür gibt es Punkte</th>
-              <th scope="col">Punkte</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Crew</td>
-              <td>Du verdächtigst alle Impostoren</td>
-              <td>+{POINTS.crewAllSuspectsRight}</td>
-            </tr>
-            <tr>
-              <td>Crew</td>
-              <td>Du verdächtigst mindestens einen, aber nicht alle</td>
-              <td>+{POINTS.crewSomeSuspectsRight}</td>
-            </tr>
-            <tr>
-              <td>Crew</td>
-              <td>Die Crew gewinnt, für jedes Crewmitglied zusätzlich</td>
-              <td>+{POINTS.crewTeamWin}</td>
-            </tr>
-            <tr>
-              <td>Impostor</td>
-              <td>Du bleibst unentdeckt</td>
-              <td>+{POINTS.impostorUndetected}</td>
-            </tr>
-            <tr>
-              <td>Impostor</td>
-              <td>Du errätst das Wort</td>
-              <td>+{POINTS.impostorSolvedWord}</td>
-            </tr>
-          </tbody>
-        </table>
-        <div className={styles.text}>
           <p>
-            Enttarnt ist nur, wer eindeutig die meisten Stimmen hat. Ein Gleichstand um den letzten Platz
-            rettet alle, die dort gleichauf liegen.
+            {talk.kind === 'cards'
+              ? 'Ist die Lösung doch gefallen, startet ihr einfach die nächste Runde.'
+              : 'Ist die Lösung doch gefallen, ersetzt ihr die Runde über das Menü.'}
           </p>
         </div>
       </details>
+
+      {talk.kind !== 'cards' && (
+        <details className={styles.details}>
+          <summary>
+            Wie zählen die Punkte? <ChevronDown size={20} aria-hidden="true" />
+          </summary>
+          <table className={styles.points}>
+            <thead>
+              <tr>
+                <th scope="col">Rolle</th>
+                <th scope="col">Dafür gibt es Punkte</th>
+                <th scope="col">Punkte</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Crew</td>
+                <td>Du verdächtigst alle Impostoren</td>
+                <td>+{POINTS.crewAllSuspectsRight}</td>
+              </tr>
+              <tr>
+                <td>Crew</td>
+                <td>Du verdächtigst mindestens einen, aber nicht alle</td>
+                <td>+{POINTS.crewSomeSuspectsRight}</td>
+              </tr>
+              <tr>
+                <td>Crew</td>
+                <td>Die Crew gewinnt, für jedes Crewmitglied zusätzlich</td>
+                <td>+{POINTS.crewTeamWin}</td>
+              </tr>
+              <tr>
+                <td>Impostor</td>
+                <td>Du bleibst unentdeckt</td>
+                <td>+{POINTS.impostorUndetected}</td>
+              </tr>
+              <tr>
+                <td>Impostor</td>
+                <td>Du errätst das Wort</td>
+                <td>+{POINTS.impostorSolvedWord}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div className={styles.text}>
+            <p>
+              Enttarnt ist nur, wer eindeutig die meisten Stimmen hat. Ein Gleichstand um den letzten Platz
+              rettet alle, die dort gleichauf liegen.
+            </p>
+          </div>
+        </details>
+      )}
 
       {!inRound && (
         <details
@@ -113,14 +132,14 @@ export function RulesContent({ talk, inRound }: { talk: TalkMode; inRound: boole
           <summary>
             Eine Runde zum Vorlesen <ChevronDown size={20} aria-hidden="true" />
           </summary>
-          <Example />
+          <Example talk={talk} />
         </details>
       )}
     </div>
   )
 }
 
-function Example() {
+function Example({ talk }: { talk: TalkMode }) {
   const laps = [
     {
       label: 'Hinweisrunde 1, ab Cem',
@@ -151,9 +170,9 @@ function Example() {
         </div>
       ))}
       <p>
-        Die Gruppe diskutiert kurz. Anna, Ben und Emil verdächtigen Cem. Cem und Dana wählen Ben. Cem
-        tippt heimlich „Chips“. Die Crew gewinnt. Hätte Cem „Popcorn“ getippt, hätte er die Runde trotz
-        Enttarnung gerettet.
+        {talk.kind === 'cards'
+          ? 'Die Gruppe diskutiert kurz und zeigt gemeinsam auf Cem. Zu Recht. Cem darf das Wort noch raten und sagt „Chips“. Knapp daneben, die Crew gewinnt.'
+          : 'Die Gruppe diskutiert kurz. Anna, Ben und Emil verdächtigen Cem. Cem und Dana wählen Ben. Cem tippt heimlich „Chips“. Die Crew gewinnt. Hätte Cem „Popcorn“ getippt, hätte er die Runde trotz Enttarnung gerettet.'}
       </p>
     </div>
   )

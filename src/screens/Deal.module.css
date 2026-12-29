@@ -40,16 +40,40 @@ button.main {
 .secret {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.9rem;
   min-height: 100%;
-  padding: 1.5rem 1.25rem 1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
   text-align: center;
 }
 
+/* Dunkles Band mit heller Schrift: der stärkste Kontrast, den die Karte hergibt. */
 .role {
-  font-size: 1.0625rem;
+  flex: none;
+  padding: 0.3rem 0.5rem 0.4rem;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(2rem, 13cqw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
   font-weight: 800;
-  color: var(--ink-soft);
+}
+
+.category {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-line);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .extra {
@@ -57,42 +81,49 @@ button.main {
   font-weight: 700;
 }
 
-.category {
-  align-self: center;
-  margin-bottom: 0.4rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--ink-line);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-/* Auf kleinen Karten rückt das Wort nach oben, damit der Finger es nie verdeckt. */
+/* Auf kleinen Karten rückt alles zusammen, damit der Finger das Wort nie verdeckt. */
 @container karte (max-height: 330px) {
   .secret {
-    --fit-max: 34;
+    --fit-max: 30;
     gap: 0.15rem;
-    padding: 0.4rem 1rem 1rem;
+    padding: 0.2rem 0.75rem 0.75rem;
 
     &[data-sentence] {
-      --fit-max: 22;
+      --fit-max: 20;
     }
   }
 
-  .role,
-  .category {
+  .role {
+    padding: 0 0.5rem 0.15rem;
+    font-size: 1.9rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.4rem;
+    font-size: 1rem;
     line-height: 1.2;
   }
 
   .category {
-    margin: 0;
     padding: 0;
     border: 0;
+
+    &::before {
+      content: '· ';
+    }
   }
 }
 
 @container karte (max-height: 330px) and (max-width: 340px) {
-  .category span {
+  .category span,
+  .meta:has(.category) > p:first-child {
     display: none;
+  }
+
+  .category::before {
+    content: none;
   }
 }

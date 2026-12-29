@@ -7,7 +7,7 @@ import { cx } from '../cx.ts'
 import { Button } from '../components/ui.tsx'
 import { getWord } from '../data/catalog.ts'
 import { useGame } from '../game-context.ts'
-import { isGameOver } from '../game/reducer.ts'
+import { isCardsOnly, isGameOver } from '../game/reducer.ts'
 import {
   explainDelta,
   explainWinner,
@@ -245,6 +245,7 @@ export function BetweenRounds() {
 export function RoundVoided() {
   const { state, dispatch, startRound } = useGame()
   const played = state.results.length
+  const cardsOnly = isCardsOnly(state.settings)
   return (
     <Screen
       topbar={
@@ -254,14 +255,14 @@ export function RoundVoided() {
       }
       before={`Spielrunde ${played + 1}`}
       heading="Diese Runde zählt nicht"
-      after="Alle Punkte bleiben unverändert. Das alte Wort kommt nicht noch einmal. Rollen und Startperson werden neu gezogen."
+      after={`${cardsOnly ? '' : 'Alle Punkte bleiben unverändert. '}Das alte Wort kommt nicht noch einmal. Rollen und Startperson werden neu gezogen.`}
       actions={
         <>
           <Button variant="primary" wide onClick={() => startRound('NEXT_ROUND')}>
             Ersatzrunde starten
           </Button>
           <Button wide onClick={() => dispatch({ type: 'END_GAME', reason: 'ended' })}>
-            {played === 0 ? 'Zur Lobby' : 'Partie beenden'}
+            {played === 0 || cardsOnly ? 'Zur Lobby' : 'Partie beenden'}
           </Button>
         </>
       }

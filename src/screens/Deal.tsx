@@ -13,7 +13,10 @@ import styles from './Deal.module.css'
 
 const IDLE_CLOSE_MS = 15_000
 
-/** Inhalt der geöffneten Karte. Beide Rollen nutzen dieselbe Fläche, Farbe und Anordnung. */
+/**
+ * Inhalt der geöffneten Karte. Die Rolle steht groß darüber. Beide Rollen nutzen dieselbe Fläche,
+ * Farbe und Anordnung, damit ein Blick aus der Ferne nichts verrät.
+ */
 export function SecretContent({ round, playerId }: { round: ActiveRound; playerId: string }) {
   const { deal } = round
   const isImpostor = deal.impostorIds.includes(playerId)
@@ -22,15 +25,16 @@ export function SecretContent({ round, playerId }: { round: ActiveRound; playerI
   const sentence = main.includes(' ') && main.length > 24
   return (
     <div className={styles.secret} data-sentence={sentence || undefined}>
-      <p className={styles.role}>
-        {isImpostor ? 'Impostor · Dein Tipp' : 'Crewmate · Dein Wort'}
-      </p>
-      {deal.settings.revealCategory && (
-        <p className={styles.category}>
-          <span>Kategorie: </span>
-          {getCategoryOf(deal.wordId).label}
-        </p>
-      )}
+      <p className={styles.role}>{isImpostor ? 'Impostor' : 'Crewmate'}</p>
+      <div className={styles.meta}>
+        <p>{isImpostor ? 'Dein Tipp' : 'Dein Wort'}</p>
+        {deal.settings.revealCategory && (
+          <p className={styles.category}>
+            <span>Kategorie: </span>
+            {getCategoryOf(deal.wordId).label}
+          </p>
+        )}
+      </div>
       <FitText max={sentence ? 34 : 64} min={sentence ? 24 : 32} lines={sentence ? 5 : 2}>
         {main}
       </FitText>

@@ -40,6 +40,11 @@ const talkChoices: Choice<TalkMode['kind']>[] = [
   { value: 'laps', label: 'Hinweisrunden', detail: 'Jede Person sagt pro Umlauf genau ein Wort.' },
   { value: 'timer', label: 'Mit Timer', detail: 'So viele Umläufe, wie in die Zeit passen.' },
   { value: 'free', label: 'Frei', detail: 'Ihr entscheidet selbst, wann Schluss ist.' },
+  {
+    value: 'cards',
+    label: 'Nur Karten',
+    detail: 'Die App verteilt nur die Rollen. Keine Abstimmung, keine Punkte, kein Timer.',
+  },
 ]
 
 const digits = (value: string) => value.replace(/\D/gu, '').slice(0, 2)
@@ -47,9 +52,14 @@ const digits = (value: string) => value.replace(/\D/gu, '').slice(0, 2)
 export function TalkSheet({
   value,
   memory,
+  between = false,
   onClose,
   onApply,
-}: SheetProps<TalkMode> & { memory: { count: number; seconds: number } }) {
+}: SheetProps<TalkMode> & {
+  memory: { count: number; seconds: number }
+  /** Zwischen zwei Runden bleibt es bei Spielarten mit Wertung. */
+  between?: boolean
+}) {
   const [kind, setKind] = useState(value.kind)
   const [count, setCount] = useState(value.kind === 'laps' ? value.count : memory.count)
   const initial = value.kind === 'timer' ? value.seconds : memory.seconds
@@ -81,7 +91,7 @@ export function TalkSheet({
     >
       <ChoiceList
         legend="Spielart"
-        choices={talkChoices}
+        choices={between ? talkChoices.filter((choice) => choice.value !== 'cards') : talkChoices}
         value={kind}
         onChange={setKind}
         renderExtra={(selected) => {

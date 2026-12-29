@@ -1,5 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { countWords, familyCategoryIds } from '../src/data/catalog.ts'
 import { DEVICE_KEY } from '../src/storage/device.ts'
 import { family, lobby, people } from '../src/test/helpers.ts'
 import { renderApp } from '../src/test/render-app.tsx'
@@ -125,16 +126,34 @@ describe('Einstellungen', () => {
     expect(screen.getByText('Eigene Regeln')).toBeInTheDocument()
   })
 
+  it('blendet bei „Einfach zocken“ alles aus, was nur mit Wertung Sinn hat', async () => {
+    const { user } = renderApp(lobby(family))
+    await user.click(press(/^Einfach zocken/))
+    expect(press(/^Einfach zocken/)).toHaveAttribute('aria-pressed', 'true')
+    expect(press(/^Spielart/)).toHaveTextContent('Nur Karten')
+    expect(press(/^Tipps/)).toHaveTextContent('Ein Wort')
+    expect(screen.queryByRole('button', { name: /^Länge/ })).toBeNull()
+    for (const name of [/Punkte und Rangliste/, /Einzelstimmen/, /^Ton/]) {
+      expect(screen.queryByRole('switch', { name })).toBeNull()
+    }
+    expect(screen.getByText('5 Personen · 1 Impostor · Nur Karten')).toBeInTheDocument()
+    // Eine andere Spielart bringt alles zurück, die Länge ist unverändert.
+    await user.click(press(/^Spielart/))
+    await user.click(screen.getByLabelText(/Hinweisrunden/))
+    await user.click(press('Übernehmen'))
+    expect(press(/^Länge/)).toHaveTextContent('10 Spielrunden')
+  })
+
   it('lässt eine leere Kategorienauswahl nicht zu und verwirft beim Schließen', async () => {
     const { user } = renderApp(lobby(family))
     await user.click(press(/^Kategorien/))
     await user.click(press('Keine'))
     expect(press('Wähle mindestens eine Kategorie')).toBeDisabled()
     await user.click(screen.getByLabelText(/Weltraum/))
-    expect(press('20 Begriffe übernehmen')).toBeEnabled()
+    expect(press(`${countWords(['all'])} Begriffe übernehmen`)).toBeEnabled()
     expect(screen.getByText(/kennt ihr das Thema ohnehin/)).toBeInTheDocument()
     await user.click(press('Schließen'))
-    expect(press(/^Kategorien/)).toHaveTextContent('460 Begriffe')
+    expect(press(/^Kategorien/)).toHaveTextContent(`${countWords(familyCategoryIds)} Begriffe`)
   })
 
   it('zeigt bei den Kategorien keine Beispielwörter', async () => {

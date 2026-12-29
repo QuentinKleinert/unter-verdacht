@@ -114,6 +114,21 @@ export function toResult(deal: Deal, evaluation: Evaluation): RoundResult {
   }
 }
 
+/** Eintrag für „Nur Karten“. Er hält fest, wer dran war, wertet aber nichts. */
+export function toUnscoredResult(deal: Deal, playerIds: readonly PlayerId[]): RoundResult {
+  return {
+    roundId: deal.roundId,
+    wordId: deal.wordId,
+    winner: null,
+    firstSpeakerId: deal.firstSpeakerId,
+    impostorIds: [...deal.impostorIds],
+    caughtIds: [],
+    acceptedIds: [],
+    hits: {},
+    delta: Object.fromEntries(playerIds.map((id) => [id, 0])),
+  }
+}
+
 export type Standing = { player: Player; total: number; rank: number; lastDelta: number }
 
 /** Rangliste mit geteilten Plätzen (1, 1, 3). Bei Gleichstand gilt die Sitzreihenfolge. */
@@ -130,8 +145,8 @@ export function standings(players: readonly Player[], results: readonly RoundRes
 }
 
 export function teamScore(results: readonly RoundResult[]): { crew: number; impostors: number } {
-  const crew = results.filter((result) => result.winner === 'crew').length
-  return { crew, impostors: results.length - crew }
+  const wins = (team: RoundResult['winner']) => results.filter(({ winner }) => winner === team).length
+  return { crew: wins('crew'), impostors: wins('impostors') }
 }
 
 export type DeltaReason = { points: number; label: string }

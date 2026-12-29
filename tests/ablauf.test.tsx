@@ -1,6 +1,6 @@
 import { act, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { categories, wordsIn } from '../src/data/catalog.ts'
+import { categories, countWords, familyCategoryIds, wordsIn } from '../src/data/catalog.ts'
 import { reducer } from '../src/game/reducer.ts'
 import type { GameState } from '../src/game/types.ts'
 import { STEP_LOCK_MS } from '../src/hooks.ts'
@@ -28,7 +28,7 @@ const revealByTap = (name: string) => {
   tap(`Ja, ich bin ${name}`)
   unlock()
 }
-const secretLabel = () => screen.queryByText(/^(Crewmate · Dein Wort|Impostor · Dein Tipp)$/)
+const secretLabel = () => screen.queryByText(/^(Crewmate|Impostor)$/)
 
 /** Laufende Runde, in der Cem Impostor ist und das Wort „Popcorn“ lautet. */
 function started(patch = {}): GameState {
@@ -304,10 +304,82 @@ describe('Erschöpfter Wortvorrat', () => {
     tap('Nächste Runde')
     tap('Kategorien erweitern')
     tap('Familienmix')
-    tap('460 Begriffe übernehmen')
+    tap(`${countWords(familyCategoryIds)} Begriffe übernehmen`)
     expect(screen.queryByRole('dialog')).toBeNull()
     tap('Nächste Runde')
     expect(passTo('Anna')).toBeInTheDocument()
+  })
+})
+
+describe('Einfach zocken', () => {
+  const atTable = () => {
+    vi.useFakeTimers()
+    renderApp(dealAllCards(started({ talk: { kind: 'cards' }, hints: 'word' })))
+    act(() => vi.advanceTimersByTime(1200))
+  }
+
+  it('führt nach den Karten direkt an den Tisch, ganz ohne Abstimmung', () => {
+    atTable()
+    expect(screen.getByRole('heading', { name: 'Jetzt seid ihr dran' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /abstimmen|Diskussion|Los geht/ })).toBeNull()
+    expect(document.body.innerHTML).not.toMatch(/Popcorn|Punkte/)
+    tap('Nächste Runde')
+    expect(passTo('Anna')).toBeInTheDocument()
+    expect(screen.getByText('Spielrunde 2 ·')).toBeInTheDocument()
+  })
+
+  it('zeigt auf Wunsch erst den Impostor, dann das Wort', () => {
+    atTable()
+    tap('Impostor zeigen')
+    expect(screen.getByRole('heading', { name: 'Der Impostor war' })).toBeInTheDocument()
+    expect(screen.getByText('Cem')).toBeInTheDocument()
+    expect(document.body.innerHTML).not.toContain('Popcorn')
+    unlock()
+    tap('Wort zeigen')
+    expect(screen.getByText('Popcorn')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Wort zeigen' })).toBeNull()
+  })
+
+  it('sperrt „Nächste Runde“ länger, damit ein Doppeltap keine Runde kostet', () => {
+    vi.useFakeTimers()
+    renderApp(dealAllCards(started({ talk: { kind: 'cards' } })))
+    unlock()
+    tap('Nächste Runde')
+    expect(screen.getByRole('heading', { name: 'Jetzt seid ihr dran' })).toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(1200))
+    expect(press('Nächste Runde')).toBeEnabled()
+  })
+
+  it('bietet im Menü nur an, was hier passt', () => {
+    atTable()
+    tap('Menü')
+    expect(screen.queryByRole('button', { name: /ersetzen|austeilen/ })).toBeNull()
+    tap(/^Zur Lobby/)
+    tap('Zur Lobby')
+    expect(press('Spiel starten')).toBeInTheDocument()
+    expect(screen.getByText('5 Personen · 1 Impostor · Nur Karten')).toBeInTheDocument()
+  })
+
+  it('teilt nach einer mitgelesenen Karte ohne Umweg neu aus', () => {
+    vi.useFakeTimers()
+    renderApp(started({ talk: { kind: 'cards' } }))
+    unlock()
+    const wordBefore = JSON.stringify(sessionStorage)
+    tap('Menü')
+    tap(/Neu austeilen$/)
+    tap('Neu austeilen')
+    expect(passTo('Anna')).toBeInTheDocument()
+    expect(screen.getByText('Spielrunde 1 ·')).toBeInTheDocument()
+    expect(JSON.stringify(sessionStorage)).not.toBe(wordBefore)
+  })
+
+  it('erklärt in den Regeln weder Abstimmung noch Punkte', () => {
+    atTable()
+    tap('Menü')
+    tap('Regeln')
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveTextContent('Entscheidet am Tisch.')
+    expect(dialog).not.toHaveTextContent(/Punkte|Tarnwort|Stimmt geheim ab/)
   })
 })
 

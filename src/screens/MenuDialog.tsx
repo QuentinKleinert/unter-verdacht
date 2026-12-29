@@ -1,10 +1,11 @@
-import { BookOpen, EyeOff, Flag, Megaphone } from 'lucide-react'
-import { useState } from 'react'
+import { BookOpen, EyeOff, Flag, Megaphone, Shuffle, Users } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import { ConfirmDialog, Dialog } from '../components/Dialog.tsx'
 import { useGame } from '../game-context.ts'
+import { isCardsOnly } from '../game/reducer.ts'
 import styles from './MenuDialog.module.css'
 
-type Question = 'spoken' | 'peeked' | 'end'
+type Question = 'spoken' | 'peeked' | 'end' | 'redeal' | 'lobby'
 
 const questions: Record<Question, { title: string; text: string; confirm: string }> = {
   spoken: {
@@ -22,14 +23,26 @@ const questions: Record<Question, { title: string; text: string; confirm: string
     text: 'Die laufende Runde zählt nicht. Bereits gewertete Runden bleiben erhalten.',
     confirm: 'Partie beenden',
   },
+  redeal: {
+    title: 'Neu austeilen?',
+    text: 'Alle bekommen neue Karten. Das alte Wort kommt nicht noch einmal.',
+    confirm: 'Neu austeilen',
+  },
+  lobby: {
+    title: 'Zurück zur Lobby?',
+    text: 'Namen und Einstellungen bleiben erhalten. Dort könnt ihr auch Personen oder Tipps ändern.',
+    confirm: 'Zur Lobby',
+  },
 }
 
 /** Öffentliches Menü während einer Runde. In privaten Ansichten gibt es kein Menü. */
 export function MenuDialog({ onClose }: { onClose: () => void }) {
-  const { state, dispatch, openRules } = useGame()
+  const { state, dispatch, openRules, startRound } = useGame()
   const [question, setQuestion] = useState<Question | null>(null)
   const roundId = state.round?.deal.roundId
   if (!roundId) return null
+  const cardsOnly = isCardsOnly(state.settings)
+  const dealing = 'index' in state.phase
 
   if (question) {
     const { title, text, confirm } = questions[question]
@@ -42,7 +55,8 @@ export function MenuDialog({ onClose }: { onClose: () => void }) {
         onCancel={onClose}
         onConfirm={() => {
           dispatch({ type: 'VOID_ROUND', roundId })
-          if (question === 'end') dispatch({ type: 'END_GAME', reason: 'ended' })
+          if (question === 'end' || question === 'lobby') dispatch({ type: 'END_GAME', reason: 'ended' })
+          if (question === 'redeal') startRound('NEXT_ROUND')
           onClose()
         }}
       >
@@ -50,6 +64,41 @@ export function MenuDialog({ onClose }: { onClose: () => void }) {
       </ConfirmDialog>
     )
   }
+
+  const entries: { question: Question; label: string; icon: ReactNode }[] = cardsOnly
+    ? [
+        ...(dealing
+          ? [
+              {
+                question: 'redeal' as const,
+                label: 'Karte mitgelesen · Neu austeilen',
+                icon: <Shuffle size={22} aria-hidden="true" />,
+              },
+            ]
+          : []),
+        {
+          question: 'lobby',
+          label: 'Zur Lobby · Gruppe oder Regeln ändern',
+          icon: <Users size={22} aria-hidden="true" />,
+        },
+      ]
+    : [
+        {
+          question: 'spoken',
+          label: 'Wort verraten · Runde ersetzen',
+          icon: <Megaphone size={22} aria-hidden="true" />,
+        },
+        {
+          question: 'peeked',
+          label: 'Karte mitgelesen · Runde ersetzen',
+          icon: <EyeOff size={22} aria-hidden="true" />,
+        },
+        {
+          question: 'end',
+          label: 'Runde abbrechen und Partie beenden',
+          icon: <Flag size={22} aria-hidden="true" />,
+        },
+      ]
 
   return (
     <Dialog title="Menü" onClose={onClose} size="small">
@@ -65,21 +114,13 @@ export function MenuDialog({ onClose }: { onClose: () => void }) {
             <BookOpen size={22} aria-hidden="true" /> Regeln
           </button>
         </li>
-        <li>
-          <button type="button" onClick={() => setQuestion('spoken')}>
-            <Megaphone size={22} aria-hidden="true" /> Wort verraten · Runde ersetzen
-          </button>
-        </li>
-        <li>
-          <button type="button" onClick={() => setQuestion('peeked')}>
-            <EyeOff size={22} aria-hidden="true" /> Karte mitgelesen · Runde ersetzen
-          </button>
-        </li>
-        <li>
-          <button type="button" onClick={() => setQuestion('end')}>
-            <Flag size={22} aria-hidden="true" /> Runde abbrechen und Partie beenden
-          </button>
-        </li>
+        {entries.map(({ question: next, label, icon }) => (
+          <li key={next}>
+            <button type="button" onClick={() => setQuestion(next)}>
+              {icon} {label}
+            </button>
+          </li>
+        ))}
       </ul>
     </Dialog>
   )

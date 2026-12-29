@@ -6,8 +6,9 @@ wird. Die Crew kennt das geheime Wort, die Impostoren nicht. Kein Konto, kein Se
 **Jetzt spielen: <https://unter-verdacht.vercel.app>**
 
 - 3 oder mehr Personen, bis zu knapp der Hälfte davon Impostoren
-- 600 Wörter in 30 Kategorien, jeweils mit zwei Tippwörtern und einer Starthilfe
-- Hinweisrunden, Timer oder freies Gespräch, fünf Tippstufen, Punkte oder nur Teamsieg
+- 1.240 Wörter in 44 Kategorien, jeweils mit fünf Tippwörtern und einer Starthilfe
+- „Einfach zocken“ ohne Abstimmung und Punkte, oder mit Hinweisrunden, Timer, Abstimmung und Rangliste
+- fünf Tippstufen, vom ganzen Satz bis gar nichts
 - läuft auf Smartphone, Tablet und Laptop, hoch und quer, per Finger, Maus oder Tastatur
 
 ## Schnellstart
@@ -36,6 +37,15 @@ Danach <http://localhost:5173> öffnen. Zum Ausprobieren auf dem eigenen Handy i
    die Crew ein Tarnwort. So merkt niemand am Tippen, wer gerade rät. Tarnwörter geben keine Punkte.
 5. **Auflösung.** Erst die Stimmen, dann die Rollen, dann das Wort. Lösungsversuche lassen sich von
    Hand anders werten, bevor das Ergebnis bestätigt wird.
+
+### Einfach zocken
+
+Die Vorlage „Einfach zocken“ (Spielart „Nur Karten“) verteilt nur die Rollen. Nach der letzten Karte liegt
+das Gerät in der Mitte, geredet und entschieden wird am Tisch. „Nächste Runde“ teilt sofort neu aus. Wer
+möchte, lässt sich vorher erst den Impostor und dann das Wort zeigen. Es gibt keine Abstimmung, keinen
+Timer, keine Punkte und kein festes Ende.
+
+### Mit Abstimmung
 
 Die Crew gewinnt, wenn alle Impostoren eindeutig enttarnt sind **und** keiner das Wort errät.
 
@@ -97,15 +107,15 @@ Der Wortschatz liegt in `src/data/Impostor-Wortschatz.json`. Ein Eintrag sieht s
   "id": "wohnen-01",
   "word": "Sofa",
   "aliases": ["Couch"],
-  "hints": ["Sonntag", "Besuch"],
+  "hints": ["Sonntag", "Besuch", "Fernsehen", "Ecke", "Faulenzen"],
   "starter": "Hier rückt man manchmal zusammen."
 }
 ```
 
 - `id` muss eindeutig sein und mit der ID der Kategorie beginnen. An ihr erkennt eine laufende Partie
   gespielte Wörter, also nachträglich nicht ändern.
-- `hints` braucht mindestens zwei einzelne Wörter, `starter` einen vollständigen Satz mit höchstens
-  zwölf Wörtern. Keins davon darf die Lösung enthalten.
+- `hints` braucht mindestens zwei einzelne Wörter, üblich sind fünf. `starter` ist ein vollständiger Satz
+  mit höchstens zwölf Wörtern. Keins davon darf die Lösung enthalten.
 - `aliases` gelten beim Lösungsversuch ebenfalls als richtig.
 - `defaultOn` an der Kategorie bestimmt, ob sie zum Familienmix gehört.
 
@@ -156,16 +166,16 @@ Bleibt die Seite weiß, zuerst Root Directory, Output Directory und die Browserk
 
 ## Prüfstand
 
-Stand 26. Dezember 2026.
+Stand 29. Dezember 2026.
 
 **Automatisch geprüft**
 
-- 156 Vitest-Prüfungen, darunter die mitgelieferten Prüffälle und mindestens 1.000 reproduzierbare
+- 177 Vitest-Prüfungen, darunter die mitgelieferten Prüffälle und mindestens 1.000 reproduzierbare
   Ziehungen über verschiedene Gruppengrößen.
-- 77 Browserprüfungen in Chromium und WebKit mit simulierter Berührung: Standardpartie mit zehn Wertungen
-  und Revanche, zwei Impostoren, Spiel ohne Tipps, Unterbrechung und Neuladen, Timer und freie Runde,
-  Abbruch, Spiel ohne Netz, gesperrter Speicher, beschädigte Spielstände. Der Test mit zwei Fingern läuft
-  nur in Chromium.
+- 87 Browserprüfungen in Chromium und WebKit mit simulierter Berührung: Standardpartie mit zehn Wertungen
+  und Revanche, zwei Impostoren, „Einfach zocken“, Spiel ohne Tipps, Unterbrechung und Neuladen, Timer
+  und freie Runde, Abbruch, Spiel ohne Netz, gesperrter Speicher, beschädigte Spielstände. Der Test mit
+  zwei Fingern läuft nur in Chromium.
 - Alle Ansichten bei 320×568, 390×844, 844×390, 750×292, 768×1024, 1024×768 und 1366×1024, dazu mit
   150 % Schriftgröße, langen Namen und 50 Personen. Kontraste und Rollen prüft axe.
 - Die ganzen Partien zusätzlich gegen <https://unter-verdacht.vercel.app>, ebenfalls in beiden Browsern,
@@ -173,12 +183,12 @@ Stand 26. Dezember 2026.
 
 **Von Hand im iOS-Simulator (iPhone 18 Pro, Safari)**
 
-- Namen eintragen, Karten per Wischgeste, Stimmzettel mit Bildschirmtastatur, Hoch- und Querformat,
-  Verlassen und Wiederkehr.
+- Namen eintragen, Karten per Wischgeste, Stimmzettel mit Bildschirmtastatur, „Einfach zocken“, Hoch- und
+  Querformat, Verlassen und Wiederkehr.
 
-**Noch nicht auf echten Geräten geprüft**
+**Noch nicht systematisch auf echten Geräten geprüft**
 
-- iPhone, iPad und Android-Handy in der Hand, mit echten Fingern und einer echten Runde am Tisch
+- iPhone, iPad und Android-Handy. Eine erste echte Runde am Tisch ist gespielt, „Einfach zocken“ noch nicht.
 - iPad mit angeschlossener Tastatur
 - VoiceOver und TalkBack von Anfang bis Ende
 

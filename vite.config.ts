@@ -13,6 +13,10 @@ export default defineConfig({
   build: {
     // Schriften bleiben eigene Dateien, damit die CSP ohne data: für Fonts auskommt.
     assetsInlineLimit: 0,
+    // Der Wortschatz ist eine eigene Datei. Nach einem Update der App bleibt er im Browser-Cache.
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: 'woerter', test: /Impostor-Wortschatz/ }] } },
+    },
   },
   server: { host: '127.0.0.1' },
   preview: { host: '127.0.0.1', headers: productionHeaders },

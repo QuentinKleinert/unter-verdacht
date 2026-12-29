@@ -66,11 +66,17 @@ describe('Wortschatz', () => {
   it('ist gültig und vollständig ausgeliefert', () => {
     const { problems, counts } = validateBank(bank)
     expect(problems).toEqual([])
-    expect(counts).toMatchObject({ categories: 30, words: 600, hints: 1200, starters: 600 })
-    expect(categories.every((category) => category.words.length === 20)).toBe(true)
-    expect(countWords(familyCategoryIds)).toBe(460)
-    expect(familyCategoryIds).toHaveLength(23)
-    expect(countWords(allCategoryIds)).toBe(600)
+    expect(counts).toMatchObject({ categories: 44, words: 1240, hints: 6200, starters: 1240 })
+    expect(categories.every((category) => category.words.length >= 20)).toBe(true)
+    expect(countWords(familyCategoryIds)).toBe(956)
+    expect(familyCategoryIds).toHaveLength(34)
+    expect(countWords(allCategoryIds)).toBe(1240)
+  })
+
+  it('hat zu jedem Wort fünf verschiedene Tippwörter', () => {
+    for (const { words } of categories) {
+      for (const word of words) expect(new Set(word.hints).size, word.id).toBe(5)
+    }
   })
 
   it('meldet Fehler mit Kategorie und ID', () => {

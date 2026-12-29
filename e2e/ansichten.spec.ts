@@ -251,6 +251,40 @@ for (const size of sizes.filter(({ id }) => ['320x568', '844x390', '750x292', '1
   })
 }
 
+/** „Einfach zocken“: nur Karten, keine Abstimmung, zwei Impostoren mit langen Namen. */
+async function cardsTour(page: Page, run: string) {
+  const look = (view: string) => inspect(page, view, run)
+  await skipStepLock(page)
+  await openLobby(page, people)
+  await button(page, /^Einfach zocken/).click()
+  await button(page, 'Impostoren erhöhen').click()
+  await look('80-lobby-zocken')
+  await button(page, /^Spielart/).click()
+  await look('81-spielart')
+  await page.keyboard.press('Escape')
+  await rig(page, { wordId: 'feiern-19', impostors: [LANG, 'Dana'], first: LANG })
+  await button(page, 'Spiel starten').click()
+  await look('82-regelseite')
+  await button(page, 'Karten austeilen').click()
+  await button(page, 'Menü').click()
+  await look('83-menue')
+  await button(page, 'Schließen').click()
+  for (let i = 0; i < people.length; i += 1) await viewCard(page)
+  await look('84-am-tisch')
+  await button(page, 'Impostoren zeigen').click()
+  await look('85-impostoren')
+  await button(page, 'Wort zeigen').click()
+  await look('86-wort')
+  await expect(button(page, 'Nächste Runde')).toBeEnabled()
+}
+
+for (const size of sizes.filter(({ id }) => ['320x568', '390x844', '750x292', '768x1024'].includes(id))) {
+  test(`Einfach zocken bei ${size.id}`, async ({ page, browserName }) => {
+    await page.setViewportSize(size)
+    await cardsTour(page, `${browserName}-${size.id}`)
+  })
+}
+
 test('50 Personen: Sitzkreis und Stimmzettel mit Suche', async ({ page, browserName }) => {
   const run = `${browserName}-50`
   const names = Array.from({ length: 50 }, (_, i) => `Gast ${String(i + 1).padStart(2, '0')}`)
@@ -292,7 +326,7 @@ for (const [wordId, text, category, role] of [
     await openLobby(page, ['Anna', 'Ben', 'Cem'])
     await button(page, /^Kategorien/).click()
     await button(page, 'Alle').click()
-    await button(page, '600 Begriffe übernehmen').click()
+    await button(page, /Begriffe übernehmen$/).click()
     await page.getByText('Weitere Einstellungen').click()
     await page.getByRole('switch', { name: /Kategorie verraten/ }).click()
     const first = role === 'Impostor' ? 'Anna' : 'Ben'

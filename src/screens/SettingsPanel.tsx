@@ -14,6 +14,7 @@ import {
   presets,
   recommendedImpostors,
 } from '../game/setup.ts'
+import { isCardsOnly } from '../game/reducer.ts'
 import type { Settings } from '../game/types.ts'
 import { CategorySheet, HintSheet, LengthSheet, TalkSheet } from './SettingSheets.tsx'
 import styles from './SettingsPanel.module.css'
@@ -35,6 +36,7 @@ export function SettingsPanel({
   const update = (patch: Partial<Settings>) => dispatch({ type: 'UPDATE_SETTINGS', patch })
   const close = () => setSheet(null)
   const active = matchPreset(settings)
+  const cardsOnly = isCardsOnly(settings)
   const people = players.length
   const limit = people < MIN_PLAYERS ? 1 : maxImpostors(people)
   const advice = recommendedImpostors(people)
@@ -97,7 +99,7 @@ export function SettingsPanel({
           }
           onClick={() => setSheet('categories')}
         />
-        {lobby && (
+        {lobby && !cardsOnly && (
           <SettingRow
             label="Länge"
             value={describeLength(settings.roundLimit)}
@@ -139,18 +141,22 @@ export function SettingsPanel({
               checked={settings.draw === 'balanced'}
               onChange={(on) => update({ draw: on ? 'balanced' : 'random' })}
             />
-            <Switch
-              label="Punkte und Rangliste"
-              detail="Aus zählt nur, welches Team gewinnt."
-              checked={settings.scoring}
-              onChange={(scoring) => update({ scoring })}
-            />
-            <Switch
-              label="Einzelstimmen zeigen"
-              detail="Nach der Auflösung sehen alle, wer wen verdächtigt hat."
-              checked={settings.publicBallots}
-              onChange={(publicBallots) => update({ publicBallots })}
-            />
+            {!cardsOnly && (
+              <>
+                <Switch
+                  label="Punkte und Rangliste"
+                  detail="Aus zählt nur, welches Team gewinnt."
+                  checked={settings.scoring}
+                  onChange={(scoring) => update({ scoring })}
+                />
+                <Switch
+                  label="Einzelstimmen zeigen"
+                  detail="Nach der Auflösung sehen alle, wer wen verdächtigt hat."
+                  checked={settings.publicBallots}
+                  onChange={(publicBallots) => update({ publicBallots })}
+                />
+              </>
+            )}
             <Switch
               label="Namen auf diesem Gerät merken"
               checked={prefs.rememberNames}
@@ -162,12 +168,14 @@ export function SettingsPanel({
                 })
               }
             />
-            <Switch
-              label="Ton"
-              detail="Nur ein Signal, wenn die Zeit um ist."
-              checked={prefs.sound}
-              onChange={(sound) => setPrefs({ ...prefs, sound })}
-            />
+            {!cardsOnly && (
+              <Switch
+                label="Ton"
+                detail="Nur ein Signal, wenn die Zeit um ist."
+                checked={prefs.sound}
+                onChange={(sound) => setPrefs({ ...prefs, sound })}
+              />
+            )}
           </div>
           <p className={styles.note}>
             Wer das erste Wort sagt, wird jede Runde ausgelost, unabhängig von der Rolle.
@@ -189,6 +197,7 @@ export function SettingsPanel({
         <TalkSheet
           value={settings.talk}
           memory={talkMemory}
+          between={!lobby}
           onClose={close}
           onApply={(talk) => update({ talk })}
         />

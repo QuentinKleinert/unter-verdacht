@@ -5,6 +5,7 @@ import { Button, Notice } from '../components/ui.tsx'
 import { useGame } from '../game-context.ts'
 import { createId } from '../game/draw.ts'
 import { checkName, cleanName, explainNameProblem } from '../game/names.ts'
+import { isCardsOnly } from '../game/reducer.ts'
 import { describeLength, LONG_WAIT_FROM, setupProblem } from '../game/setup.ts'
 import { PlayerList } from './PlayerList.tsx'
 import { SettingsPanel } from './SettingsPanel.tsx'
@@ -60,7 +61,7 @@ export function Lobby({
   }
 
   const count = settings.impostorCount
-  const summary = `${players.length} Personen · ${count} ${count === 1 ? 'Impostor' : 'Impostoren'} · ${describeLength(settings.roundLimit)}`
+  const summary = `${players.length} Personen · ${count} ${count === 1 ? 'Impostor' : 'Impostoren'} · ${isCardsOnly(settings) ? 'Nur Karten' : describeLength(settings.roundLimit)}`
 
   return (
     <div className={styles.lobby} ref={root}>

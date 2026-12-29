@@ -144,7 +144,7 @@ test.describe('Finger hebt ab', () => {
     await start(page)
   })
 
-  const secret = /Popcorn|Crewmate|Impostor · Dein|Rascheln/
+  const secret = /Popcorn|Crewmate|Dein Tipp|Rascheln/
 
   test('Knapp ziehen zeigt nichts, weit genug ziehen zeigt das Wort, loslassen verdeckt sofort', async ({
     page,
@@ -246,13 +246,13 @@ test('Zwei Impostoren: Situation C mit richtigem Versuch von Dana', async ({ pag
   const cards: Record<string, string> = {}
   for (const name of people) {
     await tapOpen(page, name)
-    await expect(page.getByText(/^(Crewmate|Impostor) ·/)).toBeVisible()
+    await expect(page.getByText(/^(Crewmate|Impostor)$/)).toBeVisible()
     cards[name] = await page.locator('body').innerText()
     await button(page, 'Verdecken').click()
     await button(page, 'Verdeckt weitergeben').click()
   }
   for (const [name, other] of [['Cem', 'Dana'], ['Dana', 'Cem']] as const) {
-    expect(cards[name]).toContain('Impostor · Dein Tipp')
+    expect(cards[name]).toContain('Dein Tipp')
     expect(cards[name]).toContain('Rascheln')
     expect(cards[name]).not.toContain(other)
   }
@@ -300,7 +300,7 @@ test.describe('Ohne Tipps', () => {
       expect(text).not.toMatch(/Kategorie|Film & Fernsehen|Boden|Rascheln|Abend/)
       if (name === 'Ben') expect(text).toContain('Hör gut zu und bluffe.')
       await page.keyboard.press('Escape')
-      await expect(page.getByText(/^(Crewmate|Impostor) ·/)).toHaveCount(0)
+      await expect(page.getByText(/^(Crewmate|Impostor)$/)).toHaveCount(0)
       await expect(button(page, 'Verdeckt weitergeben')).toBeEnabled()
       await expect(button(page, 'Verdeckt weitergeben')).toBeFocused()
       await page.keyboard.press('Enter')
@@ -329,7 +329,7 @@ test('Unterbrechung: Tabwechsel, Neuladen und Zurück-Taste verdecken immer', as
 
   await viewCard(page)
   await tapOpen(page, 'Ben')
-  const secret = page.getByText(/^(Crewmate|Impostor) ·/)
+  const secret = page.getByText(/^(Crewmate|Impostor)$/)
   await expect(secret).toBeVisible()
   await switchAway(page)
   await expect(secret).toHaveCount(0)
@@ -431,6 +431,54 @@ test.describe('Zeit und freie Runde', () => {
     await button(page, 'Wir sind fertig').click()
     await expect(button(page, 'Geheim abstimmen')).toBeVisible()
   })
+})
+
+test('Einfach zocken: drei Runden ohne Abstimmung, dann zurück in die Lobby', async ({ page }) => {
+  test.setTimeout(120_000)
+  await calm(page)
+  await openLobby(page)
+  await button(page, /^Einfach zocken/).click()
+  await rig(page, { wordId: POPCORN, impostors: ['Cem'], first: 'Ben', hint: 0 })
+  await start(page)
+  const cards = []
+  for (let i = 0; i < familie.length; i += 1) cards.push(await viewCard(page, i < 2 ? 'drag' : 'tap'))
+  expect(cards.map(({ text }) => /Impostor/.test(text))).toEqual([false, false, true, false, false])
+  expect(cards[2]!.text).toContain('Rascheln')
+  expect(cards[0]!.text).toContain('Popcorn')
+
+  // Am Tisch: kein Wort, kein Timer, keine Abstimmung. Neu laden ändert nichts.
+  const table = heading(page, 'Jetzt seid ihr dran')
+  await expect(table).toBeVisible()
+  await expect(page.getByText('fängt an')).toBeVisible()
+  expect(await everythingInPage(page)).not.toMatch(/Popcorn|Rascheln|abstimmen|Punkte/)
+  await page.reload()
+  await expect(table).toBeVisible()
+  await button(page, 'Impostor zeigen').click()
+  await expect(page.locator('main').getByText('Cem', { exact: true })).toBeVisible()
+  expect(await everythingInPage(page)).not.toContain('Popcorn')
+  await button(page, 'Wort zeigen').click()
+  await expect(page.getByText('Popcorn', { exact: true })).toBeVisible()
+
+  // Zweite Runde startet aus der Auflösung, die dritte direkt vom Tisch.
+  for (const round of [2, 3]) {
+    await button(page, 'Nächste Runde').click()
+    await expect(page.getByText(`Spielrunde ${round} ·`)).toBeVisible()
+    for (let i = 0; i < familie.length; i += 1) await viewCard(page)
+    await expect(table).toBeVisible()
+  }
+  const { results, usedWordIds, players } = await snapshot(page)
+  expect(results).toHaveLength(3)
+  expect(new Set(usedWordIds).size).toBe(3)
+  expect(new Set(results.map((result) => result.wordId)).size).toBe(3)
+
+  await button(page, 'Menü').click()
+  await button(page, /^Zur Lobby/).click()
+  await button(page, 'Zur Lobby').click()
+  await expect(button(page, 'Spiel starten')).toBeVisible()
+  const back = await snapshot(page)
+  expect(back.players).toEqual(players)
+  expect(back.settings.talk).toEqual({ kind: 'cards' })
+  expect(back.usedWordIds).toHaveLength(3)
 })
 
 test('Abbruch: Runde ersetzen, vorzeitig beenden, Daten löschen', async ({ page }) => {

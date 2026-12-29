@@ -2,7 +2,7 @@ import { getWord, wordsIn } from '../data/catalog.ts'
 import { isAccepted, isValidAnswerText, matchesWord } from './answers.ts'
 import { expireClock, extendClock, idleClock, pauseClock, runClock } from './clock.ts'
 import { isConsistentDeal } from './draw.ts'
-import { evaluateRound, isValidBallot, toResult } from './scoring.ts'
+import { evaluateRound, isValidBallot, toResult, toUnscoredResult } from './scoring.ts'
 import {
   defaultSettings,
   defaultTalkMemory,
@@ -52,6 +52,8 @@ function initialTalk(talk: TalkMode): TalkState {
       return { kind: 'timer', clock: idleClock(talk.seconds) }
     case 'free':
       return { kind: 'free' }
+    case 'cards':
+      return { kind: 'cards' }
   }
 }
 
@@ -83,10 +85,18 @@ function canUseDeal(state: GameState, deal: Deal): boolean {
   )
 }
 
+export function isCardsOnly(settings: Pick<Settings, 'talk'>): boolean {
+  return settings.talk.kind === 'cards'
+}
+
+/** „Nur Karten“ läuft, bis die Gruppe aufhört. */
 export function isGameOver(state: Pick<GameState, 'results' | 'settings'>): boolean {
   const { roundLimit } = state.settings
-  return roundLimit !== null && state.results.length >= roundLimit
+  return !isCardsOnly(state.settings) && roundLimit !== null && state.results.length >= roundLimit
 }
+
+/** Phasen, in denen die Runde vorbei ist, ihre Zuteilung aber noch gebraucht wird. */
+const FINISHED: readonly Phase['name'][] = ['ROUND_RESULT', 'PLAY', 'SOLUTION']
 
 /** Person, die laut Phase gerade das Gerät hat oder bekommt. */
 export function activePlayerId(state: GameState): PlayerId | null {
@@ -118,12 +128,16 @@ function updateSettings(state: GameState, patch: Partial<Settings>): GameState {
   } else if (
     phase.name === 'BETWEEN_ROUNDS' ||
     phase.name === 'ROUND_VOIDED' ||
-    phase.name === 'ROUND_RESULT' ||
-    phase.name === 'FINAL'
+    phase.name === 'FINAL' ||
+    FINISHED.includes(phase.name)
   ) {
     allowed = Object.fromEntries(
       Object.entries(patch).filter(([key]) => (BETWEEN_KEYS as readonly string[]).includes(key)),
     )
+    // Mit und ohne Wertung lassen sich in einer Partie nicht mischen.
+    if (allowed.talk && isCardsOnly({ talk: allowed.talk }) !== isCardsOnly(state.settings)) {
+      delete allowed.talk
+    }
   } else {
     return state
   }
@@ -180,9 +194,9 @@ export function reducer(state: GameState, action: GameAction): GameState {
 
     case 'NEXT_ROUND': {
       const waiting =
-        phase.name === 'ROUND_RESULT' ||
         phase.name === 'BETWEEN_ROUNDS' ||
-        phase.name === 'ROUND_VOIDED'
+        phase.name === 'ROUND_VOIDED' ||
+        FINISHED.includes(phase.name)
       if (!waiting || isGameOver(state) || !canUseDeal(state, action.deal)) return state
       return beginRound(state, action.deal)
     }
@@ -192,7 +206,7 @@ export function reducer(state: GameState, action: GameAction): GameState {
       return beginRound({ ...state, results: [] }, action.deal)
 
     case 'RESHUFFLE_WORDS': {
-      if (round && phase.name !== 'ROUND_RESULT') return state
+      if (round && !FINISHED.includes(phase.name)) return state
       const released = new Set(wordsIn(state.settings.categoryIds).map((word) => word.id))
       return { ...state, usedWordIds: state.usedWordIds.filter((id) => !released.has(id)) }
     }
@@ -221,13 +235,25 @@ export function reducer(state: GameState, action: GameAction): GameState {
       if (phase.name !== 'DEAL_GATE' || !phase.seen) return state
       if (activePlayerId(state) !== action.playerId) return state
       const next = phase.index + 1
+      if (next < state.players.length) {
+        return { ...state, phase: { name: 'DEAL_GATE', index: next, seen: false } }
+      }
+      if (!round || !isCardsOnly(round.deal.settings)) {
+        return { ...state, phase: { name: 'TABLE_READY' } }
+      }
+      // Ab hier zählt die Runde als gespielt, damit Rollen und Startperson weiter gerecht wechseln.
+      const ids = state.players.map((player) => player.id)
       return {
         ...state,
-        phase:
-          next < state.players.length
-            ? { name: 'DEAL_GATE', index: next, seen: false }
-            : { name: 'TABLE_READY' },
+        results: [...state.results, toUnscoredResult(round.deal, ids)],
+        phase: { name: 'PLAY' },
       }
+    }
+
+    case 'SHOW_SOLUTION': {
+      const current = phase.name === 'PLAY' ? 0 : phase.name === 'SOLUTION' ? phase.stage : null
+      if (current === null || action.to !== current + 1) return state
+      return { ...state, phase: { name: 'SOLUTION', stage: action.to } }
     }
 
     case 'BEGIN':
@@ -350,14 +376,23 @@ export function reducer(state: GameState, action: GameAction): GameState {
 
     case 'VOID_ROUND':
       if (!round || phase.name === 'ROUND_RESULT') return state
-      return { ...state, round: null, phase: { name: 'ROUND_VOIDED' } }
+      return {
+        ...state,
+        results: state.results.filter((result) => result.roundId !== round.deal.roundId),
+        round: null,
+        phase: { name: 'ROUND_VOIDED' },
+      }
 
     case 'END_GAME': {
       const between =
         phase.name === 'BETWEEN_ROUNDS' ||
-        phase.name === 'ROUND_RESULT' ||
-        phase.name === 'ROUND_VOIDED'
+        phase.name === 'ROUND_VOIDED' ||
+        FINISHED.includes(phase.name)
       if (!between) return state
+      // Ohne Wertung gibt es keinen Endstand.
+      if (isCardsOnly(state.settings)) {
+        return { ...state, results: [], round: null, phase: { name: 'LOBBY' } }
+      }
       return {
         ...state,
         round: null,

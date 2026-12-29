@@ -80,16 +80,17 @@ describe('Rollen', () => {
 })
 
 describe('Wortvorrat', () => {
-  it('spielt eine Kategorie mit 20 Wörtern ohne Wiederholung und meldet dann Erschöpfung', () => {
+  it('spielt eine ganze Kategorie ohne Wiederholung und meldet dann Erschöpfung', () => {
+    const size = wordsIn(['film']).length
     const rng = seededRng(5)
     let state = lobby(people(3), { roundLimit: null, categoryIds: ['film'] })
     state = run(state, { type: 'START', deal: deal(state, rng) })
-    for (let i = 1; i < 20; i += 1) {
+    for (let i = 1; i < size; i += 1) {
       state = playRound(state)
       state = run(state, { type: 'NEXT_ROUND', deal: deal(state, rng) })
     }
     state = playRound(state)
-    expect(new Set(state.usedWordIds).size).toBe(20)
+    expect(new Set(state.usedWordIds).size).toBe(size)
     expect(drawRound(state, 'x', rng)).toEqual({ ok: false, reason: 'exhausted' })
 
     // Andere Kategorie: es geht ohne Zurücksetzen weiter, danach bleibt „film“ gesperrt.
@@ -148,13 +149,14 @@ describe('Tipps', () => {
     expect(crewStarts.hintByImpostor).toEqual({ C: otherwise, D: otherwise })
   })
 
-  it('nimmt bei erneuter Ziehung das andere Tippwort', () => {
+  it('nimmt bei erneuter Ziehung ein anderes Tippwort', () => {
     const plan = (last: number | undefined, rng: () => number) =>
       planHints(settings('word'), word, ['C'], 'A', last, rng).hintIndex
     expect(plan(undefined, () => 0)).toBe(0)
-    expect(plan(undefined, () => 0.99)).toBe(1)
+    const last = word.hints.length - 1
+    expect(plan(undefined, () => 0.99)).toBe(last)
     expect(plan(0, () => 0)).toBe(1)
-    expect(plan(1, () => 0.99)).toBe(0)
+    expect(plan(last, () => 0.99)).toBe(last - 1)
   })
 
   it('merkt den Tippindex nur, wenn ein Tippwort gezogen wurde', () => {

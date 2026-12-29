@@ -33,13 +33,14 @@ export const defaultSettings: Settings = {
 
 export const defaultTalkMemory = { count: 2, seconds: 180 }
 
-export type PresetId = 'family' | 'quick' | 'poker'
+export type PresetId = 'family' | 'cards' | 'quick' | 'poker'
 export type Preset = {
   id: PresetId
   label: string
   /** Zwei kurze Zeilen für die Schaltfläche. */
   summary: [string, string]
-  patch: Pick<Settings, 'roundLimit' | 'talk' | 'hints' | 'categoryIds' | 'revealCategory'>
+  patch: Pick<Settings, 'talk' | 'hints' | 'categoryIds' | 'revealCategory'> &
+    Partial<Pick<Settings, 'roundLimit'>>
 }
 
 export const presets: Preset[] = [
@@ -51,6 +52,17 @@ export const presets: Preset[] = [
       roundLimit: 10,
       talk: { kind: 'laps', count: 2 },
       hints: 'wordWithStarter',
+      categoryIds: [...familyCategoryIds],
+      revealCategory: false,
+    },
+  },
+  {
+    id: 'cards',
+    label: 'Einfach zocken',
+    summary: ['nur Karten', 'ohne Abstimmung'],
+    patch: {
+      talk: { kind: 'cards' },
+      hints: 'word',
       categoryIds: [...familyCategoryIds],
       revealCategory: false,
     },
@@ -91,7 +103,7 @@ export function sameTalk(a: TalkMode, b: TalkMode): boolean {
 export function matchPreset(settings: Settings): PresetId | null {
   const match = presets.find(
     ({ patch }) =>
-      patch.roundLimit === settings.roundLimit &&
+      (patch.roundLimit === undefined || patch.roundLimit === settings.roundLimit) &&
       sameTalk(patch.talk, settings.talk) &&
       patch.hints === settings.hints &&
       patch.revealCategory === settings.revealCategory &&
@@ -122,6 +134,8 @@ export function describeTalk(talk: TalkMode): string {
       return `Timer ${formatSeconds(talk.seconds)}`
     case 'free':
       return 'Frei'
+    case 'cards':
+      return 'Nur Karten'
   }
 }
 
@@ -137,6 +151,7 @@ export function isValidTalk(talk: TalkMode): boolean {
     case 'timer':
       return isValidTimer(talk.seconds)
     case 'free':
+    case 'cards':
       return true
   }
 }
@@ -181,5 +196,7 @@ export function listenRule(talk: TalkMode): string {
       return `Ihr habt ${formatSeconds(talk.seconds)} Minuten. Jeder Umlauf braucht neue Wörter. Danach dürft ihr diskutieren.`
     case 'free':
       return 'Wie viele Umläufe ihr sprecht, entscheidet ihr selbst. Jeder Umlauf braucht neue Wörter. Danach dürft ihr diskutieren.'
+    case 'cards':
+      return 'Wie viele Umläufe ihr sprecht, entscheidet ihr selbst. Danach diskutiert ihr, so lange ihr wollt.'
   }
 }

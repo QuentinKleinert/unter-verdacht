@@ -1,5 +1,6 @@
 import { test as base, expect, type Locator, type Page } from '@playwright/test'
 import { balancedWeights, drawRound, impostorCounts, unusedWords } from '../src/game/draw.ts'
+import { getWord } from '../src/data/catalog.ts'
 import type { Deal, GameState } from '../src/game/types.ts'
 
 /*
@@ -13,7 +14,11 @@ export const test = base.extend<{ sauber: void }>({
     async ({ page, baseURL }, use) => {
       const noise: string[] = []
       page.on('console', (message) => noise.push(`Konsole: ${message.text()}`))
-      page.on('pageerror', (error) => noise.push(`Fehler: ${error.message}`))
+      page.on('pageerror', (error) => {
+        const report = error.stack ?? error.message
+        // Playwrights eigener Klick-Wächter scheitert in WebKit manchmal an Ereignissen ohne Koordinaten.
+        if (!report.includes('expectHitTarget')) noise.push(`Fehler: ${report}`)
+      })
       page.on('request', (request) => {
         const url = request.url()
         const own = url.startsWith(`${baseURL}/`) && !url.includes('?') && request.method() === 'GET'
@@ -86,7 +91,9 @@ export function ticketsFor(state: GameState, wish: Wish): number[] {
   const previous = state.results.at(-1)?.firstSpeakerId
   const starters = state.players.filter(({ id }) => id !== previous)
   tickets.push(middle(starters.findIndex(({ id }) => id === idOf(wish.first)), starters.length))
-  tickets.push(wish.hint === 1 ? 0.75 : 0.25)
+  const word = getWord(wish.wordId)
+  const options = word.hints.map((_, i) => i).filter((i) => i !== state.hintIndexByWord[word.id])
+  tickets.push(middle(options.indexOf(wish.hint ?? 0), options.length))
 
   // Gegenprobe mit der echten Ziehung, bevor der Browser sie ausführt.
   const queue = [...tickets]
@@ -166,7 +173,7 @@ export async function viewCard(page: Page, how: 'drag' | 'tap' = 'tap'): Promise
     await tapOpen(page, name)
     release = () => button(page, 'Verdecken').click()
   }
-  const secret = page.getByText(/^(Crewmate · Dein Wort|Impostor · Dein Tipp)$/)
+  const secret = page.getByText(/^(Crewmate|Impostor)$/)
   await expect(secret).toBeVisible()
   const text = await secret.locator('..').innerText()
   await release()

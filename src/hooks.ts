@@ -3,12 +3,12 @@ import { useCallback, useEffect, useState } from 'react'
 export const STEP_LOCK_MS = 380
 
 /** Kurze Sperre nach jedem Schrittwechsel, damit ein Doppeltap niemanden überspringt. */
-export function useStepLock(step: string): boolean {
+export function useStepLock(step: string, duration = STEP_LOCK_MS): boolean {
   const [readyStep, setReadyStep] = useState<string | null>(null)
   useEffect(() => {
-    const timer = setTimeout(() => setReadyStep(step), STEP_LOCK_MS)
+    const timer = setTimeout(() => setReadyStep(step), duration)
     return () => clearTimeout(timer)
-  }, [step])
+  }, [step, duration])
   return readyStep !== step
 }
 

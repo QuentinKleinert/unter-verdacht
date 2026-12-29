@@ -20,6 +20,8 @@ export type TalkMode =
   | { kind: 'laps'; count: number }
   | { kind: 'timer'; seconds: number }
   | { kind: 'free' }
+  /** Nur Karten: Die App verteilt die Rollen, alles andere passiert am Tisch. */
+  | { kind: 'cards' }
 
 export type HintMode = 'none' | 'starterOnly' | 'word' | 'wordWithStarter' | 'sentence'
 
@@ -58,7 +60,8 @@ export type Deal = {
 export type RoundResult = {
   roundId: string
   wordId: string
-  winner: 'crew' | 'impostors'
+  /** `null` bei „Nur Karten“: Dort entscheidet die Runde selbst, wer gewonnen hat. */
+  winner: 'crew' | 'impostors' | null
   firstSpeakerId: PlayerId
   impostorIds: PlayerId[]
   caughtIds: PlayerId[]
@@ -79,6 +82,7 @@ export type TalkState =
   | { kind: 'laps'; lap: number; total: number }
   | { kind: 'timer'; clock: Clock }
   | { kind: 'free' }
+  | { kind: 'cards' }
 
 export type ActiveRound = {
   deal: Deal
@@ -89,6 +93,8 @@ export type ActiveRound = {
 }
 
 export type RevealStage = 1 | 2 | 3
+/** Auflösung bei „Nur Karten“: erst die Impostoren, dann das Wort. */
+export type SolutionStage = 1 | 2
 
 export type Phase =
   | { name: 'LOBBY' }
@@ -104,6 +110,9 @@ export type Phase =
   | { name: 'REVEAL_READY' }
   | { name: 'REVEAL'; stage: RevealStage }
   | { name: 'ROUND_RESULT' }
+  /** Nur Karten: Alle haben nachgesehen, gespielt wird am Tisch. */
+  | { name: 'PLAY' }
+  | { name: 'SOLUTION'; stage: SolutionStage }
   | { name: 'BETWEEN_ROUNDS' }
   | { name: 'ROUND_VOIDED' }
   | { name: 'FINAL'; reason: 'complete' | 'ended' | 'group' }
@@ -149,6 +158,7 @@ export type GameAction =
   | ({ type: 'CARD_CLOSE' } & PersonEvent)
   | ({ type: 'PASS' } & PersonEvent)
   | ({ type: 'BEGIN' } & RoundEvent)
+  | ({ type: 'SHOW_SOLUTION'; to: SolutionStage } & RoundEvent)
   | ({ type: 'LAP_DONE'; lap: number } & RoundEvent)
   | ({ type: 'TIMER_START'; now: number } & RoundEvent)
   | ({ type: 'TIMER_PAUSE'; now: number } & RoundEvent)

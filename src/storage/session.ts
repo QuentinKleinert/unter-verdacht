@@ -3,7 +3,7 @@ import { hasCategory, hasWord } from '../data/catalog.ts'
 import { isValidAnswerText } from '../game/answers.ts'
 import { expireClock } from '../game/clock.ts'
 import { isConsistentDeal } from '../game/draw.ts'
-import { isGameOver, toSnapshot } from '../game/reducer.ts'
+import { isCardsOnly, isGameOver, toSnapshot } from '../game/reducer.ts'
 import { isValidBallot } from '../game/scoring.ts'
 import { isValidRoundLimit, isValidTalk, setupProblem } from '../game/setup.ts'
 import type { GameState } from '../game/types.ts'
@@ -21,6 +21,7 @@ const talkMode = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('laps'), count: z.number() }),
   z.object({ kind: z.literal('timer'), seconds: z.number() }),
   z.object({ kind: z.literal('free') }),
+  z.object({ kind: z.literal('cards') }),
 ])
 
 const settings = z.object({
@@ -56,6 +57,7 @@ const round = z.object({
     z.object({ kind: z.literal('laps'), lap: z.number().int().positive(), total: z.number().int() }),
     z.object({ kind: z.literal('timer'), clock }),
     z.object({ kind: z.literal('free') }),
+    z.object({ kind: z.literal('cards') }),
   ]),
   ballots: z.array(
     z.object({ voterId: id, suspects: z.array(id), text: z.string().nullable() }),
@@ -66,7 +68,7 @@ const round = z.object({
 const result = z.object({
   roundId: id,
   wordId: id,
-  winner: z.enum(['crew', 'impostors']),
+  winner: z.enum(['crew', 'impostors']).nullable(),
   firstSpeakerId: id,
   impostorIds: z.array(id),
   caughtIds: z.array(id),
@@ -91,6 +93,8 @@ const phase = z.discriminatedUnion('name', [
     stage: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   }),
   plainPhase('ROUND_RESULT'),
+  plainPhase('PLAY'),
+  z.object({ name: z.literal('SOLUTION'), stage: z.union([z.literal(1), z.literal(2)]) }),
   plainPhase('BETWEEN_ROUNDS'),
   plainPhase('ROUND_VOIDED'),
   z.object({ name: z.literal('FINAL'), reason: z.enum(['complete', 'ended', 'group']) }),
@@ -121,7 +125,12 @@ const NEEDS_ROUND = new Set([
   'REVEAL_READY',
   'REVEAL',
   'ROUND_RESULT',
+  'PLAY',
+  'SOLUTION',
 ])
+
+/** Diese Phasen gibt es nur bei „Nur Karten“. */
+const CARDS_ONLY = new Set(['PLAY', 'SOLUTION'])
 
 /** Prüft Zusammenhänge, die ein reines Schema nicht erkennt. */
 function isCoherent(state: GameState): boolean {
@@ -138,13 +147,14 @@ function isCoherent(state: GameState): boolean {
     const people = [...entry.impostorIds, ...entry.caughtIds, ...entry.acceptedIds]
     if (!hasWord(entry.wordId) || !people.every((person) => known.has(person))) return false
     if (!ids.every((person) => entry.delta[person] !== undefined)) return false
+    if ((entry.winner === null) !== isCardsOnly(rules)) return false
   }
   if (new Set(results.map((entry) => entry.roundId)).size !== results.length) return false
 
   if (current.name === 'LOBBY') return active === null
   if (setupProblem(players, rules) !== null) return false
   if (NEEDS_ROUND.has(current.name) !== (active !== null)) return false
-  if (current.name === 'FINAL' && results.length === 0) return false
+  if (current.name === 'FINAL' && (results.length === 0 || isCardsOnly(rules))) return false
   if (!active) return true
 
   const { deal, ballots, talk } = active
@@ -152,7 +162,10 @@ function isCoherent(state: GameState): boolean {
   if (deal.settings.talk.kind !== talk.kind) return false
   if (talk.kind === 'laps' && talk.lap > talk.total) return false
   const scored = results.some((entry) => entry.roundId === deal.roundId)
-  if (scored !== (current.name === 'ROUND_RESULT')) return false
+  if (scored !== (current.name === 'ROUND_RESULT' || CARDS_ONLY.has(current.name))) return false
+  if (current.name !== 'DEAL_GATE' && CARDS_ONLY.has(current.name) !== isCardsOnly(deal.settings)) {
+    return false
+  }
   if (!scored && isGameOver(state)) return false
 
   const validBallots = ballots.every(

@@ -7,6 +7,7 @@ import { GameContext, type Game, type RoundStart } from './game-context.ts'
 import { createId, drawRound } from './game/draw.ts'
 import { createInitialState, reducer } from './game/reducer.ts'
 import type { GameState } from './game/types.ts'
+import { CardsSolution, PlayAtTable } from './screens/Cards.tsx'
 import { DealCard } from './screens/Deal.tsx'
 import { Lobby } from './screens/Lobby.tsx'
 import { MenuDialog } from './screens/MenuDialog.tsx'
@@ -204,6 +205,10 @@ export function App({ boot }: { boot: Boot }) {
         return <Reveal onMenu={openMenu} />
       case 'ROUND_RESULT':
         return <RoundResultScreen />
+      case 'PLAY':
+        return <PlayAtTable onMenu={openMenu} />
+      case 'SOLUTION':
+        return <CardsSolution stage={phase.stage} onMenu={openMenu} />
       case 'BETWEEN_ROUNDS':
         return <BetweenRounds />
       case 'ROUND_VOIDED':

@@ -39,7 +39,7 @@ function Following({ second, third, left }: { second: Player; third: Player; lef
   )
 }
 
-function Starter({ lap = 1 }: { lap?: number }) {
+export function Starter({ lap = 1 }: { lap?: number }) {
   const seats = useSeats(lap)
   return (
     <div className={styles.starter}>
@@ -91,6 +91,8 @@ export function Talk({ onMenu }: { onMenu: () => void }) {
       return <TimerTalk clock={talk.clock} onMenu={onMenu} />
     case 'free':
       return <FreeTalk onMenu={onMenu} />
+    case 'cards':
+      return null
   }
 }
 
