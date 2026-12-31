@@ -92,8 +92,20 @@ export function ticketsFor(state: GameState, wish: Wish): number[] {
   const starters = state.players.filter(({ id }) => id !== previous)
   tickets.push(middle(starters.findIndex(({ id }) => id === idOf(wish.first)), starters.length))
   const word = getWord(wish.wordId)
-  const options = word.hints.map((_, i) => i).filter((i) => i !== state.hintIndexByWord[word.id])
-  tickets.push(middle(options.indexOf(wish.hint ?? 0), options.length))
+  const recent = state.recentHintsByWord?.[word.id] ?? [state.hintIndexByWord[word.id]]
+  const all = word.hints.map((_, i) => i)
+  const fresh = all.filter((i) => !recent.includes(i))
+  const options = fresh.length ? fresh : all
+  const mode = state.settings.hints
+  if (mode === 'word' || mode === 'wordWithStarter') {
+    const number = wish.impostors.filter((name) => mode === 'word' || name !== wish.first).length
+    if (number) {
+      tickets.push(middle(wish.hint === undefined ? 0 : options.indexOf(wish.hint), options.length))
+      for (let i = 1; i < number; i++) tickets.push(0)
+    }
+  } else if (mode === 'sentence' && wish.impostors.length > 1) {
+    for (let i = 0; i < word.hints.length; i++) tickets.push(0)
+  }
 
   // Gegenprobe mit der echten Ziehung, bevor der Browser sie ausführt.
   const queue = [...tickets]
@@ -122,6 +134,21 @@ export async function start(page: Page) {
   await expect(intro.or(handover(page))).toBeVisible()
   if (await intro.isVisible()) await intro.click()
   await expect(handover(page)).toBeVisible()
+}
+
+/**
+ * Beginnt mit einem gespeicherten Spielstand, so wie nach einem Neuladen. Ein zweites Neuladen
+ * im selben Test behält den Stand, den die App inzwischen selbst geschrieben hat.
+ */
+export async function resume(page: Page, state: unknown) {
+  await page.addInitScript(
+    ([key, raw]) => {
+      if (!sessionStorage.getItem('gesetzt')) sessionStorage.setItem(key, raw)
+      sessionStorage.setItem('gesetzt', '1')
+    },
+    [SESSION_KEY, typeof state === 'string' ? state : JSON.stringify(state)] as const,
+  )
+  await page.goto('/')
 }
 
 /** Geschlossene Übergabe, wahlweise für eine bestimmte Person. */

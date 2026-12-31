@@ -80,7 +80,7 @@ export function CardsSolution({ stage, onMenu }: { stage: SolutionStage; onMenu:
   const { state } = useGame()
   const { deal } = state.round!
   const impostors = state.players.filter((player) => deal.impostorIds.includes(player.id))
-  const hints = [...new Set(Object.values(deal.hintByImpostor))].filter((hint) => hint !== null)
+  const hints = impostors.map((player) => deal.hintByImpostor[player.id] ?? null)
   const single = impostors.length === 1
   return (
     <Screen
@@ -119,15 +119,26 @@ export function CardsSolution({ stage, onMenu }: { stage: SolutionStage; onMenu:
             <p>{getCategoryOf(deal.wordId).label}</p>
           </div>
           <dl className={styles.facts}>
-            <div>
-              <dt>{single ? 'Impostor' : 'Impostoren'}</dt>
-              <dd className="name">{joinNames(impostors.map((player) => player.name))}</dd>
-            </div>
-            {hints.length > 0 && (
-              <div>
-                <dt>{hints.length === 1 ? 'Tipp' : 'Tipps'}</dt>
-                <dd>{hints.join(' · ')}</dd>
-              </div>
+            {single || hints.every((hint) => hint === null) ? (
+              <>
+                <div>
+                  <dt>{single ? 'Impostor' : 'Impostoren'}</dt>
+                  <dd className="name">{joinNames(impostors.map((player) => player.name))}</dd>
+                </div>
+                {hints[0] && (
+                  <div>
+                    <dt>Tipp</dt>
+                    <dd>{hints[0]}</dd>
+                  </div>
+                )}
+              </>
+            ) : (
+              impostors.map((player, i) => (
+                <div key={player.id}>
+                  <dt className="name">{player.name}</dt>
+                  <dd>{hints[i] ?? 'Ohne Tipp'}</dd>
+                </div>
+              ))
             )}
           </dl>
         </>

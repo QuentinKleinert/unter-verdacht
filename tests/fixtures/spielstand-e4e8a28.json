@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "phase": {
+    "name": "DEAL_GATE",
+    "index": 2,
+    "seen": false
+  },
+  "players": [
+    {
+      "id": "A",
+      "name": "Anna"
+    },
+    {
+      "id": "B",
+      "name": "Ben"
+    },
+    {
+      "id": "C",
+      "name": "Cem"
+    },
+    {
+      "id": "D",
+      "name": "Dana"
+    },
+    {
+      "id": "E",
+      "name": "Emil"
+    }
+  ],
+  "settings": {
+    "impostorCount": 2,
+    "roundLimit": 10,
+    "talk": {
+      "kind": "cards"
+    },
+    "hints": "word",
+    "revealCategory": false,
+    "categoryIds": [
+      "wohnen",
+      "kueche",
+      "essen",
+      "garten",
+      "naschen",
+      "tiere",
+      "natur",
+      "wetter",
+      "koerper",
+      "kleidung",
+      "schule",
+      "berufe",
+      "stadt",
+      "verkehr",
+      "urlaub",
+      "freizeit",
+      "sport",
+      "musik",
+      "feiern",
+      "film",
+      "technik",
+      "handwerk",
+      "aktionen",
+      "figuren",
+      "laender",
+      "sehenswert",
+      "snacks",
+      "exoten",
+      "spielzeug",
+      "geld",
+      "krimi",
+      "bad",
+      "gesund",
+      "frueher"
+    ],
+    "draw": "balanced",
+    "scoring": true,
+    "publicBallots": false
+  },
+  "talkMemory": {
+    "count": 2,
+    "seconds": 180
+  },
+  "usedWordIds": [
+    "koerper-12"
+  ],
+  "lastWordId": "koerper-12",
+  "hintIndexByWord": {
+    "koerper-12": 1
+  },
+  "results": [],
+  "round": {
+    "deal": {
+      "roundId": "t-altbestand",
+      "settings": {
+        "impostorCount": 2,
+        "roundLimit": 10,
+        "talk": {
+          "kind": "cards"
+        },
+        "hints": "word",
+        "revealCategory": false,
+        "categoryIds": [
+          "wohnen",
+          "kueche",
+          "essen",
+          "garten",
+          "naschen",
+          "tiere",
+          "natur",
+          "wetter",
+          "koerper",
+          "kleidung",
+          "schule",
+          "berufe",
+          "stadt",
+          "verkehr",
+          "urlaub",
+          "freizeit",
+          "sport",
+          "musik",
+          "feiern",
+          "film",
+          "technik",
+          "handwerk",
+          "aktionen",
+          "figuren",
+          "laender",
+          "sehenswert",
+          "snacks",
+          "exoten",
+          "spielzeug",
+          "geld",
+          "krimi",
+          "bad",
+          "gesund",
+          "frueher"
+        ],
+        "draw": "balanced",
+        "scoring": true,
+        "publicBallots": false
+      },
+      "wordId": "koerper-12",
+      "impostorIds": [
+        "C",
+        "D"
+      ],
+      "firstSpeakerId": "C",
+      "hintByImpostor": {
+        "C": "Platz",
+        "D": "Platz"
+      },
+      "hintIndex": 1
+    },
+    "talk": {
+      "kind": "cards"
+    },
+    "ballots": [],
+    "overrides": {}
+  },
+  "exampleSeen": false,
+  "rulesSeen": false,
+  "adjustment": null
+}

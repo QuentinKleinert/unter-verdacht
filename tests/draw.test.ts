@@ -6,11 +6,13 @@ import {
   drawRound,
   drawUniform,
   isConsistentDeal,
+  isRestorableDeal,
   planHints,
+  wordVersion,
 } from '../src/game/draw.ts'
 import { createInitialState, reducer } from '../src/game/reducer.ts'
 import { maxImpostors } from '../src/game/setup.ts'
-import type { HintMode, RoundResult } from '../src/game/types.ts'
+import type { Deal, HintMode, RoundResult } from '../src/game/types.ts'
 import { deal, fixedRng, lobby, people, playRound, run, seededRng } from '../src/test/helpers.ts'
 
 describe('Rollen', () => {
@@ -136,17 +138,78 @@ describe('Tipps', () => {
   const word = getWord('film-01')
   const settings = (hints: HintMode) => ({ ...createInitialState().settings, hints })
 
-  it.each<[HintMode, string | null, string | null]>([
-    ['none', null, null],
-    ['starterOnly', word.starter, null],
-    ['word', word.hints[0], word.hints[0]],
-    ['wordWithStarter', word.starter, word.hints[0]],
-    ['sentence', word.starter, word.starter],
-  ])('%s', (mode, whenStarting, otherwise) => {
-    const plan = planHints(settings(mode), word, ['C', 'D'], 'C', undefined, () => 0)
-    expect(plan.hintByImpostor).toEqual({ C: whenStarting, D: otherwise })
-    const crewStarts = planHints(settings(mode), word, ['C', 'D'], 'A', undefined, () => 0)
-    expect(crewStarts.hintByImpostor).toEqual({ C: otherwise, D: otherwise })
+  it('verteilt drei verschiedene Wörter und hält die Starthilfe getrennt', () => {
+    const plan = (mode: HintMode, first: string) =>
+      planHints(settings(mode), word, ['C', 'D', 'E'], first, undefined, () => 0)
+    const [C, D, E] = word.hints
+    expect(plan('word', 'C').hintByImpostor).toEqual({ C, D, E })
+    expect(plan('wordWithStarter', 'A').hintByImpostor).toEqual({ C, D, E })
+    expect(plan('wordWithStarter', 'D').hintByImpostor).toEqual({ C, D: word.starter, E: D })
+    expect(plan('starterOnly', 'D').hintByImpostor).toEqual({ C: null, D: word.starter, E: null })
+    expect(plan('starterOnly', 'A').hintByImpostor).toEqual({ C: null, D: null, E: null })
+    expect(plan('none', 'C').hintByImpostor).toEqual({ C: null, D: null, E: null })
+    const questions = plan('sentence', 'A')
+    expect(new Set(Object.values(questions.hintByImpostor)).size).toBe(3)
+    expect(questions.hintIndex).toBeNull()
+    expect(planHints(settings('sentence'), word, ['C'], 'A', undefined, () => 0)
+      .hintByImpostor.C).toBe(word.starter)
+  })
+
+  it('nutzt alle übrigen Tipps vor den zuletzt gesehenen, dann den ganzen Vorrat', () => {
+    const short = getWord('wohnen-02')
+    const players = people(short.hints.length + 1).map((player) => player.id)
+    const plan = planHints(settings('word'), short, players, 'A', 0, () => 0, [0, 1])
+    const tips = players.map((id) => plan.hintByImpostor[id])
+    expect(tips.slice(0, -1)).toEqual([...short.hints.slice(2), ...short.hints.slice(0, 2)])
+    expect(short.hints).toContain(tips.at(-1))
+  })
+
+  it.each([
+    ['musik-21', 'Saxofon'],
+    ['koerper-12', 'Ellbogen'],
+  ])('gibt drei Impostoren bei %s (%s) drei verschiedene passende Tipps', (id, solution) => {
+    const chosen = getWord(id)
+    expect(chosen.word).toBe(solution)
+    const group = ['A', 'B', 'C']
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const plan = planHints(settings('word'), chosen, group, seed % 2 ? 'A' : 'X', undefined, seededRng(seed))
+      const tips = Object.values(plan.hintByImpostor)
+      expect(new Set(tips).size).toBe(3)
+      expect(tips.every((tip) => tip !== null && chosen.hints.includes(tip))).toBe(true)
+      // Kommt das Wort später noch einmal, sieht niemand einen der drei letzten Tipps.
+      const recent = tips.map((tip) => chosen.hints.indexOf(tip!))
+      const again = planHints(settings('word'), chosen, group, 'X', recent[0], seededRng(seed + 1), recent)
+      expect(Object.values(again.hintByImpostor).some((tip) => tips.includes(tip))).toBe(false)
+    }
+  })
+
+  it('stellt Satzfragen wie im Turnierplan zusammen, ohne Paar doppelt zu vergeben', () => {
+    const terms = (question: string | null) => [...question!.matchAll(/„([^“]+)“/gu)].map((m) => m[1]!)
+    for (const id of ['musik-21', 'koerper-12', 'film-01']) {
+      const chosen = getWord(id)
+      const size = chosen.hints.length
+      const perTurn = Math.floor(size / 2)
+      const total = (size * (size - 1)) / 2
+      const group = people(total).map((player) => player.id)
+      const plan = planHints(settings('sentence'), chosen, group, 'X', undefined, seededRng(size))
+      const pairs = group.map((person) => terms(plan.hintByImpostor[person]!))
+      expect(new Set(pairs.map((pair) => [...pair].sort().join('|'))).size).toBe(total)
+      // In jedem Durchgang kommt jedes Tippwort höchstens einmal vor.
+      for (let from = 0; from < total; from += perTurn) {
+        const turn = pairs.slice(from, from + perTurn).flat()
+        expect(new Set(turn).size).toBe(turn.length)
+      }
+    }
+  })
+
+  it('verteilt an sehr große Gruppen immer den ganzen Vorrat, bevor sich etwas wiederholt', () => {
+    const size = word.hints.length
+    const group = people(size * 2 + 3).map((player) => player.id)
+    const plan = planHints(settings('word'), word, group, 'X', undefined, seededRng(4))
+    const tips = group.map((person) => plan.hintByImpostor[person])
+    expect(new Set(tips.slice(0, size)).size).toBe(size)
+    expect(new Set(tips.slice(size, size * 2)).size).toBe(size)
+    expect(new Set(tips.slice(size * 2)).size).toBe(3)
   })
 
   it('nimmt bei erneuter Ziehung ein anderes Tippwort', () => {
@@ -169,6 +232,53 @@ describe('Tipps', () => {
     const started = run(silent, { type: 'START', deal: deal(silent, seededRng(2)) })
     expect(started.hintIndexByWord).toEqual({})
     expect(Object.values(started.round!.deal.hintByImpostor)).toEqual([null])
+  })
+})
+
+describe('Zuteilung aus einer früheren Fassung', () => {
+  const state = lobby(people(5), { hints: 'word', impostorCount: 2 })
+  const ids = state.players.map((player) => player.id)
+  const fresh = deal(state, seededRng(6))
+  const [first, second] = fresh.impostorIds as [string, string]
+  const old = (tips: Record<string, string | null>, patch: Partial<Deal> = {}): Deal => {
+    return { ...structuredClone(fresh), wordVersion: undefined, hintByImpostor: tips, ...patch }
+  }
+
+  it('trägt den Stand des Wortes und bleibt für diesen Stand streng', () => {
+    expect(fresh.wordVersion).toBe(wordVersion(getWord(fresh.wordId)))
+    expect(isRestorableDeal(fresh, ids)).toBe(true)
+    const same = structuredClone(fresh)
+    same.hintByImpostor[second] = same.hintByImpostor[first]!
+    expect(isRestorableDeal(same, ids)).toBe(false)
+  })
+
+  it('erlaubt alte Tipps nur beim Laden, nie für eine neue Runde', () => {
+    const removed = old({ [first]: 'Altwort', [second]: 'Altwort' }, { hintIndex: 4 })
+    expect(isRestorableDeal(removed, ids)).toBe(true)
+    expect(isConsistentDeal(removed, ids)).toBe(false)
+    expect(run(state, { type: 'START', deal: removed }).phase.name).toBe('LOBBY')
+    expect(isRestorableDeal({ ...removed, wordVersion: 'früher' }, ids)).toBe(true)
+  })
+
+  it('lehnt auch alte Zuteilungen ab, wenn Rollen nicht passen oder ein Tipp verrät', () => {
+    const { word } = getWord(fresh.wordId)
+    for (const tips of [
+      { [first]: 'Altwort', [second]: word },
+      { [first]: 'Altwort', [second]: `Das ist ${word}!` },
+      { [first]: 'Altwort', [second]: null },
+      { [first]: 'Altwort', [second]: ' ' },
+      { [first]: 'Altwort', [second]: 'x'.repeat(161) },
+      { [first]: 'Altwort' },
+      { [first]: 'Altwort', fremd: 'Altwort' },
+    ]) {
+      expect(isRestorableDeal(old(tips), ids), JSON.stringify(tips)).toBe(false)
+    }
+    const both = { [first]: 'Altwort', [second]: 'Altwort' }
+    expect(isRestorableDeal(old(both, { wordId: 'weg-01' }), ids)).toBe(false)
+    expect(isRestorableDeal(old(both, { firstSpeakerId: 'fremd' }), ids)).toBe(false)
+    const silent = { ...fresh.settings, hints: 'none' as const }
+    expect(isRestorableDeal(old(both, { settings: silent }), ids)).toBe(false)
+    expect(isRestorableDeal(old({ [first]: null, [second]: null }, { settings: silent }), ids)).toBe(true)
   })
 })
 

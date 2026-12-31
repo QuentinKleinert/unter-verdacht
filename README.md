@@ -6,7 +6,7 @@ wird. Die Crew kennt das geheime Wort, die Impostoren nicht. Kein Konto, kein Se
 **Jetzt spielen: <https://unter-verdacht.vercel.app>**
 
 - 3 oder mehr Personen, bis zu knapp der Hälfte davon Impostoren
-- 1.240 Wörter in 44 Kategorien, jeweils mit fünf Tippwörtern und einer Starthilfe
+- 1.328 Wörter in 44 Kategorien, jeweils mit 20 bis 26 Tippwörtern und einer Starthilfe
 - „Einfach zocken“ ohne Abstimmung und Punkte, oder mit Hinweisrunden, Timer, Abstimmung und Rangliste
 - fünf Tippstufen, vom ganzen Satz bis gar nichts
 - läuft auf Smartphone, Tablet und Laptop, hoch und quer, per Finger, Maus oder Tastatur
@@ -37,6 +37,22 @@ Danach <http://localhost:5173> öffnen. Zum Ausprobieren auf dem eigenen Handy i
    die Crew ein Tarnwort. So merkt niemand am Tippen, wer gerade rät. Tarnwörter geben keine Punkte.
 5. **Auflösung.** Erst die Stimmen, dann die Rollen, dann das Wort. Lösungsversuche lassen sich von
    Hand anders werten, bevor das Ergebnis bestätigt wird.
+
+### Tipps für mehrere Impostoren
+
+Bei „Ein Wort“ zieht jede Person ein eigenes Tippwort. Bei „Wort + Starthilfe“ erhält ein
+Impostor, der anfängt, stattdessen den Hilfssatz. Erst wenn alle Tippwörter vergeben sind,
+beginnt ein neuer Durchgang. Kommt derselbe Begriff wieder, werden die zuletzt gezeigten
+Tippwörter nach Möglichkeit zurückgestellt.
+
+Bei „Kurzer Satz“ sieht ein einzelner Impostor den Hilfssatz. Spielen mehrere mit, erhält
+jeder eine Frage mit zwei Tippwörtern. Die Paare überschneiden sich erst, wenn alle Wörter
+einmal verteilt sind. Zwei Wörter verraten mehr als eins, diese Stufe ist also die leichtere.
+
+Bei „Nur Starthilfe“ sieht ausschließlich ein startender Impostor den Satz. „Aus“ lässt alle
+Impostoren ohne Tipp spielen.
+
+In der Auflösung steht bei mehreren Impostoren neben jedem Namen der Tipp dieser Person.
 
 ### Einfach zocken
 
@@ -107,15 +123,20 @@ Der Wortschatz liegt in `src/data/Impostor-Wortschatz.json`. Ein Eintrag sieht s
   "id": "wohnen-01",
   "word": "Sofa",
   "aliases": ["Couch"],
-  "hints": ["Sonntag", "Besuch", "Fernsehen", "Ecke", "Faulenzen"],
-  "starter": "Hier rückt man manchmal zusammen."
+  "hints": ["Polster", "Lehne", "Fernsehen", "Wohnzimmer", "Faulenzen", "Kissen",
+            "Nickerchen", "Sitzplatz", "Ausziehen", "Kuscheln", "Gäste", "Stoff",
+            "Leder", "Bequem", "Ecke", "Sitzmöbel", "Liegen", "Decke", "Armlehne", "Durchsitzen"],
+  "starter": "Hier verschwinden Fernbedienungen gerne zwischen den Polstern."
 }
 ```
 
 - `id` muss eindeutig sein und mit der ID der Kategorie beginnen. An ihr erkennt eine laufende Partie
   gespielte Wörter, also nachträglich nicht ändern.
-- `hints` braucht mindestens zwei einzelne Wörter, üblich sind fünf. `starter` ist ein vollständiger Satz
-  mit höchstens zwölf Wörtern. Keins davon darf die Lösung enthalten.
+- `hints` enthält mindestens 20 einzelne, unterschiedliche Begriffe, die Prüfung weist weniger ab. Gut ist
+  ein Tipp, wenn schon der erste Gedanke dazu zum Thema passt, aber noch mehrere Lösungen denkbar sind.
+- `starter` ist ein vollständiger Satz mit höchstens zwölf Wörtern. Weder Tipp noch Starthilfe darf die
+  Lösung enthalten.
+- Tipps dürfen sich jederzeit ändern. Eine schon ausgeteilte Runde behält nach dem Laden ihre alten Karten.
 - `aliases` gelten beim Lösungsversuch ebenfalls als richtig.
 - `defaultOn` an der Kategorie bestimmt, ob sie zum Familienmix gehört.
 
@@ -166,18 +187,20 @@ Bleibt die Seite weiß, zuerst Root Directory, Output Directory und die Browserk
 
 ## Prüfstand
 
-Stand 29. Dezember 2026.
+Automatische Prüfungen vom 31. Dezember 2026. Die Handprüfung und der Lauf gegen die veröffentlichte
+Seite stammen vom 29. Dezember 2026, also aus der Fassung vor den persönlichen Tipps.
 
 **Automatisch geprüft**
 
-- 177 Vitest-Prüfungen, darunter die mitgelieferten Prüffälle und mindestens 1.000 reproduzierbare
+- 197 Vitest-Prüfungen, darunter die mitgelieferten Prüffälle und mindestens 1.000 reproduzierbare
   Ziehungen über verschiedene Gruppengrößen.
-- 87 Browserprüfungen in Chromium und WebKit mit simulierter Berührung: Standardpartie mit zehn Wertungen
-  und Revanche, zwei Impostoren, „Einfach zocken“, Spiel ohne Tipps, Unterbrechung und Neuladen, Timer
-  und freie Runde, Abbruch, Spiel ohne Netz, gesperrter Speicher, beschädigte Spielstände. Der Test mit
-  zwei Fingern läuft nur in Chromium.
+- 105 Browserprüfungen in Chromium und WebKit mit simulierter Berührung: Standardpartie mit zehn Wertungen
+  und Revanche, zwei und drei Impostoren, „Einfach zocken“, ein Spielstand der früheren Fassung, Spiel
+  ohne Tipps, Unterbrechung und Neuladen, Timer und freie Runde, Abbruch, Spiel ohne Netz, gesperrter
+  Speicher, beschädigte Spielstände. Der Test mit zwei Fingern läuft nur in Chromium.
 - Alle Ansichten bei 320×568, 390×844, 844×390, 750×292, 768×1024, 1024×768 und 1366×1024, dazu mit
-  150 % Schriftgröße, langen Namen und 50 Personen. Kontraste und Rollen prüft axe.
+  150 % Schriftgröße, langen Namen, den längsten Satzfragen und 50 Personen mit 24 Impostoren. Kontraste
+  und Rollen prüft axe.
 - Die ganzen Partien zusätzlich gegen <https://unter-verdacht.vercel.app>, ebenfalls in beiden Browsern,
   einschließlich einer Runde ohne Netz.
 

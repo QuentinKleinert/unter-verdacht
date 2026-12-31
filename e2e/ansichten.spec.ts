@@ -1,4 +1,8 @@
 import type { Page } from '@playwright/test'
+import { allCategoryIds, getWord, wordsIn } from '../src/data/catalog.ts'
+import { drawRound, wordVersion } from '../src/game/draw.ts'
+import { reducer, toSnapshot } from '../src/game/reducer.ts'
+import { dealAllCards, lobby, seededRng } from '../src/test/helpers.ts'
 import { inspect } from './layout.ts'
 import {
   button,
@@ -8,6 +12,7 @@ import {
   heading,
   lid,
   openLobby,
+  resume,
   rig,
   SESSION_KEY,
   skipStepLock,
@@ -25,6 +30,8 @@ import {
 
 const LANG = 'Anna-Magdalena von Hohenstein'
 const people = [LANG, 'Ben', 'Zoë', 'Dana', 'Emil', 'Jean-Luc']
+
+const allWords = wordsIn(allCategoryIds)
 
 const sizes = [
   { id: '320x568', width: 320, height: 568 },
@@ -282,6 +289,77 @@ for (const size of sizes.filter(({ id }) => ['320x568', '390x844', '750x292', '7
   test(`Einfach zocken bei ${size.id}`, async ({ page, browserName }) => {
     await page.setViewportSize(size)
     await cardsTour(page, `${browserName}-${size.id}`)
+  })
+}
+
+/** Laufende Runde „Einfach zocken“ mit fester Verteilung, ohne alle Karten einzeln weiterzureichen. */
+function cardsRound(names: string[], wordId: string, impostorIds: string[], tips: string[]) {
+  const players = names.map((name, i) => ({ id: `p${i + 1}`, name }))
+  const table = lobby(players, {
+    hints: 'sentence',
+    impostorCount: impostorIds.length,
+    talk: { kind: 'cards' },
+  })
+  const word = getWord(wordId)
+  const deal = {
+    roundId: 'r-ansicht',
+    settings: table.settings,
+    wordId,
+    impostorIds,
+    firstSpeakerId: 'p1',
+    hintByImpostor: Object.fromEntries(impostorIds.map((id, i) => [id, tips[i]!])),
+    hintIndex: null,
+    wordVersion: wordVersion(word),
+  }
+  return reducer(table, { type: 'START', deal })
+}
+
+const pairOf = (wordId: string, a: string, b: string) => {
+  const { hints } = getWord(wordId)
+  const [first, second] = [a, b].sort((x, y) => hints.indexOf(x) - hints.indexOf(y))
+  return `Was verbindet „${first}“ und „${second}“?`
+}
+
+for (const size of sizes.filter(({ id }) => ['320x568', '750x292', '390x844'].includes(id))) {
+  test(`Längste Satzfragen bei ${size.id}`, async ({ page, browserName }) => {
+    await page.setViewportSize(size)
+    // Das längste Paar im Bestand und das Paar mit dem längsten einzelnen Wort.
+    const longest = allWords
+      .map(({ id, hints }) => ({ id, top: [...hints].sort((a, b) => b.length - a.length) }))
+      .sort((a, b) => (b.top[0]! + b.top[1]!).length - (a.top[0]! + a.top[1]!).length)[0]!
+    const [a, b, c] = longest.top as [string, string, string]
+    const tips = [pairOf(longest.id, a, b), pairOf(longest.id, a, c)]
+    await resume(page, toSnapshot(cardsRound([LANG, 'Ben', 'Cem', 'Dana', 'Emil'], longest.id, ['p1', 'p2'], tips)))
+    const release = await dragOpen(page)
+    const shown = page.getByText(tips[0]!, { exact: true })
+    await expect(shown).toBeVisible()
+    await inspect(page, '90-satzfrage', `${browserName}-${size.id}`)
+    await release()
+    await expect(shown).toHaveCount(0)
+  })
+
+  test(`Auflösung mit 24 Impostoren bei ${size.id}`, async ({ page, browserName }) => {
+    await page.setViewportSize(size)
+    await skipStepLock(page)
+    const names = [LANG, ...Array.from({ length: 49 }, (_, i) => `Gast ${i + 2}`)]
+    const base = lobby(names.map((name, i) => ({ id: `p${i + 1}`, name })), {
+      hints: 'sentence',
+      impostorCount: 24,
+      talk: { kind: 'cards' },
+    })
+    const outcome = drawRound(base, 'r-gross', seededRng(12))
+    if (!outcome.ok) throw new Error('Wortvorrat erschöpft')
+    const state = dealAllCards(reducer(base, { type: 'START', deal: outcome.deal }))
+    await resume(page, toSnapshot(state))
+    await button(page, 'Impostoren zeigen').click()
+    await inspect(page, '91-viele-impostoren', `${browserName}-${size.id}`)
+    await button(page, 'Wort zeigen').click()
+    await expect(page.locator('dl > div')).toHaveCount(24)
+    const last = page.locator('dl > div').last()
+    await last.scrollIntoViewIfNeeded()
+    await expect(last).toBeInViewport()
+    await inspect(page, '92-viele-tipps', `${browserName}-${size.id}`)
+    await expect(button(page, 'Nächste Runde')).toBeInViewport()
   })
 }
 

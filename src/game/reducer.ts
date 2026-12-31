@@ -62,12 +62,20 @@ function beginRound(state: GameState, deal: Deal): GameState {
     deal.hintIndex === null
       ? state.hintIndexByWord
       : { ...state.hintIndexByWord, [deal.wordId]: deal.hintIndex }
+  let recentHintsByWord = state.recentHintsByWord
+  if (deal.hintIndex !== null) {
+    const { hints } = getWord(deal.wordId)
+    const assigned = new Set(Object.values(deal.hintByImpostor))
+    const recent = hints.flatMap((hint, i) => (assigned.has(hint) ? [i] : []))
+    recentHintsByWord = { ...recentHintsByWord, [deal.wordId]: recent }
+  }
   return {
     ...state,
     phase: { name: 'DEAL_GATE', index: 0, seen: false },
     usedWordIds: [...state.usedWordIds, deal.wordId],
     lastWordId: deal.wordId,
     hintIndexByWord,
+    recentHintsByWord,
     exampleSeen: false,
     adjustment: null,
     round: { deal, talk: initialTalk(deal.settings.talk), ballots: [], overrides: {} },

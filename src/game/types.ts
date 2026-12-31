@@ -53,8 +53,10 @@ export type Deal = {
   impostorIds: PlayerId[]
   firstSpeakerId: PlayerId
   hintByImpostor: Record<PlayerId, string | null>
-  /** Gezogenes Tippwort. `null`, wenn in dieser Runde niemand ein Tippwort sieht. */
+  /** Index des ersten gezogenen Tippworts. `null`, wenn in dieser Runde niemand ein Tippwort sieht. */
   hintIndex: number | null
+  /** Fassung des Wortes beim Austeilen. Fehlt bei Runden aus früheren Versionen der App. */
+  wordVersion?: string
 }
 
 export type RoundResult = {
@@ -131,6 +133,8 @@ export type GameState = {
   usedWordIds: string[]
   lastWordId: string | null
   hintIndexByWord: Record<string, number>
+  /** Alle zuletzt für dieses Wort verteilten Tippwort-Indizes. Fehlt bei früheren Partien. */
+  recentHintsByWord?: Record<string, number[]>
   /** Bestätigte Spielrunden. Punkte und Rolleneinsätze werden nur hieraus berechnet. */
   results: RoundResult[]
   round: ActiveRound | null

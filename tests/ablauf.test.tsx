@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { categories, countWords, familyCategoryIds, wordsIn } from '../src/data/catalog.ts'
+import { categories, countWords, familyCategoryIds, getWord, wordsIn } from '../src/data/catalog.ts'
+import { planHints } from '../src/game/draw.ts'
 import { reducer } from '../src/game/reducer.ts'
 import type { GameState } from '../src/game/types.ts'
 import { STEP_LOCK_MS } from '../src/hooks.ts'
@@ -14,6 +15,7 @@ import {
   playRound,
   seededRng,
   talkToVote,
+  voteAll,
 } from '../src/test/helpers.ts'
 import { renderApp } from '../src/test/render-app.tsx'
 
@@ -37,8 +39,7 @@ function started(patch = {}): GameState {
     wordId: 'film-01',
     impostorIds: ['C'],
     firstSpeakerId: 'C',
-    hintByImpostor: { C: 'Am Boden bleiben oft harte Reste.' },
-    hintIndex: null,
+    ...planHints(table.settings, getWord('film-01'), ['C'], 'C', undefined, () => 0),
   })
   return reducer(table, { type: 'START', deal: fixed })
 }
@@ -308,6 +309,116 @@ describe('Erschöpfter Wortvorrat', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     tap('Nächste Runde')
     expect(passTo('Anna')).toBeInTheDocument()
+  })
+})
+
+describe('Mehrere Impostoren', () => {
+  const group = people(7)
+  const impostorIds = ['p2', 'p4', 'p7']
+
+  /** Drei Impostoren, das gewünschte Wort und die echte Tippverteilung. */
+  const threeWith = (wordId: string, firstSpeakerId: string, patch = {}) => {
+    const table = lobby(group, { hints: 'word', impostorCount: 3, ...patch })
+    const plan = planHints(table.settings, getWord(wordId), impostorIds, firstSpeakerId, undefined, seededRng(21))
+    const fixed = deal(table, seededRng(1), { wordId, impostorIds, firstSpeakerId, ...plan })
+    return reducer(table, { type: 'START', deal: fixed })
+  }
+
+  it.each([
+    ['Saxofon', 'musik-21', 'p2', 'Impostor fängt an'],
+    ['Saxofon', 'musik-21', 'p1', 'Crew fängt an'],
+    ['Ellbogen', 'koerper-12', 'p4', 'Impostor fängt an'],
+    ['Ellbogen', 'koerper-12', 'p3', 'Crew fängt an'],
+  ])('zeigt bei %s (%s, Start %s) auf drei Karten drei Tipps: %s', (solution, wordId, first) => {
+    vi.useFakeTimers()
+    const state = threeWith(wordId, first)
+    const { hintByImpostor } = state.round!.deal
+    renderApp(state)
+    unlock()
+    const seen: string[] = []
+    for (const player of group) {
+      // Vor dem Aufdecken steht nirgends im Dokument eine Rolle, die Lösung oder ein Tipp.
+      expect(document.body.innerHTML).not.toContain(solution)
+      expect(secretLabel()).toBeNull()
+      revealByTap(player.name)
+      const card = secretLabel()!.parentElement!
+      const own = hintByImpostor[player.id]
+      if (own === undefined) expect(card).toHaveTextContent(solution)
+      else {
+        expect(card).toHaveTextContent(own!)
+        expect(card).not.toHaveTextContent(solution)
+        seen.push(own!)
+      }
+      // Fremde Tipps bleiben auch bei offener Karte unsichtbar.
+      for (const [id, tip] of Object.entries(hintByImpostor)) {
+        if (id !== player.id) expect(card.textContent).not.toContain(tip)
+      }
+      tap('Verdecken')
+      unlock()
+      tap('Verdeckt weitergeben')
+      unlock()
+    }
+    expect(new Set(seen).size).toBe(3)
+  })
+
+  it('ordnet bei „Einfach zocken“ jeden Tipp der richtigen Person zu', () => {
+    vi.useFakeTimers()
+    const state = threeWith('musik-21', 'p1', { talk: { kind: 'cards' } })
+    renderApp(dealAllCards(state))
+    act(() => vi.advanceTimersByTime(1200))
+    tap('Impostoren zeigen')
+    for (const tip of Object.values(state.round!.deal.hintByImpostor)) {
+      expect(document.body.innerHTML).not.toContain(tip)
+    }
+    unlock()
+    tap('Wort zeigen')
+    const rows = screen.getAllByRole('term').map((term) => [
+      term.textContent,
+      term.nextElementSibling!.textContent,
+    ])
+    expect(rows).toEqual(
+      group
+        .filter(({ id }) => impostorIds.includes(id))
+        .map(({ id, name }) => [name, state.round!.deal.hintByImpostor[id]]),
+    )
+  })
+
+  it('nennt bei „Nur Starthilfe“, wer ohne Tipp gespielt hat, und bei „Aus“ nur die Namen', () => {
+    vi.useFakeTimers()
+    const table = threeWith('musik-21', 'p4', { talk: { kind: 'cards' }, hints: 'starterOnly' })
+    const { unmount } = renderApp(dealAllCards(table))
+    act(() => vi.advanceTimersByTime(1200))
+    tap('Impostoren zeigen')
+    unlock()
+    tap('Wort zeigen')
+    expect(screen.getAllByText('Ohne Tipp')).toHaveLength(2)
+    expect(screen.getByText(getWord('musik-21').starter)).toBeInTheDocument()
+    unmount()
+
+    renderApp(dealAllCards(threeWith('musik-21', 'p4', { talk: { kind: 'cards' }, hints: 'none' })))
+    act(() => vi.advanceTimersByTime(1200))
+    tap('Impostoren zeigen')
+    unlock()
+    tap('Wort zeigen')
+    expect(screen.queryByText('Ohne Tipp')).toBeNull()
+    expect(screen.getAllByRole('term').map((term) => term.textContent)).toEqual(['Impostoren'])
+  })
+
+  it('zeigt nach der Abstimmung bei jedem Versuch den eigenen Tipp', () => {
+    vi.useFakeTimers()
+    const state = threeWith('koerper-12', 'p1')
+    renderApp(voteAll(talkToVote(dealAllCards(state))))
+    unlock()
+    for (const step of ['Stimmen zeigen', 'Rollen aufdecken', 'Wort und Versuche zeigen']) {
+      expect(document.body.innerHTML).not.toContain('Ellbogen')
+      tap(step)
+      unlock()
+    }
+    for (const [id, tip] of Object.entries(state.round!.deal.hintByImpostor)) {
+      const name = group.find((player) => player.id === id)!.name
+      const row = screen.getByRole('group', { name: `Versuch von ${name}` }).closest('li')!
+      expect(row).toHaveTextContent(`Tipp: ${tip}`)
+    }
   })
 })
 

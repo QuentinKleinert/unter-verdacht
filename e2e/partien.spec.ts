@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import published from '../tests/fixtures/spielstand-e4e8a28.json' with { type: 'json' }
 import {
   button,
   calm,
@@ -13,6 +14,7 @@ import {
   lid,
   lidBox,
   openLobby,
+  resume,
   revealAll,
   rig,
   SESSION_KEY,
@@ -45,7 +47,7 @@ test('Standardpartie: Situation A, zehn Wertungen und Revanche', async ({ page }
   for (const { name, text } of cards) {
     expect(text).toContain(name === 'Cem' ? STARTHILFE : 'Popcorn')
     if (name === 'Cem') expect(text).not.toContain('Popcorn')
-    else expect(text).not.toMatch(/Impostor|Rascheln|Abend|Boden/)
+    else expect(text).not.toMatch(/Impostor|Rascheln|Kino|Boden/)
   }
 
   // Erst jetzt ist die Startperson öffentlich. Wort, Tipp und Kategorie bleiben verborgen.
@@ -253,7 +255,9 @@ test('Zwei Impostoren: Situation C mit richtigem Versuch von Dana', async ({ pag
   }
   for (const [name, other] of [['Cem', 'Dana'], ['Dana', 'Cem']] as const) {
     expect(cards[name]).toContain('Dein Tipp')
-    expect(cards[name]).toContain('Rascheln')
+    expect(cards[name]).toContain(name === 'Cem' ? 'Rascheln' : 'Kino')
+    expect(cards[name]).not.toContain(name === 'Cem' ? 'Kino' : 'Rascheln')
+    expect(cards[name]).not.toContain('Popcorn')
     expect(cards[name]).not.toContain(other)
   }
 
@@ -297,7 +301,7 @@ test.describe('Ohne Tipps', () => {
       await expect(button(page, 'Verdecken')).toBeFocused()
       const text = await page.locator('body').innerText()
       expect(text).toContain(name === 'Ben' ? 'Kein Tipp' : 'Popcorn')
-      expect(text).not.toMatch(/Kategorie|Film & Fernsehen|Boden|Rascheln|Abend/)
+      expect(text).not.toMatch(/Kategorie|Film & Fernsehen|Boden|Rascheln|Kino/)
       if (name === 'Ben') expect(text).toContain('Hör gut zu und bluffe.')
       await page.keyboard.press('Escape')
       await expect(page.getByText(/^(Crewmate|Impostor)$/)).toHaveCount(0)
@@ -481,6 +485,76 @@ test('Einfach zocken: drei Runden ohne Abstimmung, dann zurück in die Lobby', a
   expect(back.usedWordIds).toHaveLength(3)
 })
 
+for (const [solution, wordId, first] of [
+  ['Saxofon', 'musik-21', 'Ben'],
+  ['Ellbogen', 'koerper-12', 'Anna'],
+] as const) {
+  test(`Drei Impostoren bei „${solution}“: drei Karten, drei Tipps, auch nach Neuladen`, async ({ page }) => {
+    await calm(page)
+    await skipStepLock(page)
+    await openLobby(page, [...familie, 'Fee', 'Gül'])
+    await button(page, /^Einfach zocken/).click()
+    await button(page, 'Impostoren erhöhen').click()
+    await button(page, 'Impostoren erhöhen').click()
+    const impostors = ['Ben', 'Dana', 'Gül']
+    await rig(page, { wordId, impostors, first })
+    await start(page)
+    const original = await deal(page)
+    const { players } = await snapshot(page)
+    const tipOf = (name: string) =>
+      original.hintByImpostor[players.find((player) => player.name === name)!.id]!
+    expect(new Set(impostors.map(tipOf)).size).toBe(3)
+
+    for (const { name } of players) {
+      if (name === 'Dana') {
+        // Neu laden bei offener Karte: Dana ist weiter dran und sieht danach dieselbe Karte.
+        await tapOpen(page, name)
+        await expect(page.getByText(tipOf(name), { exact: true })).toBeVisible()
+        await page.reload()
+        await expect(handover(page, name)).toBeVisible()
+        expect(await everythingInPage(page)).not.toContain(tipOf(name))
+        expect(await deal(page)).toEqual(original)
+      }
+      const card = await viewCard(page, name === 'Gül' ? 'drag' : 'tap')
+      expect(card.name).toBe(name)
+      const expected = impostors.includes(name) ? tipOf(name) : solution
+      expect(card.text).toContain(expected)
+      for (const other of [solution, ...impostors.map(tipOf)]) {
+        if (other !== expected) expect(card.text.split('\n')).not.toContain(other)
+      }
+    }
+
+    await button(page, 'Impostoren zeigen').click()
+    expect(await everythingInPage(page)).not.toContain(solution)
+    await button(page, 'Wort zeigen').click()
+    for (const name of impostors) {
+      const row = page.locator('dl > div').filter({ has: page.getByText(name, { exact: true }) })
+      await expect(row).toContainText(tipOf(name))
+    }
+  })
+}
+
+test('Spielstand der früheren Fassung: laufende Runde geht mit denselben Karten weiter', async ({ page }) => {
+  await calm(page)
+  await skipStepLock(page)
+  await resume(page, published)
+  await expect(handover(page, 'Cem')).toBeVisible()
+  await expect(page.getByText(/ließ sich nicht wiederherstellen/)).toHaveCount(0)
+  // Damals bekamen beide denselben Tipp, den es inzwischen nicht mehr gibt.
+  expect((await viewCard(page)).text).toContain('Platz')
+  await page.reload()
+  expect(await deal(page)).toEqual(published.round.deal)
+  expect((await viewCard(page)).text).toContain('Platz')
+  expect((await viewCard(page)).text).toContain('Ellbogen')
+  await button(page, 'Impostoren zeigen').click()
+  await button(page, 'Wort zeigen').click()
+  await expect(page.getByText('Platz', { exact: true })).toHaveCount(2)
+  await button(page, 'Nächste Runde').click()
+  await expect(handover(page, 'Anna')).toBeVisible()
+  const next = Object.values((await deal(page)).hintByImpostor)
+  expect(new Set(next).size).toBe(2)
+})
+
 test('Abbruch: Runde ersetzen, vorzeitig beenden, Daten löschen', async ({ page }) => {
   await calm(page)
   await openLobby(page, ['Anna', 'Ben', 'Cem'])
@@ -591,14 +665,7 @@ for (const [name, value] of [
   ['leeres Objekt', '{}'],
 ] as const) {
   test(`Ungültiger Spielstand (${name}) führt mit Hinweis in die Lobby`, async ({ page }) => {
-    await page.addInitScript(
-      ([key, raw]) => {
-        if (!sessionStorage.getItem('gesetzt')) sessionStorage.setItem(key, raw)
-        sessionStorage.setItem('gesetzt', '1')
-      },
-      [SESSION_KEY, value] as const,
-    )
-    await page.goto('/')
+    await resume(page, value)
     await expect(page.getByText(/ließ sich nicht wiederherstellen/)).toBeVisible()
     await expect(heading(page, 'Wer sitzt am Tisch?')).toBeVisible()
     await expect(lid(page)).toHaveCount(0)

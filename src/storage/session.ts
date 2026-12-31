@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { hasCategory, hasWord } from '../data/catalog.ts'
 import { isValidAnswerText } from '../game/answers.ts'
 import { expireClock } from '../game/clock.ts'
-import { isConsistentDeal } from '../game/draw.ts'
+import { isRestorableDeal } from '../game/draw.ts'
 import { isCardsOnly, isGameOver, toSnapshot } from '../game/reducer.ts'
 import { isValidBallot } from '../game/scoring.ts'
 import { isValidRoundLimit, isValidTalk, setupProblem } from '../game/setup.ts'
@@ -52,6 +52,7 @@ const round = z.object({
     firstSpeakerId: id,
     hintByImpostor: z.record(id, z.string().nullable()),
     hintIndex: count.nullable(),
+    wordVersion: z.string().max(16).optional(),
   }),
   talk: z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('laps'), lap: z.number().int().positive(), total: z.number().int() }),
@@ -109,6 +110,7 @@ const snapshot = z.object({
   usedWordIds: z.array(id),
   lastWordId: id.nullable(),
   hintIndexByWord: z.record(id, count),
+  recentHintsByWord: z.record(id, z.array(count)).optional(),
   results: z.array(result),
   round: round.nullable(),
   exampleSeen: z.boolean(),
@@ -158,7 +160,7 @@ function isCoherent(state: GameState): boolean {
   if (!active) return true
 
   const { deal, ballots, talk } = active
-  if (!isConsistentDeal(deal, ids) || !isValidTalk(deal.settings.talk)) return false
+  if (!isRestorableDeal(deal, ids) || !isValidTalk(deal.settings.talk)) return false
   if (deal.settings.talk.kind !== talk.kind) return false
   if (talk.kind === 'laps' && talk.lap > talk.total) return false
   const scored = results.some((entry) => entry.roundId === deal.roundId)

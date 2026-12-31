@@ -7,7 +7,7 @@ import {
   familyCategoryIds,
   getWord,
 } from '../src/data/catalog.ts'
-import { validateBank } from '../src/data/validate.ts'
+import { MIN_HINTS, validateBank } from '../src/data/validate.ts'
 import { isAccepted, isValidAnswerText, matchesWord, normalizeAnswer } from '../src/game/answers.ts'
 import { checkName, cleanName, initials, movePlayer, parseNames } from '../src/game/names.ts'
 import type { Word } from '../src/game/types.ts'
@@ -66,17 +66,25 @@ describe('Wortschatz', () => {
   it('ist gültig und vollständig ausgeliefert', () => {
     const { problems, counts } = validateBank(bank)
     expect(problems).toEqual([])
-    expect(counts).toMatchObject({ categories: 44, words: 1240, hints: 6200, starters: 1240 })
+    expect(counts.categories).toBe(44)
+    expect(counts.words).toBeGreaterThanOrEqual(1328)
+    expect(counts.starters).toBe(counts.words)
+    expect(counts.hints).toBeGreaterThanOrEqual(counts.words * MIN_HINTS)
     expect(categories.every((category) => category.words.length >= 20)).toBe(true)
-    expect(countWords(familyCategoryIds)).toBe(956)
+    expect(countWords(familyCategoryIds)).toBeGreaterThanOrEqual(1024)
     expect(familyCategoryIds).toHaveLength(34)
-    expect(countWords(allCategoryIds)).toBe(1240)
+    expect(countWords(allCategoryIds)).toBe(counts.words)
   })
 
-  it('hat zu jedem Wort fünf verschiedene Tippwörter', () => {
-    for (const { words } of categories) {
-      for (const word of words) expect(new Set(word.hints).size, word.id).toBe(5)
+  it('hat für jedes Wort mindestens 20 verschiedene Tipps', () => {
+    for (const word of categories.flatMap((category) => category.words)) {
+      const distinct = new Set(word.hints.map(normalizeAnswer)).size
+      expect(distinct, word.id).toBe(word.hints.length)
+      expect(distinct, word.id).toBeGreaterThanOrEqual(MIN_HINTS)
+      expect(distinct, word.id).toBeLessThanOrEqual(30)
     }
+    expect(getWord('koerper-12').hints.map(normalizeAnswer)).not.toContain('platz')
+    expect(getWord('musik-21').hints.map(normalizeAnswer)).not.toContain('nacht')
   })
 
   it('meldet Fehler mit Kategorie und ID', () => {
@@ -90,6 +98,9 @@ describe('Wortschatz', () => {
     fourth!.id = first!.id
     const { problems } = validateBank(broken)
     expect(problems).toContain('wohnen / wohnen-01: Tippwörter sind gleich')
+    expect(problems).toContain(
+      'wohnen / wohnen-01: braucht mindestens 20 verschiedene Tippwörter, hat 1',
+    )
     expect(problems).toContain('wohnen / wohnen-01: Tipp „Couchtisch“ enthält die Lösung')
     expect(problems).toContain('wohnen / wohnen-02: Lösung „SOFA“ gibt es schon bei wohnen-01')
     expect(problems).toContain('wohnen / wohnen-03: Starthilfe ist kein vollständiger Satz')
@@ -107,7 +118,11 @@ describe('Wortschatz', () => {
           id: 'familie-01',
           word: 'Omas Keksdose',
           aliases: [],
-          hints: ['Blech', 'Versteck'],
+          // Eine eigene Kategorie muss dieselbe Mindestmenge mitbringen.
+          hints: (
+            'Blech Versteck Nähzeug Deckel Muster Küche Schrank Weihnachten Krümel Knöpfe ' +
+            'Garn Nadel Überraschung Dänemark Butter Klappern Rund Regal Erinnerung Naschen'
+          ).split(' '),
           starter: 'Manchmal ist nur Nähzeug drin.',
         },
       ],

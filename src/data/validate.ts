@@ -1,5 +1,8 @@
 import { normalizeAnswer } from '../game/answers.ts'
 
+/** So viele verschiedene Tippwörter braucht jedes Wort, damit auch große Runden abwechseln. */
+export const MIN_HINTS = 20
+
 /**
  * Inhaltliche Prüfung des Wortschatzes. Läuft im Build (`npm run check:words`) und in den Tests.
  * Die Anzahl der Kategorien und Wörter ist hier bewusst frei, damit Erweiterungen zulässig bleiben.
@@ -86,13 +89,16 @@ export function validateBank(bank: unknown): BankReport {
       counts.aliases += aliases?.length ?? 0
 
       const hints = Array.isArray(word.hints) ? word.hints : []
-      if (hints.length < 2) report(where, 'braucht mindestens zwei Tippwörter')
       hints.forEach((hint) => {
         if (!isText(hint)) report(where, 'Tippwort ist leer')
         else if (/\s/u.test(hint)) report(where, `Tipp „${hint}“ ist kein einzelnes Wort`)
       })
       const texts = hints.filter(isText)
-      if (new Set(texts.map(normalizeAnswer)).size !== texts.length) report(where, 'Tippwörter sind gleich')
+      const distinct = new Set(texts.map(normalizeAnswer)).size
+      if (distinct !== texts.length) report(where, 'Tippwörter sind gleich')
+      if (distinct < MIN_HINTS) {
+        report(where, `braucht mindestens ${MIN_HINTS} verschiedene Tippwörter, hat ${distinct}`)
+      }
       counts.hints += texts.length
 
       if (!isText(word.starter)) {

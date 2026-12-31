@@ -115,10 +115,10 @@ export function matchPreset(settings: Settings): PresetId | null {
 export const hintLabels: Record<HintMode, { label: string; detail: string }> = {
   wordWithStarter: {
     label: 'Wort + Starthilfe',
-    detail: 'Ein Tippwort. Wer anfängt, bekommt stattdessen einen kurzen Satz.',
+    detail: 'Verschiedene Wörter. Wer anfängt, bekommt einen Satz.',
   },
-  word: { label: 'Ein Wort', detail: 'Jeder Impostor sieht ein Tippwort.' },
-  sentence: { label: 'Kurzer Satz', detail: 'Jeder Impostor sieht einen kurzen Satz.' },
+  word: { label: 'Ein Wort', detail: 'Jeder bekommt ein anderes Wort, solange der Vorrat reicht.' },
+  sentence: { label: 'Kurzer Satz', detail: 'Ein Satz. Bei mehreren Impostoren je eine Frage mit zwei Wörtern.' },
   starterOnly: {
     label: 'Nur Starthilfe',
     detail: 'Nur ein Impostor, der anfängt, bekommt einen Satz.',
